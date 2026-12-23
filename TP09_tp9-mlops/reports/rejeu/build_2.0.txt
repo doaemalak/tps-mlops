@@ -1,0 +1,48 @@
+﻿#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 550B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 68B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [internal] load build context
+#4 transferring context: 1.15kB done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [1/6] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+#5 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [3/6] COPY requirements.txt .
+#6 CACHED
+System.Management.Automation.RemoteException
+#7 [2/6] WORKDIR /app
+#7 CACHED
+System.Management.Automation.RemoteException
+#8 [4/6] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [5/6] COPY api/ ./api/
+#9 DONE 0.0s
+System.Management.Automation.RemoteException
+#10 [6/6] COPY models/ ./models/
+#10 DONE 0.1s
+System.Management.Automation.RemoteException
+#11 exporting to image
+#11 exporting layers
+#11 exporting layers 0.3s done
+#11 exporting manifest sha256:0522d1e9abace58c23dd786e7cd5ded8c23062f5db5dca205a9472d69ed748da 0.0s done
+#11 exporting config sha256:2601670682e37e5cef59f28631c7c727bab2e98fc06c60ed98f245184e97b08d 0.0s done
+#11 exporting attestation manifest sha256:e27b7e38b5fdb4920f477c403e8f162513a57a9d9b40d91364a939694e143b53 0.0s done
+#11 exporting manifest list sha256:3b4ec1398503c6c1f892cd496049580ac68f87a2b6e232e5eb35d8fc76107f6b 0.0s done
+#11 naming to docker.io/library/fraude-api:2.0 done
+#11 unpacking to docker.io/library/fraude-api:2.0 0.1s done
+#11 DONE 0.6s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/sz3lcpm4wx6emw0btpy3k41v2

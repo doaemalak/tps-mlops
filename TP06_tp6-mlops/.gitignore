@@ -1,0 +1,11 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Journaux d'H2O (plusieurs dizaines de Mo) et des services
+*.log
+
+# Donnees regenerees par donnees.py (graine fixe) ; modeles retrouvables dans le registre MLflow
+data/*.csv
+models/*.pkl

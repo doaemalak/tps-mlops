@@ -1,0 +1,18 @@
+probabilite_machine              0.8899
+probabilite_docker               0.8899
+probabilite_kubernetes           0.8899
+build_complet_s                  525.8
+rebuild_bon_ordre_s              2.94
+rebuild_mauvais_ordre_s          267.97
+image_tar_mo                     150.9
+maj_requetes                     493
+maj_erreurs                      0
+panne_requetes                   922
+panne_erreurs                    0
+maj_avec_prestop_requetes        1292
+maj_avec_prestop_erreurs         0
+maj_sans_prestop_requetes        1371
+maj_sans_prestop_erreurs         27
+panne_sans_readiness_requetes    102
+panne_sans_readiness_erreurs     312
+mesures journalisees dans MLflow : experience tp9-conteneurs

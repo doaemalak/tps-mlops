@@ -1,0 +1,21 @@
+﻿14:39:52 {'v1.0': 26} pods: 2 erreurs: 0
+14:39:54 {'v1.0': 25} pods: 2 erreurs: 0
+14:39:57 {'v1.0': 23} pods: 2 erreurs: 0
+14:39:59 {'v1.0': 27} pods: 2 erreurs: 0
+14:40:01 {'v1.0': 27} pods: 2 erreurs: 0
+14:40:03 {'v1.0': 27} pods: 2 erreurs: 0
+14:40:05 {'v1.0': 24} pods: 2 erreurs: 0
+14:40:07 {'v1.0': 22} pods: 2 erreurs: 0
+14:40:09 {'v1.0': 25} pods: 2 erreurs: 0
+14:40:11 {'v1.0': 16, 'v2.0': 9} pods: 3 erreurs: 0
+14:40:13 {'v2.0': 21, 'v1.0': 5} pods: 2 erreurs: 0
+14:40:15 {'v2.0': 9, 'v1.0': 17} pods: 2 erreurs: 0
+14:40:17 {'v1.0': 11, 'v2.0': 11} pods: 2 erreurs: 0
+14:40:19 {'v1.0': 12, 'v2.0': 12} pods: 2 erreurs: 0
+14:40:21 {'v1.0': 11, 'v2.0': 15} pods: 3 erreurs: 0
+14:40:23 {'v2.0': 25} pods: 2 erreurs: 0
+14:40:25 {'v2.0': 24} pods: 2 erreurs: 0
+14:40:27 {'v2.0': 22} pods: 2 erreurs: 0
+14:40:29 {'v2.0': 25} pods: 2 erreurs: 0
+14:40:31 {'v2.0': 26} pods: 2 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-v2ch9': 183, 'fraude-api-7b597b698c-h6zvt': 115, 'fraude-api-5646748c6d-xvpd9': 139, 'fraude-api-5646748c6d-rnqq5': 60}

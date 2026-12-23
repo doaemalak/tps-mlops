@@ -1,0 +1,28 @@
+donnees:
+  fichier_brut: data/brut/ref-des-medicaments-cnops-2014.xlsx
+  md5_attendu: 68a57c72d5eeb4c5256fba3322393d32   # empreinte publiee : fichier jamais modifie
+preparation:
+  test_size: 0.25            # part des lignes reservee au test (impose)
+  random_state: 42           # graine du decoupage (imposee)
+entrainement:
+  algorithme: hist_gradient_boosting   # meilleur (F1 0.805) ; faible : regression_logistique
+  random_state: 42
+  hyperparametres:                     # un bloc par algorithme selectionnable
+    hist_gradient_boosting: {max_iter: 300, learning_rate: 0.1, max_leaf_nodes: 31}
+    gradient_boosting: {n_estimators: 300, learning_rate: 0.1, max_depth: 3}
+    arbre_decision: {max_depth: 10}
+    regression_logistique: {C: 1.0}
+    knn: {n_neighbors: 15}
+    svm_rbf: {C: 1.0}
+    bayes_naif: {}
+    reseau_neurones: {couches: [32, 16], max_iter: 1000}
+  skops_trusted_types:                 # types revus un par un (message d'erreur de MLflow 3.16)
+    hist_gradient_boosting: [sklearn.ensemble._hist_gradient_boosting.predictor.TreePredictor]
+    arbre_decision: [sklearn.tree._tree.Tree]
+    gradient_boosting: [sklearn.tree._tree.Tree]
+validation:
+  seuil_f1: 0.75             # un modele n'entre au registre que si F1 >= seuil
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience: medicaments-pipeline
+  modele_enregistre: medicament-generique

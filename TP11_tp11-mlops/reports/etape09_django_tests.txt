@@ -1,0 +1,17 @@
+Site Django (http://localhost:8080)
+Benali (nuit cochee) : Fraude probable : probabilite 0,8899 - modele 1.0.0, reference 56c436de
+montant -5 (serveur, noValidate) : Assurez-vous que cette valeur est superieure ou egale a 0.01.
+250, 84, 1, jour : Transaction normale : probabilite 0,0 - modele 1.0.0, reference 4594cc68
+12000, 2, 15, nuit : Fraude probable : probabilite 1,0 - modele 1.0.0, reference d7399380
+API arretee : Service de prediction indisponible, reessayez plus tard.
+
+Administration (3 verifications) :
+2 decembre 2026 16:03  12000,0  2   15  oui  1,0     oui  d7399380
+2 decembre 2026 16:03  250,0    84  1   non  0,0     non  4594cc68
+2 decembre 2026 16:03  1800,0   30  4   oui  0,8899  oui  56c436de
+
+Journal de l'API (terminal 1) :
+prediction id=56c436de version=1.0.0 proba=0.8899 duree_ms=141.1
+prediction id=4594cc68 version=1.0.0 proba=0.0000 duree_ms=126.7
+prediction id=d7399380 version=1.0.0 proba=1.0000 duree_ms=132.8
+(le test -5 n'apparait ni dans l'historique ni dans le journal)

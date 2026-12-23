@@ -1,0 +1,35 @@
+﻿
+[1] Outils, serveur MLflow, donnees
+  OK  donnees v1 : md5 68a57c72, identique au portail
+
+[2] Pipeline DVC et versions des donnees
+  OK  dvc repro sur la v1 : F1 0.7727
+  OK  seconde execution : tout vient du cache
+  OK  dvc repro sur la v2 : F1 0.733
+  OK  retour a la v1 : meme md5, meme F1
+
+[3] Regles : fichier non conforme, profondeur 2
+  OK  fichier sans PPV refuse
+  OK  profondeur 2 : dvc repro echoue sur la regle de qualite
+  OK  retour a la profondeur 12 : F1 0.7727 (cache)
+
+[4] Registre et service du modele de production (port 8000)
+  OK  production = version 1 : ZINOXIME, P 0.5622
+  OK  requete valide : HTTP 200, prediction 1
+  OK  requete sans dosage : HTTP 400
+
+[5] Explications (donnees v1)
+  OK  permutation : nb_meme_dci 0.2527 en tete
+  OK  SHAP : 0.3336 + 0.2286 = 0.5622
+  OK  contrefactuel : statut inverse, P 0.4474
+  OK  jumeau retire de l entrainement : P 0.2219
+  OK  equite : fausses alertes princeps 13.87 %
+  OK  sans prix_br ni ecart_br : F1 0.7616
+  OK  logistique 0.4994, arbre de profondeur 2 0.6122
+
+[6] Flux Prefect : les deux refus (rien n est enregistre au registre)
+  OK  profondeur 2 : flux Failed sur controler_qualite
+  OK  decision_cnops : flux Failed sur controler_explicabilite
+  prefect-serveur arrete
+
+Synthese 2 rejouee en 368 s - matricule R-2023-000316, G = 316, experience MLflow medicaments-R-2023-000316

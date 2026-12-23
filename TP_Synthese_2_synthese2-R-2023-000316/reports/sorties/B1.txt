@@ -1,0 +1,27 @@
+$ dvc --version
+3.67.1
+$ dvc init -q
+$ dvc config core.analytics false
+$ dvc add data/brut/ref-des-medicaments-cnops-2014.xlsx
+
+To track the changes with git, run:
+
+	git add 'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' 'data\brut\.gitignore'
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+$ cat data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+outs:
+- md5: 68a57c72d5eeb4c5256fba3322393d32
+  size: 530243
+  hash: md5
+  path: ref-des-medicaments-cnops-2014.xlsx
+$ git status --short -- data
+?? data/
+# md5 de la phase A2 :
+$ md5sum data/brut/ref-des-medicaments-cnops-2014.xlsx
+68a57c72d5eeb4c5256fba3322393d32 *data/brut/ref-des-medicaments-cnops-2014.xlsx
+$ git ls-files data/brut
+data/brut/.gitignore
+data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc

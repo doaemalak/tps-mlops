@@ -1,0 +1,16 @@
+{
+  "60": {
+    "estimateur": "lgbm",
+    "f1": 0.7829,
+    "precision": 0.8018,
+    "recall": 0.7648,
+    "essais": 9
+  },
+  "120": {
+    "estimateur": "xgboost",
+    "f1": 0.8135,
+    "precision": 0.8322,
+    "recall": 0.7956,
+    "essais": 12
+  }
+}

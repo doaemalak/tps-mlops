@@ -1,0 +1,42 @@
+[
+  {
+    "modele": "XGBoost Trees",
+    "f1_cv": 0.8379,
+    "params": {
+      "learning_rate": "0.05",
+      "max_depth": "3",
+      "n_estimators": "300"
+    }
+  },
+  {
+    "modele": "Gradient Boosted Trees",
+    "f1_cv": 0.8282,
+    "params": {
+      "learning_rate": "0.05",
+      "max_depth": "3",
+      "n_estimators": "300"
+    }
+  },
+  {
+    "modele": "Random Forest",
+    "f1_cv": 0.8259,
+    "params": {
+      "max_depth": "None",
+      "n_estimators": "100"
+    }
+  },
+  {
+    "modele": "Decision Tree",
+    "f1_cv": 0.7668,
+    "params": {
+      "max_depth": "8"
+    }
+  },
+  {
+    "modele": "Logistic Regression",
+    "f1_cv": 0.7599,
+    "params": {
+      "logisticregression__C": "10"
+    }
+  }
+]

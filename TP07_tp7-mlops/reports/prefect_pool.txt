@@ -1,0 +1,12 @@
+﻿Created work pool 'pool-tp'!
+
+To start a worker for this work pool, run:
+
+        prefect worker start --pool pool-tp
+
+└── UUID: ceb584eb-6284-4c8a-9ff0-27d15d4791d9
+└── Type: process
+└── Description: None
+└── Status: Not ready
+└── URL: http://127.0.0.1:4200/work-pools/work-pool/pool-tp
+

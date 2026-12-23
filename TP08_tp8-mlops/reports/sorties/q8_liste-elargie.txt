@@ -1,0 +1,110 @@
+16:31:05.154 | INFO    | Flow run 'affable-moth' - Beginning flow run 'affable-moth' for flow 'controle-explicabilite'
+16:31:05.165 | INFO    | Flow run 'affable-moth' - View at http://127.0.0.1:4200/runs/flow-run/bb7d09cb-7dba-4ffd-8b8d-d02c9cb1102c
+16:31:06.725 | INFO    | Task run 'expliquer-0f5' - Finished in state Completed()
+16:31:06.741 | INFO    | Task run 'controler-c87' - importances : montant_verifie 0.754, montant 0.285, nuit 0.056, anciennete 0.046, freq_24h 0.045
+16:31:06.741 | ERROR   | Task run 'controler-c87' - Task run failed with exception: ValueError('montant_verifie represente 64% de l importance')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\src\flow_xai.py", line 22, in controler
+    raise ValueError(f'{imp.index[0]} represente {part:.0%} de l importance')
+ValueError: montant_verifie represente 64% de l importance
+16:31:06.747 | ERROR   | Task run 'controler-c87' - Finished in state Failed('Task run encountered an exception ValueError: montant_verifie represente 64% de l importance')
+16:31:07.407 | ERROR   | Flow run 'affable-moth' - Encountered exception during execution: ValueError('montant_verifie represente 64% de l importance')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\src\flow_xai.py", line 22, in controler
+    raise ValueError(f'{imp.index[0]} represente {part:.0%} de l importance')
+ValueError: montant_verifie represente 64% de l importance
+16:31:07.444 | INFO    | Flow run 'affable-moth' - Finished in state Failed('Flow run encountered an exception: ValueError: montant_verifie represente 64% de l importance')
+liste blanche elargie : ['anciennete', 'freq_24h', 'montant', 'montant_verifie', 'nuit']
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp8-mlops\src\q8_garde_fou2.py", line 8, in <module>
+    flow_xai.controle('models/model_fuite_renommee.pkl', 'data/transactions_fuite_renommee.csv')
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\src\flow_xai.py", line 26, in controle
+    controler(expliquer(modele, donnees))
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp8-mlops\src\flow_xai.py", line 22, in controler
+    raise ValueError(f'{imp.index[0]} represente {part:.0%} de l importance')
+ValueError: montant_verifie represente 64% de l importance

@@ -1,0 +1,46 @@
+*   Trying 127.0.0.1:8010...
+* Established connection to 127.0.0.1 (127.0.0.1 port 8010) from 127.0.0.1 port 52316 
+* using HTTP/1.x
+> GET /health HTTP/1.1
+System.Management.Automation.RemoteException
+> Host: 127.0.0.1:8010
+System.Management.Automation.RemoteException
+> User-Agent: curl/8.22.0
+System.Management.Automation.RemoteException
+> Accept: */*
+System.Management.Automation.RemoteException
+> 
+System.Management.Automation.RemoteException
+* Request completely sent off
+< HTTP/1.1 200 OK
+System.Management.Automation.RemoteException
+< date: Tue, 01 Dec 2026 21:51:31 GMT
+System.Management.Automation.RemoteException
+< server: uvicorn
+System.Management.Automation.RemoteException
+< content-length: 36
+System.Management.Automation.RemoteException
+< content-type: application/json
+System.Management.Automation.RemoteException
+< 
+System.Management.Automation.RemoteException
+{ [36 bytes data]
+* Connection #0 to host 127.0.0.1:8010 left intact
+{"statut":"ok","modele_charge":true}
+
+200 OK
+{"statut":"ok","modele_charge":true}
+200 OK
+{"version_modele":"1.0.0","variables":["montant","anciennete","freq_24h","nuit"]}
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"b29c8ee0"}
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}
+422 Unprocessable Entity
+{"detail":[{"type":"extra_forbidden","loc":["body","pays"],"msg":"Extra inputs are not permitted","input":"MA"}]}
+405 Method Not Allowed
+{"detail":"Method Not Allowed"}
+404 Not Found
+{"detail":"Not Found"}
+422 Unprocessable Entity
+{"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":0,"ctx":{"gt":0.0}}]}

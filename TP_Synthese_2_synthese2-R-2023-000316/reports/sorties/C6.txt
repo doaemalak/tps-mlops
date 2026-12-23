@@ -1,0 +1,9 @@
+$ python src/appeler_service.py
+--- requete valide
+corps : {"dataframe_records": [{"ppv": 58.1, "ph": 38.4, "prix_br": 58.1, "ecart_br": 0.0, "dosage": 1.5, "generique": 1, "nb_meme_dci": 14, "injectable": 1, "comprime": 0}]}
+HTTP 200
+reponse : {"predictions": [1]}
+--- requete sans dosage
+corps : {"dataframe_records": [{"ppv": 58.1, "ph": 38.4, "prix_br": 58.1, "ecart_br": 0.0, "generique": 1, "nb_meme_dci": 14, "injectable": 1, "comprime": 0}]}
+HTTP 400
+reponse : {"error_code": "INVALID_PARAMETER_VALUE", "message": "Failed to predict data '    ppv    p [...] nerique': long (required), 'nb_meme_dci': long (required), 'injectable': long (required), 'comprime': long (required)]'. Error: Model is missing inputs ['dosage'].", "sqlstate": "KAM01", "error_class": "SCHEMA_ENFORCEMENT_FAILED"}

@@ -1,0 +1,7 @@
+.venv/
+__pycache__/
+*.pyc
+*.log
+# le modele vient du TP 8 (DVC, md5 5bfb2ca0) ; l'image transportee est regeneree (etape 10)
+fraude-api/models/*.pkl
+*.tar

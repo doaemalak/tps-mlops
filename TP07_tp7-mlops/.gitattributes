@@ -1,0 +1,8 @@
+# DVC calcule l'empreinte MD5 des scripts et des parametres (dvc.lock).
+# Sans cette regle, Git convertit LF -> CRLF au clone sous Windows : les octets changent,
+# les empreintes ne correspondent plus et DVC croit que tout le code a ete modifie.
+* text=auto eol=lf
+*.png binary
+# sorties du pipeline suivies par Git (cache: false) : conservees a l'octet pres,
+# car dvc.lock enregistre l'empreinte des octets ecrits par le script
+reports/** -text

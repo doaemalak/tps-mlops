@@ -1,0 +1,3 @@
+Flask v2 (http://localhost:5001)
+Benali : Fraude probable : probabilite 0.8899
+montant -5 : Valeur hors bornes : montant

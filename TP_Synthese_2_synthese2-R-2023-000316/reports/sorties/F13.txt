@@ -1,0 +1,159 @@
+# modele de reference : le controle doit accepter
+$ python flows/flow_reentrainement.py
+16:19:41.727 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-False' - Beginning flow run 'R-2023-000316-explicabilite-p12-fuite-False' for flow 'reentrainement-medicaments'
+16:19:41.789 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-False' - View at http://127.0.0.1:4200/runs/flow-run/0f2dde27-cf8f-424f-8bd9-2246c8854f33
+16:19:49.585 | INFO    | Task run 'lire_donnees-455' - 5917 lignes lues dans data/brut/ref-des-medicaments-cnops-2014.xlsx
+16:19:49.617 | INFO    | Task run 'lire_donnees-455' - Finished in state Completed()
+16:19:50.163 | INFO    | Task run 'preparer-d9e' - 4437 lignes entrainement, 1480 test
+16:19:50.211 | INFO    | Task run 'preparer-d9e' - Finished in state Completed()
+16:19:57.235 | INFO    | Task run 'entrainer-e00' - foret 200 arbres, profondeur 12
+16:19:57.267 | INFO    | Task run 'entrainer-e00' - Finished in state Completed()
+16:19:58.154 | INFO    | Task run 'evaluer-235' - F1 0.7727, precision 0.8322, rappel 0.7212
+16:19:58.190 | INFO    | Task run 'evaluer-235' - Finished in state Completed()
+16:19:58.251 | INFO    | Task run 'controler_qualite-5ce' - F1 0.7727 >= seuil 0.65 : modele accepte
+16:19:58.283 | INFO    | Task run 'controler_qualite-5ce' - Finished in state Completed()
+16:20:36.695 | INFO    | Task run 'controler_explicabilite-7a2' - importances : nb_meme_dci 0.253, dosage 0.160, ph 0.079, generique 0.066, ppv 0.059, comprime 0.053, ecart_br 0.043, prix_br 0.040, injectable 0.039
+16:20:36.695 | INFO    | Task run 'controler_explicabilite-7a2' - variable en tete : nb_meme_dci, 32.0% de l'importance | F1 du modele controle : 0.7727
+16:20:36.695 | INFO    | Task run 'controler_explicabilite-7a2' - explications plausibles : modele accepte
+16:20:36.719 | INFO    | Task run 'controler_explicabilite-7a2' - Finished in state Completed()
+validation : fichier conforme (5917 lignes, 12 colonnes)
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 620.55it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 459.83it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 461.71it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 162.55it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 162.55it/s]
+Registered model 'remboursement-rf' already exists. Creating a new version of this model...
+2026/11/05 16:21:56 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: remboursement-rf, version 4
+Created version '4' of model 'remboursement-rf'.
+16:21:57.688 | INFO    | Task run 'enregistrer-726' - remboursement-rf version 4 : alias staging
+16:21:57.695 | INFO    | Task run 'enregistrer-726' - Finished in state Completed()
+16:21:57.970 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-False' - Finished in state Completed()
+🏃 View run flux prefect profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/9fc75a45c7cf430ca9ec027314adc1f0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+16:21:57.970 | ERROR   | asyncio - Exception in callback _ProactorBasePipeTransport._call_connection_lost(None)
+handle: <Handle _ProactorBasePipeTransport._call_connection_lost(None)>
+Traceback (most recent call last):
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\asyncio\events.py", line 84, in _run
+    self._context.run(self._callback, *self._args)
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\asyncio\proactor_events.py", line 165, in _call_connection_lost
+    self._sock.shutdown(socket.SHUT_RDWR)
+ConnectionResetError: [WinError 10054] Une connexion existante a dû être fermée par l’hôte distant
+# avec decision_cnops : le controle doit refuser
+$ python flows/flow_reentrainement.py --avec-fuite
+16:26:06.919 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-True' - Beginning flow run 'R-2023-000316-explicabilite-p12-fuite-True' for flow 'reentrainement-medicaments'
+16:26:06.970 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-True' - View at http://127.0.0.1:4200/runs/flow-run/615c0b47-2498-46e5-b2af-ce43523ec63c
+16:26:12.191 | INFO    | Task run 'lire_donnees-cc2' - 5917 lignes lues dans data/brut/ref-des-medicaments-cnops-2014.xlsx
+16:26:12.203 | INFO    | Task run 'lire_donnees-cc2' - Finished in state Completed()
+16:26:12.602 | INFO    | Task run 'preparer-1e9' - 4437 lignes entrainement, 1480 test
+16:26:12.625 | INFO    | Task run 'preparer-1e9' - Finished in state Completed()
+16:26:17.064 | INFO    | Task run 'entrainer-f0f' - foret 200 arbres, profondeur 12
+16:26:17.079 | INFO    | Task run 'entrainer-f0f' - Finished in state Completed()
+16:26:17.776 | INFO    | Task run 'evaluer-a59' - F1 0.9544, precision 0.9573, rappel 0.9515
+16:26:17.801 | INFO    | Task run 'evaluer-a59' - Finished in state Completed()
+16:26:17.862 | INFO    | Task run 'controler_qualite-8d7' - F1 0.9544 >= seuil 0.65 : modele accepte
+16:26:17.879 | INFO    | Task run 'controler_qualite-8d7' - Finished in state Completed()
+16:26:49.983 | INFO    | Task run 'controler_explicabilite-b43' - importances : decision_cnops 0.591, ecart_br 0.030, nb_meme_dci 0.019, injectable 0.003, generique 0.001, comprime 0.000, dosage -0.001, prix_br -0.002, ph -0.003, ppv -0.003
+16:26:49.994 | INFO    | Task run 'controler_explicabilite-b43' - variable en tete : decision_cnops, 91.8% de l'importance | F1 du modele controle : 0.9544
+16:26:50.003 | ERROR   | Task run 'controler_explicabilite-b43' - Task run failed with exception: ValueError("variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse")
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 83, in controler_explicabilite
+    raise ValueError(f"variables non autorisees {interdites} (F1 {m['f1']}) : modele refuse")
+ValueError: variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse
+16:26:50.059 | ERROR   | Task run 'controler_explicabilite-b43' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse")
+16:26:50.232 | ERROR   | Flow run 'R-2023-000316-explicabilite-p12-fuite-True' - Encountered exception during execution: ValueError("variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse")
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 109, in reentrainement
+    controler_explicabilite(modele, test, m)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 83, in controler_explicabilite
+    raise ValueError(f"variables non autorisees {interdites} (F1 {m['f1']}) : modele refuse")
+ValueError: variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse
+16:26:50.640 | INFO    | Flow run 'R-2023-000316-explicabilite-p12-fuite-True' - Finished in state Failed("Flow run encountered an exception: ValueError: variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse")
+validation : fichier conforme (5917 lignes, 12 colonnes)
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 118, in <module>
+    reentrainement(args.profondeur, args.avec_fuite)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 109, in reentrainement
+    controler_explicabilite(modele, test, m)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 83, in controler_explicabilite
+    raise ValueError(f"variables non autorisees {interdites} (F1 {m['f1']}) : modele refuse")
+ValueError: variables non autorisees ['decision_cnops'] (F1 0.9544) : modele refuse
+code de sortie : 1

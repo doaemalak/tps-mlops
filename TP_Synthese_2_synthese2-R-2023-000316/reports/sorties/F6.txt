@@ -1,0 +1,27 @@
+$ python src/xp_contrefactuel.py
+situation reelle : generique 1 | P = 0.5622
+statut inverse (generique -> princeps) : P = 0.4474 | classe 0
+--- recherche d un second contrefactuel : une seule variable bougee, cible P < 0,5
+prix public (ppv = prix_br, ecart 0) : [(30.0, 0.482), (40.0, 0.448), (50.0, 0.433), (58.1, 0.562), (70.0, 0.399), (80.0, 0.412), (100.0, 0.398), (150.0, 0.393), (200.0, 0.403), (300.0, 0.411)]
+   -> premiere valeur sous 0,5 : 30.0 (P = 0.482)
+prix hopital (ph) : [(0.0, 0.39), (20.0, 0.459), (30.0, 0.442), (38.4, 0.562), (45.0, 0.489), (50.0, 0.511), (60.0, 0.52), (80.0, 0.517)]
+   -> premiere valeur sous 0,5 : 0.0 (P = 0.39)
+dosage : [(0.25, 0.412), (0.5, 0.386), (0.75, 0.411), (1.0, 0.414), (1.5, 0.562), (2.0, 0.555), (3.0, 0.525), (500.0, 0.241), (750.0, 0.24), (1500.0, 0.276)]
+   -> premiere valeur sous 0,5 : 0.25 (P = 0.412)
+nb_meme_dci : [(1.0, 0.64), (5.0, 0.493), (10.0, 0.416), (14.0, 0.562), (20.0, 0.393), (30.0, 0.195), (50.0, 0.166), (100.0, 0.185)]
+   -> premiere valeur sous 0,5 : 5.0 (P = 0.493)
+injectable : [(0.0, 0.514), (1.0, 0.562)]
+   -> jamais sous 0,5 dans cette plage
+$ python src/xp_voisins.py
+le medicament personnel est dans : test
+lignes aux 9 variables identiques : [(938, 6118010121968, 'test'), (939, 6118001271139, 'entrainement')]
+P du medicament personnel si son jumeau est retire de l entrainement : 0.2219 (avec : 0.5622)
+lignes du test dont les 9 variables existent telles quelles dans l entrainement : 351 sur 1480
+F1 sur test avec jumeau dans l entrainement   : 0.9385 (351 lignes)
+F1 sur test sans jumeau                       : 0.7329 (1129 lignes)
+les 200 arbres : 107 votent classe 1, ecart-type 0.430
+14 presentations de CEFUROXIME :
+                  NOM DOSAGE1 UNITE_DOSAGE1                      FORME   PPV  PRIX_BR PRINCEPS_GENERIQUE TAUX_REMBOURSEMENT     P
+    ZINOXIME 1.5 G IV     1.5             G POUDRE POUR SOLUTION IN...  58.1     58.1                  G                 0% 0.562
+    ZINOXIME 1.5 G IV     1.5             G POUDRE POUR SOLUTION IN...  58.1     58.1                  G                 0% 0.562
+               ZINNAT     125            MG         COMPRIME PELLICULE  81.

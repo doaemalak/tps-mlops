@@ -1,0 +1,21 @@
+# Environnement et stockage MLflow (exclus de l'archive a rendre)
+.venv/
+__pycache__/
+*.pyc
+mlflow.db
+mlartifacts/
+mlruns/
+*.log
+
+# Sorties regenerees par le pipeline
+data/prepare/
+models/*
+!models/.gitkeep
+reports/*.png
+reports/*.json
+reports/*.log
+
+# essais archives (base MLflow d'essai)
+_essais_*/
+params.yaml.bak
+projet-medicaments.zip

@@ -1,0 +1,3 @@
+$ python src/journaliser_explications.py
+remboursement-rf@production -> version 1, run 4110b73bea274ab1a30861d27bee2b7c
+artefacts : ['MODEL_CARD.md', 'explications'] ['explications/pdp_ice.png', 'explications/shap_global.png', 'explications/shap_medicament.png']

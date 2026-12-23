@@ -1,0 +1,47 @@
+﻿PS> kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+PS> kubectl rollout status deployment/fraude-api --timeout=40s
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+Waiting for deployment "fraude-api" rollout to finish: 1 old replicas are pending termination...
+deployment "fraude-api" successfully rolled out
+PS> kubectl get pods
+NAME                          READY   STATUS        RESTARTS   AGE
+client                        1/1     Running       0          10s
+fraude-api-56f5cf57cb-8gqd7   1/1     Running       0          1s
+fraude-api-56f5cf57cb-lml64   1/1     Running       0          2s
+fraude-api-85c7676fd9-7tl6r   1/1     Terminating   0          19s
+fraude-api-85c7676fd9-htmlf   1/1     Terminating   0          19s
+--- client
+14:19:32 {'v2.0': 24} pods: 2 erreurs: 0
+14:19:34 {'v2.0': 24} pods: 2 erreurs: 0
+14:19:36 {'v2.0': 24} pods: 2 erreurs: 0
+14:19:38 {'v2.0': 23} pods: 2 erreurs: 2
+14:19:40 {'v2.0': 7} pods: 2 erreurs: 29
+14:19:42 {} pods: 0 erreurs: 39
+14:19:44 {} pods: 0 erreurs: 39
+14:19:47 {} pods: 0 erreurs: 9
+14:19:49 {} pods: 0 erreurs: 8
+14:19:51 {} pods: 0 erreurs: 2
+14:19:53 {} pods: 0 erreurs: 2
+14:19:56 {} pods: 0 erreurs: 2
+14:19:58 {} pods: 0 erreurs: 39
+14:20:00 {} pods: 0 erreurs: 39
+14:20:02 {} pods: 0 erreurs: 6
+14:20:04 {} pods: 0 erreurs: 2
+14:20:06 {} pods: 0 erreurs: 2
+14:20:08 {} pods: 0 erreurs: 2
+14:20:10 {} pods: 0 erreurs: 2
+14:20:13 {} pods: 0 erreurs: 2
+14:20:15 {} pods: 0 erreurs: 2
+14:20:17 {} pods: 0 erreurs: 3
+14:20:19 {} pods: 0 erreurs: 2
+14:20:21 {} pods: 0 erreurs: 2
+14:20:23 {} pods: 0 erreurs: 2
+14:20:25 {} pods: 0 erreurs: 39
+14:20:28 {} pods: 0 erreurs: 34
+14:20:30 {} pods: 0 erreurs: 2
+reponses par pod : {'fraude-api-85c7676fd9-htmlf': 48, 'fraude-api-85c7676fd9-7tl6r': 54}
+BILAN : 102 reponses, 312 erreurs (pire tranche de 2 s : 39 erreurs)

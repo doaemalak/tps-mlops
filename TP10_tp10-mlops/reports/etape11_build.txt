@@ -1,0 +1,102 @@
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile.mauvais
+#1 transferring dockerfile: 454B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.1s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 121B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+#4 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [internal] load build context
+#5 transferring context: 196B 0.0s done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [3/6] COPY requirements.txt .
+#6 CACHED
+System.Management.Automation.RemoteException
+#7 [2/6] WORKDIR /app
+#7 CACHED
+System.Management.Automation.RemoteException
+#8 [4/6] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [5/6] COPY api/ ./api/
+#9 CACHED
+System.Management.Automation.RemoteException
+#10 [6/6] COPY models/ ./models/
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 exporting to image
+#11 exporting layers done
+#11 exporting manifest sha256:a766863658f12883893ea9c9e227164e73803de524f9131db475a196129e16ed done
+#11 exporting config sha256:02346d2295b39886cea8ce01463596e6eedfa6c16d331d0393af9c585630c6e6 0.0s done
+#11 exporting attestation manifest sha256:3542349d70a5a341a5ff92e55364bca0f78a24f886aaeb3aa52a079e7fedbd6e
+#11 exporting attestation manifest sha256:3542349d70a5a341a5ff92e55364bca0f78a24f886aaeb3aa52a079e7fedbd6e 0.0s done
+#11 exporting manifest list sha256:9e135485d481f1a03c09daf016f9925ba07198708c470679d2036f0543a904d2 0.0s done
+#11 naming to docker.io/library/fraude-api:mauvais done
+#11 unpacking to docker.io/library/fraude-api:mauvais 0.0s done
+#11 DONE 0.1s
+System.Management.Automation.RemoteException
+ [33m1 warning found (use docker --debug to expand):
+[0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qcde13ryj5w4h1pae1jtouwwl
+#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile
+#1 transferring dockerfile: 477B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 121B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [1/7] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+#4 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [internal] load build context
+#5 transferring context: 196B done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [3/7] COPY requirements.txt .
+#6 CACHED
+System.Management.Automation.RemoteException
+#7 [2/7] WORKDIR /app
+#7 CACHED
+System.Management.Automation.RemoteException
+#8 [4/7] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+#8 CACHED
+System.Management.Automation.RemoteException
+#9 [5/7] COPY api/ ./api/
+#9 CACHED
+System.Management.Automation.RemoteException
+#10 [6/7] COPY models/ ./models/
+#10 CACHED
+System.Management.Automation.RemoteException
+#11 [7/7] RUN useradd --create-home app
+#11 CACHED
+System.Management.Automation.RemoteException
+#12 exporting to image
+#12 exporting layers done
+#12 exporting manifest sha256:5d63b9513466abbc9e4a3a4927d957c73c1ac81392f4e699f97fa33962394ce0 done
+#12 exporting config sha256:0dded8452d6edb47e8154a5a76cc689ded3011c4732fe87734c854b8283d3a2b done
+#12 exporting attestation manifest sha256:355f14f5783711dd16476e0c4cc97f4e8dad269a0599f43b773cc966b79414ae 0.1s done
+#12 exporting manifest list sha256:a0431aba946dc8d6f57262febade34600a330619affea0099eadf65b1967daf8 0.0s done
+#12 naming to docker.io/library/fraude-api:securisee
+#12 naming to docker.io/library/fraude-api:securisee done
+#12 unpacking to docker.io/library/fraude-api:securisee 0.0s done
+#12 DONE 0.2s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/9iqmb8qxl54rt1wl8y7okxpe4

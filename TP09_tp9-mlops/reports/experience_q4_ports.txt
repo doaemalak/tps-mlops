@@ -1,0 +1,20 @@
+﻿PS> docker run -d --name q4a fraude-api:1.0        # sans -p : EXPOSE 8000 seul
+b8fce849dfb5
+PS> docker ps --filter name=q4a --format '{{.Names}} | {{.Ports}}'
+q4a | 8000/tcp
+PS> Invoke-RestMethod http://127.0.0.1:8000/health
+ECHEC : Impossible de se connecter au serveur distant
+PS> docker exec q4a python -c  urlopen('http://127.0.0.1:8000/health')   # depuis l'interieur du conteneur
+{"statut":"ok","version":"1.0","hote":"b8fce849dfb5"}
+PS> docker rm -f q4a
+q4a
+PS> docker run -d --name q4b -p 127.0.0.1:8000:8000 fraude-api:1.0 uvicorn api.main:app --host 127.0.0.1 --port 8000
+83d4c8e0bd0a
+PS> docker logs q4b | Select-Object -Last 1
+INFO:     Uvicorn running on http://127.0.0.1:8000 (Press CTRL+C to quit)
+PS> Invoke-RestMethod http://127.0.0.1:8000/health
+ECHEC : La connexion sous-jacente a été fermée : La connexion a été interrompue de manière inattendue.
+PS> docker exec q4b python -c  urlopen('http://127.0.0.1:8000/health')   # depuis l'interieur du conteneur
+{"statut":"ok","version":"1.0","hote":"83d4c8e0bd0a"}
+PS> docker rm -f q4b
+q4b

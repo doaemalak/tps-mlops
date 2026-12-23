@@ -1,0 +1,33 @@
+﻿17:53:22.687 | INFO    | Flow run 'liberal-sturgeon' - Beginning flow run 'liberal-sturgeon' for flow 'reentrainement-fraude'
+17:53:22.735 | INFO    | Flow run 'liberal-sturgeon' - View at http://127.0.0.1:4200/runs/flow-run/a580663d-512b-47fc-b564-bad9a386790b
+17:54:10.804 | INFO    | Task run 'rejouer_pipeline-22c' - , skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Running stage 'journaliser':
+> python src/journaliser_mlflow.py
+🏃 View run dvc repro | depth=12 n=300 | donnees v2 at: http://127.0.0.1:5000/#/experiments/4/runs/5c5a1990c2ac4fbba5e0fba1db3eb99f
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+mlflow : run 'dvc repro | depth=12 n=300 | donnees v2' journalise (f1 0.8636, donnees v2 21e20379)
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+17:54:10.821 | INFO    | Task run 'rejouer_pipeline-22c' - Finished in state Completed()
+17:54:10.853 | INFO    | Task run 'lire_metriques-1a9' - Finished in state Completed()
+17:54:10.883 | INFO    | Task run 'valider-d3d' - F1 0.8636 >= 0.82 : modele accepte
+17:54:10.897 | INFO    | Task run 'valider-d3d' - Finished in state Completed()
+17:54:10.922 | INFO    | Task run 'notifier-ed8' - NOTIFICATION equipe : nouveau modele F1=0.8636
+17:54:10.932 | INFO    | Task run 'notifier-ed8' - Finished in state Completed()
+17:54:11.843 | INFO    | Flow run 'liberal-sturgeon' - Finished in state Completed()

@@ -1,0 +1,16 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Sorties regenerables (journalisees dans MLflow)
+reports/*
+!reports/.gitkeep
+models/*
+!models/.gitkeep
+
+# Stockage local MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+*.log

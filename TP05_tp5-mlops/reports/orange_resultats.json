@@ -1,0 +1,93 @@
+{
+  "avant": {
+    "Logistic Regression": {
+      "auc": 0.979,
+      "ca": 0.952,
+      "f1": 0.781,
+      "precision": 0.811,
+      "recall": 0.754
+    },
+    "kNN": {
+      "auc": 0.825,
+      "ca": 0.904,
+      "f1": 0.478,
+      "precision": 0.625,
+      "recall": 0.387
+    },
+    "Tree": {
+      "auc": 0.845,
+      "ca": 0.95,
+      "f1": 0.756,
+      "precision": 0.857,
+      "recall": 0.676
+    },
+    "Random Forest": {
+      "auc": 0.977,
+      "ca": 0.958,
+      "f1": 0.813,
+      "precision": 0.831,
+      "recall": 0.796
+    },
+    "Gradient Boosting": {
+      "auc": 0.989,
+      "ca": 0.965,
+      "f1": 0.837,
+      "precision": 0.883,
+      "recall": 0.796
+    }
+  },
+  "apres": {
+    "Logistic Regression": {
+      "auc": 0.979,
+      "ca": 0.952,
+      "f1": 0.781,
+      "precision": 0.811,
+      "recall": 0.754
+    },
+    "kNN": {
+      "auc": 0.964,
+      "ca": 0.951,
+      "f1": 0.78,
+      "precision": 0.8,
+      "recall": 0.761
+    },
+    "Tree": {
+      "auc": 0.845,
+      "ca": 0.95,
+      "f1": 0.756,
+      "precision": 0.857,
+      "recall": 0.676
+    },
+    "Random Forest": {
+      "auc": 0.984,
+      "ca": 0.963,
+      "f1": 0.833,
+      "precision": 0.858,
+      "recall": 0.81
+    },
+    "Gradient Boosting": {
+      "auc": 0.989,
+      "ca": 0.965,
+      "f1": 0.837,
+      "precision": 0.883,
+      "recall": 0.796
+    }
+  },
+  "matrice_gb": [
+    [
+      1093,
+      15
+    ],
+    [
+      29,
+      113
+    ]
+  ],
+  "train": 3750,
+  "test": 1250,
+  "pkcls_ko": 314,
+  "durees_s": {
+    "Etape 5 : Test and Score (test on test data, target = 1)": 0.38,
+    "Etape 6 : apres normalisation du kNN et forest a 100 arbres": 1.03
+  }
+}

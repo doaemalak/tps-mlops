@@ -1,0 +1,29 @@
+﻿🏃 View run fraude-api REST securisee at: http://127.0.0.1:5000/#/experiments/5/runs/9740d6335dbf4f93ada689b54fb1a3f0
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/5
+probabilite_benali                     0.8899
+tests_reussis                          5
+charge_une_fois_req_s                  35.0
+charge_une_fois_mediane_ms             27.8
+charge_une_fois_p95_ms                 43.6
+recharge_req_s                         8.0
+recharge_mediane_ms                    108.3
+recharge_p95_ms                        212.8
+rapport_medianes_recharge              3.9
+workers1_req_s                         31.0
+workers1_mediane_ms                    619.3
+workers1_p95_ms                        882.1
+workers2_req_s                         53.0
+workers2_mediane_ms                    381.9
+workers2_p95_ms                        556.9
+dictionnaire_essais_brouillon          11
+dictionnaire_echecs_securisee          14
+pieges_acceptes_brouillon_200          3
+pieges_plantages_brouillon_500         3
+pieges_refuses_securisee_422           6
+inonder_brouillon_200                  100
+inonder_securisee_200                  52
+inonder_securisee_429                  48
+erreur_brouillon_debug_caracteres      5347
+erreur_securisee_caracteres            151
+erreur_brouillon_corrige_caracteres    21
+mesures journalisees dans MLflow : experience tp10-api-securite

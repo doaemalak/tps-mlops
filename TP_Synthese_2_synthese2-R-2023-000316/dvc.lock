@@ -1,0 +1,104 @@
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: data/brut/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: 68a57c72d5eeb4c5256fba3322393d32
+      size: 530243
+    - path: src/commun.py
+      hash: md5
+      md5: 70e722e767b9f3804ce1e5c9dc19f1f8
+      size: 573
+    - path: src/preparation.py
+      hash: md5
+      md5: a90de729201ad9fb9eea32c427a97fdd
+      size: 1114
+    - path: src/preparer.py
+      hash: md5
+      md5: fb4d1bb8629fe1ca589cac303e0a1679
+      size: 947
+    - path: src/validation.py
+      hash: md5
+      md5: 0dbd31067ac4cac458c73993f5b801aa
+      size: 2033
+    params:
+      params.yaml:
+        graine: 316
+        preparation:
+          test_size: 0.25
+        validation.colonnes:
+        - CODE
+        - NOM
+        - DCI1
+        - DOSAGE1
+        - UNITE_DOSAGE1
+        - FORME
+        - PRESENTATION
+        - PPV
+        - PH
+        - PRIX_BR
+        - PRINCEPS_GENERIQUE
+        - TAUX_REMBOURSEMENT
+        validation.lignes_min: 1000
+        validation.statuts_admis:
+        - P
+        - G
+        validation.taux_admis:
+        - 0%
+        - 70%
+    outs:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: a710eadc0624f0a81fb105603c807ff5
+      size: 54015
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: ef02face5cbcbf4198bf75af5878de03
+      size: 162480
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: ef02face5cbcbf4198bf75af5878de03
+      size: 162480
+    - path: src/entrainer.py
+      hash: md5
+      md5: aa793a356a7f3f3946a410b142420872
+      size: 736
+    params:
+      params.yaml:
+        entrainement:
+          n_estimators: 200
+          max_depth: 12
+        graine: 316
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: 3a182034dda5f2bc6e5e780e5718e1ea
+      size: 10066569
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: a710eadc0624f0a81fb105603c807ff5
+      size: 54015
+    - path: models/model.pkl
+      hash: md5
+      md5: 3a182034dda5f2bc6e5e780e5718e1ea
+      size: 10066569
+    - path: src/evaluer.py
+      hash: md5
+      md5: b73d361875259eb0f6b17bd2e4c2cdf2
+      size: 1226
+    params:
+      params.yaml:
+        validation.seuil_f1: 0.65
+    outs:
+    - path: reports/metrics.json
+      hash: md5
+      md5: af7959530d422cbc0b39f656679256d6
+      size: 61

@@ -1,0 +1,7 @@
+name: synthese2-R-2023-000316
+
+entry_points:
+  main:
+    parameters:
+      profondeur: {type: float, default: 12}
+    command: "python src/principal.py --profondeur {profondeur}"

@@ -1,0 +1,18 @@
+{
+  "prediction": 0.5154,
+  "base": 0.3902,
+  "contributions": {
+    "ppv": 0.0162,
+    "ph": 0.043,
+    "prix_br": 0.0295,
+    "ecart_br": -0.0006,
+    "dosage": 0.0666,
+    "generique=0": -0.002,
+    "generique=1": -0.0027,
+    "nb_meme_dci": 0.0344,
+    "injectable=0": -0.048,
+    "injectable=1": -0.0363,
+    "comprime=0": 0.0122,
+    "comprime=1": 0.0128
+  }
+}

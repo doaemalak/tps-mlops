@@ -1,0 +1,14 @@
+{
+  "remboursement-rf": {
+    "port": 8000,
+    "mediane_ms": 59.2,
+    "min_ms": 19.6,
+    "max_ms": 95.0
+  },
+  "remboursement-automl": {
+    "port": 8100,
+    "mediane_ms": 627.8,
+    "min_ms": 463.1,
+    "max_ms": 949.9
+  }
+}

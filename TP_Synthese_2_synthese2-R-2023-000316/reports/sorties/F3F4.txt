@@ -1,0 +1,31 @@
+$ python src/xp_shap.py
+--- F3 medicament personnel
+NOM                  ZINOXIME 1.5 G IV
+DCI1                 CEFUROXIME
+CODE                 6118010121968
+FORME                POUDRE POUR SOLUTION INJECTABLE
+PRINCEPS_GENERIQUE   G
+TAUX_REMBOURSEMENT   0%
+ppv            58.1
+ph             38.4
+prix_br        58.1
+ecart_br        0.0
+dosage          1.5
+generique       1.0
+nb_meme_dci    14.0
+injectable      1.0
+comprime        0.0
+probabilite predite : 0.5622 | classe predite au seuil 0,5 : 1 | classe reelle : 1 (taux 0%) | correct
+--- F4 SHAP (TreeExplainer, classe 1)
+valeur de base : 0.3336
+  nb_meme_dci  +0.0823   (valeur 14)
+  dosage       +0.0733   (valeur 1.5)
+  ph           +0.0455   (valeur 38.4)
+  injectable   -0.0432   (valeur 1)
+  prix_br      +0.0303   (valeur 58.1)
+  generique    -0.0264   (valeur 1)
+  comprime     +0.0255   (valeur 0)
+  ppv          +0.0235   (valeur 58.1)
+  ecart_br     +0.0177   (valeur 0.0)
+base + somme des contributions = 0.3336 +0.2286 = 0.5622 | prediction 0.5622
+graphiques : reports/shap_medicament.png, reports/shap_global.png

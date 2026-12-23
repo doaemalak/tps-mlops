@@ -1,0 +1,86 @@
+$ python src/enregistrer_automl.py
+FLAML : xgboost F1 0.8135 | H2O : StackedEnsemble_AllModels_1_AutoML_1_20261105_163624 F1 0.8237
+Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         2 mins 44 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 25 days
+H2O_cluster_name:           douae
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.908 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.11.9 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+stackedensemble prediction progress: |C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+███████████████████████████████████████████| (done) 100%
+Downloading artifacts:   0%|          | 0/8 [00:00<?, ?it/s]Downloading artifacts:  12%|█▎        | 1/8 [00:00<?, ?it/s]Downloading artifacts:  25%|██▌       | 2/8 [00:00<?, ?it/s]Downloading artifacts:  38%|███▊      | 3/8 [00:00<?, ?it/s]Downloading artifacts:  50%|█████     | 4/8 [00:00<00:00, 251.21it/s]Downloading artifacts:  62%|██████▎   | 5/8 [00:00<00:00, 314.02it/s]Downloading artifacts:  75%|███████▌  | 6/8 [00:00<00:00, 376.82it/s]Downloading artifacts:  88%|████████▊ | 7/8 [00:00<00:00, 385.49it/s]Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 440.56it/s]Downloading artifacts: 100%|██████████| 8/8 [00:00<00:00, 440.56it/s]
+Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         2 mins 53 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 25 days
+H2O_cluster_name:           douae
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.908 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.11.9 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+Successfully registered model 'remboursement-automl'.
+2026/11/05 15:38:59 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: remboursement-automl, version 1
+Created version '1' of model 'remboursement-automl'.
+🏃 View run registre automl h2o | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/cadae513bfd84dc0853f8cacbada54e9
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+remboursement-automl version 1 : alias ['production'] | run cadae513bfd84dc0853f8cacbada54e9
+Closing connection _sid_803e at exit
+H2O session _sid_803e closed.
+Closing connection _sid_8589 at exit
+H2O session _sid_8589 closed.
+$ python src/latence.py
+remboursement-rf       port 8000 : HTTP 200 {"predictions": [1]}
+                       50 requetes : mediane 59.2 ms | min 19.6 | max 95.0
+remboursement-automl   port 8100 : HTTP 200 {"predictions": [{"predict": 1, "p0": 0.0728021862065076, "p1": 0.9271978137934924}]}
+                       50 requetes : mediane 627.8 ms | min 463.1 | max 949.9

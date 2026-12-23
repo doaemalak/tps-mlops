@@ -1,0 +1,43 @@
+$ prefect work-pool create --type process pool-synthese2
+Created work pool 'pool-synthese2'!
+
+To start a worker for this work pool, run:
+
+        prefect worker start --pool pool-synthese2
+
+└── UUID: b38504b4-3f46-4027-9fef-d184b8dc77c6
+└── Type: process
+└── Description: None
+└── Status: Not ready
+└── URL: http://127.0.0.1:4200/work-pools/work-pool/pool-synthese2
+
+$ prefect --no-prompt deploy flows/flow_reentrainement.py:reentrainement --name mensuel --pool pool-synthese2 --cron 15 3 1 * * --timezone Africa/Casablanca
+Unable to read the specified config file. Reason: [Errno 2] No such file or 
+directory: 'prefect.yaml'. Skipping.
+Your Prefect workers will attempt to load your flow from: 
+C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py. To 
+see more options for managing your flow's code, run:
+
+        $ prefect init
+
+┌─────────────────────────────────────────────────────────────────────────────┐
+│ Deployment 'reentrainement-medicaments/mensuel' successfully created with   │
+│ id '6c1c7816-7c2b-4d48-be22-241c75fd5cab'.                                  │
+└─────────────────────────────────────────────────────────────────────────────┘
+
+View Deployment in UI: http://127.0.0.1:4200/deployments/deployment/6c1c7816-7c2b-4d48-be22-241c75fd5cab
+
+
+To execute flow runs from these deployments, start a worker in a separate 
+terminal that pulls work from the 'pool-synthese2' work pool:
+
+        $ prefect worker start --pool 'pool-synthese2'
+
+To schedule a run for this deployment, use the following command:
+
+        $ prefect deployment run 'reentrainement-medicaments/mensuel'
+
+deploiement mensuel | planification [('15 3 1 * *', 'Africa/Casablanca')]
+polar-pudu Scheduled 2026-12-01T03:15:00Z
+rustling-basilisk Scheduled 2027-01-01T03:15:00Z
+evasive-gopher Scheduled 2027-02-01T03:15:00Z

@@ -1,0 +1,7 @@
+Test 7 - Django, montant -5 : formulaire refuse (Assurez-vous que cette valeur est superieure ou egale a 0.01.)
+$ docker logs fraude-tp11   (aucune ligne prediction / POST)
+2026-12-02 16:16:13,019 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)

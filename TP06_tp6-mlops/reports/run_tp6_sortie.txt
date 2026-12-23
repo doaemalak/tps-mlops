@@ -1,0 +1,101 @@
+﻿
+[1] Environnement, serveur MLflow et Java
+  h2o 3.46.0.12 | flaml 2.7.0 | mlflow 3.17.2 | lightgbm 4.7.0
+  Java 11 (C:\Program Files\Java\jdk-11\bin\java.exe) | MLflow joignable sur http://127.0.0.1:5000
+
+[2] Etape 1 : plateforme H2O
+  H2O demarre (PID 23412) : H2O Flow sur http://127.0.0.1:54321
+
+[3] Etape 2 : AutoML H2O (max_models=10, seed=42) -> registre fraude-h2o
+  Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+  18:34:44.454: AutoML: XGBoost is not available; skipping it.
+  projet AutoML : AutoML_1_20261101_183444
+                                                 model_id      auc  logloss
+     StackedEnsemble_AllModels_1_AutoML_1_20261101_183444 0.986956 0.092770
+  StackedEnsemble_BestOfFamily_1_AutoML_1_20261101_183444 0.986729 0.093171
+                           GBM_1_AutoML_1_20261101_183444 0.985608 0.098493
+              GBM_grid_1_AutoML_1_20261101_183444_model_1 0.985132 0.103889
+              GBM_grid_1_AutoML_1_20261101_183444_model_2 0.984455 0.104019
+                           GBM_5_AutoML_1_20261101_183444 0.982575 0.110330
+                           GBM_2_AutoML_1_20261101_183444 0.982414 0.110291
+                           GBM_3_AutoML_1_20261101_183444 0.981199 0.114474
+  modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261101_183444 | F1 test = 0.8613
+  Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+  Registered model 'fraude-h2o' already exists. Creating a new version of this model...
+  Created version '3' of model 'fraude-h2o'.
+
+[4] Etape 4 : alias production et point de terminaison H2O (port 8100)
+  version 3 promue
+  serve-8100 sert models:/fraude-h2o@production sur le port 8100 | chauffe : HTTP 200 en 0.7 s
+
+[5] Etape 5 : client H2O, 3 series de 50 appels
+  -- serie 1
+  reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+  requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8100): Read timed out. (read timeout=10)
+  serie 1 interrompue : un appel a depasse le delai de 10 s du client
+  -- serie 2
+  reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+  mediane 613.1 ms
+  p95     1007.7 ms
+  -- serie 3
+  reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+  requests.exceptions.ReadTimeout: HTTPConnectionPool(host='127.0.0.1', port=8100): Read timed out. (read timeout=10)
+  serie 3 interrompue : un appel a depasse le delai de 10 s du client
+
+[6] Etape 6 : FLAML (max_iter=25, seed=42) -> registre fraude-flaml
+  Registered model 'fraude-flaml' already exists. Creating a new version of this model...
+  Created version '2' of model 'fraude-flaml'.
+  modele retenu : lgbm | F1 test = 0.8359
+  version 2 promue
+  serve-8101 sert models:/fraude-flaml@production sur le port 8101 | chauffe : HTTP 200 en 0.2 s
+  -- serie 1
+  reponse : 200 {'predictions': [1]}
+  mediane 50.5 ms
+  p95     57.9 ms
+  -- serie 2
+  reponse : 200 {'predictions': [1]}
+  mediane 50.4 ms
+  p95     61.2 ms
+  -- serie 3
+  reponse : 200 {'predictions': [1]}
+  mediane 47.3 ms
+  p95     154.6 ms
+
+[7] Etape 7 : panne controlee
+  h2o arrete (port 54321 libre)
+  H2O arrete -> port 8101 (FLAML) : HTTP 200 {"predictions": [1]}
+  H2O arrete -> port 8100 (H2O) :
+  HTTP 400 BAD_REQUEST : Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.
+    raise H2OConnectionError("Unexpected HTTP error: %s" % e)
+    h2o.exceptions.H2OConnectionError: Unexpected HTTP error: HTTPConnectionPool(host='127.0.0.1', port=54321): Max retries exceeded with url: /3/PostFile (Caused by NewConnectionError("HTTPConnection(host='127.0.0.1', port=54321): Failed to establish a new connection: [WinError 10061] Aucune connexion n’a pu être établie car l’ordinateur cible l’a expressément refusée"))
+  H2O demarre (PID 18080) : H2O Flow sur http://127.0.0.1:54321
+  H2O redemarre, service 8100 inchange :
+  HTTP 400 BAD_REQUEST : Encountered an unexpected error while evaluating the model. Verify that the serialized input Dataframe is compatible with the model for inference.
+    h2o.exceptions.H2OResponseError: Server error water.exceptions.H2OKeyNotFoundArgumentException:
+    Error: Object 'StackedEnsemble_AllModels_1_AutoML_1_20261101_183444' not found in function: predict for argument: model
+  serve-8100 arrete (port 8100 libre)
+  serve-8100 sert models:/fraude-h2o@production sur le port 8100 | chauffe : HTTP 200 en 0.7 s
+  reponse : 200 {'predictions': [{'predict': 1, 'p0': 6.510154972994009e-06, 'p1': 0.999993489845027}]}
+  mediane 513.3 ms
+  p95     542.1 ms
+
+[8] Etape 8 : tableau comparatif et journalisation MLflow
+  fichiers du modele H2O   : ['MLmodel', 'conda.yaml', 'input_example.json', 'model.h2o', 'python_env.yaml', 'registered_model_meta', 'requirements.txt', 'serving_input_example.json']
+  fichiers du modele FLAML : ['MLmodel', 'conda.yaml', 'input_example.json', 'model.pkl', 'python_env.yaml', 'registered_model_meta', 'requirements.txt', 'serving_input_example.json']
+  | Critere | Manuel (TP 3) | H2O AutoML | FLAML |
+  |---|---|---|---|
+  | F1 sur le jeu test | 0.8669 | 0.8613 | 0.8359 |
+  | Modele retenu | foret 500 arbres, prof. 16 | Stacked Ensemble (AllModels) | LightGBM (lgbm) |
+  | Latence mediane (client) | - | 613 a 613 ms (1 series) | 47 a 50 ms (3 series) |
+  | Taille du modele | 22,2 Mo (model.skops, TP 3) | 5.4 Mo (dossier MLflow) | 46 Ko (dossier MLflow) ; 44 Ko (.pkl) |
+  | Dependances en prod | Python | Python + Java 8-17 + serveur H2O demarre | Python |
+  | Reponse du service | classe | classe + probabilites p0 / p1 | classe |
+  | Reproductibilite | graine fixee | oui en max_models + seed ; non en secondes | oui en max_iter + seed |
+  | Explicabilite | importances de la foret | faible : meta-modele sur 10 modeles | bonne : un seul modele de gradient boosting, importances |
+  | Resistance aux pannes | - | non : le modele vit dans la memoire d'H2O | oui : autonome |
+  comparaison journalisee dans MLflow
+  serve-8100 arrete (port 8100 libre)
+  serve-8101 arrete (port 8101 libre)
+  h2o arrete (port 54321 libre)
+
+TP6 termine en 603 s - resultats dans MLflow : http://127.0.0.1:5000 (experience tp6-automl-deploiement, modeles fraude-h2o / fraude-flaml)

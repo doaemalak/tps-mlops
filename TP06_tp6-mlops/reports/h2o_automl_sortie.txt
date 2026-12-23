@@ -1,0 +1,84 @@
+﻿Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         41 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 20 days
+H2O_cluster_name:           douae
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.928 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.11.9 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+17:36:12.247: AutoML: XGBoost is not available; skipping it.
+C:\Users\douae\mlops\tp6-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+projet AutoML : AutoML_1_20261031_173612
+                                               model_id      auc  logloss
+   StackedEnsemble_AllModels_1_AutoML_1_20261031_173612 0.986956 0.092770
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261031_173612 0.986729 0.093171
+                         GBM_1_AutoML_1_20261031_173612 0.985608 0.098493
+            GBM_grid_1_AutoML_1_20261031_173612_model_1 0.985132 0.103889
+            GBM_grid_1_AutoML_1_20261031_173612_model_2 0.984455 0.104019
+                         GBM_5_AutoML_1_20261031_173612 0.982575 0.110330
+                         GBM_2_AutoML_1_20261031_173612 0.982414 0.110291
+                         GBM_3_AutoML_1_20261031_173612 0.981199 0.114474
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+2026/10/31 16:37:38 INFO mlflow.tracking.fluent: Experiment with name 'tp6-automl-deploiement' does not exist. Creating a new experiment.
+modele retenu : StackedEnsemble_AllModels_1_AutoML_1_20261031_173612 | F1 test = 0.8613
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+Checking whether there is an H2O instance running at http://localhost:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         3 mins 16 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 20 days
+H2O_cluster_name:           douae
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.909 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://localhost:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.11.9 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+C:\Users\douae\mlops\tp6-mlops\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+Successfully registered model 'fraude-h2o'.
+2026/10/31 16:39:07 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: fraude-h2o, version 1
+Created version '1' of model 'fraude-h2o'.
+Closing connection _sid_84b9 at exit
+H2O session _sid_84b9 closed.
+Closing connection _sid_a171 at exit
+H2O session _sid_a171 closed.

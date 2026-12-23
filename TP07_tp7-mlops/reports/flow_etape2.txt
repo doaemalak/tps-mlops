@@ -1,0 +1,43 @@
+﻿17:50:04.531 | INFO    | Flow run 'fresh-cuscus' - Beginning flow run 'fresh-cuscus' for flow 'reentrainement-fraude'
+17:50:04.563 | INFO    | Flow run 'fresh-cuscus' - View at http://127.0.0.1:4200/runs/flow-run/16ef8fa6-610f-4f05-b406-da494e1c0696
+Exception in thread Thread-2 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045, in _bootstrap_inner
+Exception in thread Thread-3 (_readerthread):
+Traceback (most recent call last):
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 1045, in _bootstrap_inner
+    self.run()
+    self.run()
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982, in run
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\threading.py", line 982, in run
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1599, in _readerthread
+    self._target(*self._args, **self._kwargs)
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\subprocess.py", line 1599, in _readerthread
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 23, in decode
+    buffer.append(fh.read())
+                  ^^^^^^^^^
+  File "C:\Users\douae\AppData\Local\Programs\Python\Python311\Lib\encodings\cp1252.py", line 23, in decode
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8d in position 230: character maps to <undefined>
+    return codecs.charmap_decode(input,self.errors,decoding_table)[0]
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+UnicodeDecodeError: 'charmap' codec can't decode byte 0x8f in position 454: character maps to <undefined>
+17:51:33.731 | INFO    | Task run 'rejouer_pipeline-ba7' - Task run failed with exception: TypeError("'NoneType' object is not subscriptable") - Retry 1/2 will start 10 second(s) from now
+17:51:45.347 | INFO    | Task run 'rejouer_pipeline-ba7' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Stage 'journaliser' didn't change, skipping
+Data and pipelines are up to date.
+
+17:51:45.386 | INFO    | Task run 'rejouer_pipeline-ba7' - Finished in state Completed()
+17:51:45.444 | INFO    | Task run 'lire_metriques-bd9' - Finished in state Completed()
+17:51:45.486 | INFO    | Task run 'valider-f73' - F1 0.8636 >= 0.82 : modele accepte
+17:51:45.509 | INFO    | Task run 'valider-f73' - Finished in state Completed()
+17:51:45.542 | INFO    | Task run 'notifier-b1b' - NOTIFICATION equipe : nouveau modele F1=0.8636
+17:51:45.559 | INFO    | Task run 'notifier-b1b' - Finished in state Completed()
+17:51:46.673 | INFO    | Flow run 'fresh-cuscus' - Finished in state Completed()

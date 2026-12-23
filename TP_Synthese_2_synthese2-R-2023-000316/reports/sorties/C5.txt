@@ -1,0 +1,13 @@
+$ python src/registre.py predire production
+models:/remboursement-rf@production -> version 2 (entrainee sur donnees-v2) ; donnees lues : donnees-v2
+medicament personnel : ZINOXIME 1.5 G IV | CODE 6118010121968 | nb_meme_dci 14
+probabilite de non remboursement : 0.8277 | classe predite : 1
+# retour arriere : on deplace seulement l'alias
+$ python src/registre.py alias production 1
+version 1 : alias ['production', 'staging'] | donnees donnees-v1
+version 2 : alias [] | donnees donnees-v2
+# meme commande, meme uri, code inchange
+$ python src/registre.py predire production
+models:/remboursement-rf@production -> version 1 (entrainee sur donnees-v1) ; donnees lues : donnees-v2
+medicament personnel : ZINOXIME 1.5 G IV | CODE 6118010121968 | nb_meme_dci 14
+probabilite de non remboursement : 0.5622 | classe predite : 1

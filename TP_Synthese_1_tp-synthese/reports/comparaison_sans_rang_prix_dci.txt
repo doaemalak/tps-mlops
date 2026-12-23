@@ -1,0 +1,10 @@
+﻿jeu de variables : sans_rang_prix_dci (11 variables) | train 4437 / test 1480
+algorithme               famille                            F1  prec. rappel    duree
+regression_logistique    modele lineaire                0.6960 0.6984 0.6935    0.22s
+knn                      plus proches voisins           0.7312 0.7022 0.7627    0.04s
+arbre_decision           arbre de decision seul         0.7505 0.6904 0.8220    0.07s
+gradient_boosting        boosting de gradient           0.7829 0.7533 0.8150    7.24s
+hist_gradient_boosting   boosting de gradient           0.8125 0.7827 0.8446    7.32s
+svm_rbf                  machine a vecteurs de support  0.7393 0.7100 0.7712    1.78s
+bayes_naif               bayesien naif                  0.6566 0.4933 0.9816    0.01s
+reseau_neurones          reseau de neurones simple      0.7157 0.7030 0.7288    1.35s

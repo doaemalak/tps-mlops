@@ -1,0 +1,8 @@
+$ python src/flaml_automl.py
+modele de reference : {'f1': 0.733, 'precision': 0.8184, 'recall': 0.6637} | donnees donnees-v2
+budget  60 s : modele retenu lgbm | F1 validation interne 0.7685 | F1 test 0.7829 | precision 0.8018 | rappel 0.7648 | 9 essais
+   reglages : {'n_estimators': 393, 'num_leaves': 36, 'min_child_samples': 35, 'learning_rate': 1.0, 'log_max_bin': 5, 'colsample_bytree': np.float64(0.8313), 'reg_alpha': np.float64(0.0035), 'reg_lambda': np.float64(31.6796)}
+🏃 View run flaml 60 s | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/56e411dd3c47418dab7fb148108f5878
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+🏃 View run flaml 120 s | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/347a5c7d201744cc9ecfc32a225a3743
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8

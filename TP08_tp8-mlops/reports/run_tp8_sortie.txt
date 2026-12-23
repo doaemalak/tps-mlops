@@ -1,0 +1,85 @@
+﻿
+[1] Outils, serveur MLflow et bibliotheques
+  shap 0.51.0 | interpret 0.7.8 | fairlearn 0.15.0 | h2o 3.46.0.12 | sklearn 1.9.1 | numba 0.67.0
+  OK  .venv du TP : numba et matplotlib se chargent (non bloques par Smart App Control)
+  OK  environnement Orange : numba et matplotlib se chargent (non bloques par Smart App Control)
+  OK  serveur MLflow joignable : http://127.0.0.1:5000
+
+[2] Donnees v1 du TP 4 et pipeline DVC (modele du TP 3 : 300 arbres, profondeur 12)
+  OK  data/transactions.csv = version v1 (md5 cf9f6f86)
+  OK  dvc repro sans erreur
+  OK  pipeline a jour : F1 0.8636
+
+[3] Partie A, etapes 1 a 4 : importance, PDP/ICE, SHAP local et global
+  P(fraude) Mme Benali : 0.8899
+  OK  etape 1 : P(fraude) 0.8899
+  OK  etape 1 : montant en tete (MDI 0.480, permutation 0.591)
+  OK  etape 2 : PDP du montant de 0.004 a 0.447 (reports/pdp_ice.png)
+  OK  etape 3 : valeur de base SHAP 0.1153
+  OK  etape 3 : nuit +0.3677, premiere cause
+  OK  etape 3 : efficacite, base + contributions = prediction (0.8899)
+  OK  etape 4 : SHAP global, montant 0.1155 en tete (3 graphiques)
+
+[4] Partie A, etapes 5 a 7 : LIME, contrefactuels, fuite de donnees
+  OK  etape 5 : regle LIME 'montant > 1007.36'
+  OK  etape 5 : 500 voisins, anciennete +0.060 (graine 1) contre -0.007 (graine 0)
+  OK  etape 6 : le meme paiement de jour -> P 0.098
+  OK  etape 6 : montant <= 530 MAD, anciennete >= 92 mois
+  OK  etape 7 : F1 0.9323 avec la colonne statut_enquete
+  OK  etape 7 : la permutation denonce statut_enquete (0.754)
+
+[5] Partie A, etapes 8 a 10 : modeles lisibles, EBM et monotonie, equite
+  
+  OK  etape 8 : logistique + log(montant) F1 0.8593
+  OK  etape 8 : arbre profondeur 3, Mme Benali feuille 13, P 0.983
+  OK  etape 9 : EBM F1 0.8538
+  OK  etape 9 : explication exacte de l EBM -> P 0.984
+  OK  etape 9 : boosting monotone F1 0.8527 (reports/monotonie.png)
+  OK  etape 9 : substitut prof. 3, 92.1 % mais 56.9 % sur les fraudes
+  OK  etape 10 : groupe A, fausses alertes 1.08 %
+  OK  etape 10 : groupe B, fausses alertes 2.13 % (deux fois plus)
+
+[6] Etape 11 : fiche modele et explications dans MLflow
+  OK  MODEL_CARD.md : rubrique Limites connues completee
+  explications et fiche modele journalisees
+  OK  run xai-foret-v1 : explications/ (5 images) + MODEL_CARD.md, ecart_fausses_alertes 0.0105
+
+[7] Etape 12 : Orange Explain (vrais widgets, hors ecran)
+  Feature Importance (AUC, 5 permutations) : {'montant': 0.275, 'nuit': 0.094, 'freq_24h': 0.083, 'anciennete': 0.058}
+  Explain Prediction (Mme Benali, classe 1) : prediction 0.91 ; valeur de base 0.11
+     montant      +0.384
+     nuit=0       +0.184
+     nuit=1       +0.173
+     anciennete   +0.092
+     freq_24h     -0.026
+  workflows/explication-tp8.ows : 11505 octets, 8 widgets, 11 liens
+  OK  Explain Prediction : prediction 0.9148, valeur de base 0.1072 (cours : 0,91 et 0,11)
+  OK  Feature Importance (baisse d AUC) : montant en tete
+  OK  workflow enregistre : workflows/explication-tp8.ows
+
+[8] Etape 13 : H2O AutoML et contributions SHAP
+  17:52:31.101: AutoML: XGBoost is not available; skipping it.
+  XGBoost indisponible sur cette plateforme : meilleur GBM (arbres, contributions SHAP exactes)
+  modele explique : GBM_1_AutoML_1_20261103_175230
+  Mme Benali (log-cote) : {'montant': 4.407, 'anciennete': 1.327, 'freq_24h': -0.128, 'nuit': 3.648, 'BiasTerm': -5.846}
+  P(fraude) = 0.968
+  OK  log-cote : somme 3.408 -> 1/(1+e^-z) = 0.968 = P(fraude) 0.968
+  OK  graphique SHAP depuis les contributions H2O : reports/h2o_shap.png
+
+[9] Etape 14 : garde-fou d explicabilite dans Prefect
+  16:55:21.786 | INFO    | Task run 'controler-005' - explications plausibles : montant en tete (44%)
+  OK  modele du TP 3 accepte : montant en tete (44 %)
+  16:55:44.069 | ERROR   | Task run 'controler-298' - Task run failed with exception: ValueError("variables non autorisees : ['statut_enquete']")
+  16:55:44.101 | ERROR   | Task run 'controler-298' - Finished in state Failed("Task run encountered an exception ValueError: variables non autorisees :
+  OK  modele avec fuite refuse : statut_enquete non autorisee
+  16:56:03.739 | ERROR   | Task run 'controler-23c' - Task run failed with exception: ValueError('montant_verifie represente 64% de l importance')
+  16:56:03.755 | ERROR   | Task run 'controler-23c' - Finished in state Failed('Task run encountered an exception ValueError: montant_verifie represente
+  OK  question 8 : nom anodin autorise -> garde-fou 2 (64 % > 60 %)
+  16:56:28.676 | INFO    | Task run 'controler-fd1' - explications plausibles : montant en tete (44%)
+  16:56:28.734 | INFO    | Task run 'notifier-31b' - NOTIFICATION equipe : nouveau modele F1=0.8636
+  16:56:29.847 | INFO    | Flow run 'serious-parrot' - Finished in state Completed()
+  OK  flux reentrainement-fraude : valider -> controler les explications -> notifier
+  h2o arrete
+  prefect-serveur arrete
+
+TP8 termine en 746 s - MLflow : http://127.0.0.1:5000 (experience tp8-explicabilite) | sorties : reports\sorties\

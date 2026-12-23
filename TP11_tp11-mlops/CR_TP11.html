@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="fr"><head><meta charset="utf-8">
+<title>Compte rendu TP 11 - Applications web et mobile pour le modele</title>
+<style>
+ @page{size:A4;margin:16mm 15mm}
+ body{font-family:Calibri,Arial,sans-serif;color:#22304F;font-size:11pt;line-height:1.45;max-width:900px;margin:auto}
+ h1{color:#1B2A5B;font-size:20pt;margin:0 0 4px}
+ h2{color:#1B2A5B;border-bottom:2px solid #00B396;padding-bottom:3px;margin-top:26px;font-size:14pt}
+ h3{color:#0B4F47;font-size:12pt;margin:16px 0 6px}
+ .sous{color:#6B7791;margin-bottom:14px}
+ table{border-collapse:collapse;width:100%;margin:8px 0;font-size:10pt}
+ th,td{border:1px solid #C9D4EC;padding:4px 6px;text-align:left;vertical-align:top}
+ th{background:#E8EEF8}
+ pre{background:#0c0c0c;color:#cccccc;padding:8px 10px;font-size:8.5pt;white-space:pre-wrap;border-radius:4px}
+ figure{margin:8px 0;display:inline-block;vertical-align:top;text-align:center}
+ figure img{border:1px solid #C9D4EC}
+ figcaption{font-size:9pt;color:#6B7791}
+ figure{margin:6px 4px} .w{width:320px} .m{width:150px}
+ .note{background:#FFF7E0;border-left:4px solid #E3A008;padding:6px 10px;font-size:10pt}
+ .q{font-weight:bold;margin-top:12px}
+ .pb{page-break-before:always}
+</style></head><body>
+
+<h1>TP 11 - Applications web et mobile pour le modele</h1>
+<div class="sous">Flask, Django, React Native et Flutter branches sur l'API de detection de fraude - Windows, entierement en local - 2 decembre 2026</div>
+
+<p>Le projet <code>tp11-projet/</code> rassemble l'API du TP 10 (avec CORS lu dans <code>.env</code>), deux sites web
+(Flask avec le modele embarque, Django qui appelle l'API et garde un historique) et l'application mobile dans
+les deux parcours (React Native/Expo et Flutter). Fil rouge : le dossier de Mme Benali (1800 MAD, 30 mois,
+4 operations, nuit) donne <b>0,8899</b> partout : API locale, Flask, Django, React Native, Flutter et conteneur.</p>
+<p class="note">Adaptations au poste : le port 8000 etait occupe par un autre conteneur Docker (arrete pendant le TP) ;
+le port 5000 est occupe par le serveur MLflow, donc Flask tourne sur <b>5001</b>. Django 5.2 (Python 3.11).
+Le test 8 (mode avion sur telephone) n'a pas ete joue faute de telephone avec Expo Go.</p>
+
+<h2>Partie A - Preparer l'API (etapes 1 a 3)</h2>
+<pre>INFO:     Loading environment from '.env'
+2026-12-02 15:58:03,154 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+
+$ python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"5b6c2510"}
+$ python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE
+$ python appel.py GET http://10.22.89.173:8000/health      (adresse wifi du poste)
+200 OK</pre>
+<table><tr><th>Champ envoye</th><th>Type</th><th>Bornes</th><th>Champ renvoye</th><th>Type</th></tr>
+<tr><td>montant</td><td>number</td><td>&gt; 0 et &le; 1 000 000</td><td>fraude</td><td>boolean</td></tr>
+<tr><td>anciennete</td><td>integer</td><td>0 a 600</td><td>probabilite</td><td>number</td></tr>
+<tr><td>freq_24h</td><td>integer</td><td>0 a 500</td><td>version_modele</td><td>string</td></tr>
+<tr><td>nuit</td><td>integer</td><td>0 ou 1</td><td>id_requete</td><td>string</td></tr></table>
+<p>Codes : 200 prediction, 401 cle absente ou invalide, 422 donnees invalides, 429 plus de 60 requetes/minute.</p>
+<figure><img class="w" src="captures/etape03_contrat_docs.jpg"><figcaption>/docs : POST /v1/predict</figcaption></figure>
+
+<h2 class="pb">Partie B - Sites web Flask et Django (etapes 4 a 9)</h2>
+<h3>Flask : le modele dans le site</h3>
+<figure><img class="w" src="captures/etape04_flask_v1_benali.jpg"><figcaption>v1 - Mme Benali : 0.8899</figcaption></figure>
+<figure><img class="w" src="captures/etape04_flask_v1_moins5.jpg"><figcaption>v1 - montant -5 : verdict absurde (0.0011)</figcaption></figure>
+<figure><img class="w" src="captures/etape04_flask_v1_abc.jpg"><figcaption>v1 - montant abc</figcaption></figure>
+<figure><img class="w" src="captures/etape05_flask_v2_moins5.jpg"><figcaption>v2 - montant -5 refuse (bornes)</figcaption></figure>
+
+<h3>Django : le site appelle l'API et garde l'historique</h3>
+<figure><img class="w" src="captures/etape09_django_benali.jpg"><figcaption>Mme Benali : 0,8899, ref. 56c436de</figcaption></figure>
+<figure><img class="w" src="captures/etape09_django_moins5_serveur.jpg"><figcaption>montant -5 refuse par Django</figcaption></figure>
+<figure><img class="w" src="captures/etape09_django_api_arretee.jpg"><figcaption>API arretee : message clair</figcaption></figure>
+<figure><img class="w" src="captures/etape09_django_admin_historique.jpg"><figcaption>Administration : 3 verifications</figcaption></figure>
+<pre>Journal de l'API :
+prediction id=56c436de version=1.0.0 proba=0.8899 duree_ms=141.1
+prediction id=4594cc68 version=1.0.0 proba=0.0000 duree_ms=126.7
+prediction id=d7399380 version=1.0.0 proba=1.0000 duree_ms=132.8</pre>
+<p>Chaque reference de l'administration se retrouve dans le journal ; le test -5 n'apparait ni dans l'un ni dans l'autre.</p>
+
+<h2 class="pb">Partie C - Application mobile (etapes 10 a 14)</h2>
+<h3>Couche service testee sans ecran</h3>
+<pre>$ node --no-warnings essai.mjs                      (React Native)
+1. dossier Benali   -> fraude=true probabilite=0.8899 version=1.0.0 ref=c149cbdd   (495 ms)
+2. montant = -5     -> message affiche : "Donnees saisies invalides."               (16 ms)
+3. mauvaise cle     -> message affiche : "Application non autorisee."               (6 ms)
+4. API arretee      -> message affiche : "Pas de connexion au service."             (4 ms)
+5. API muette (3 s) -> message affiche : "Le service ne repond pas, reessayez."     (3022 ms)</pre>
+<pre>$ dart run bin/essai.dart                           (Flutter)
+1. dossier Benali   -> fraude=true probabilite=0.8899 version=1.0.0 ref=509ee940   (1169 ms)
+2. montant = -5     -> message affiche : "Donnees saisies invalides."               (36 ms)
+3. mauvaise cle     -> message affiche : "Application non autorisee."               (21 ms)
+4. API arretee      -> message affiche : "Pas de connexion au service."             (2074 ms)
+5. API muette (3 s) -> message affiche : "Le service ne repond pas, reessayez."     (3012 ms)</pre>
+<h3>Les quatre etats de l'ecran - React Native (port 8081)</h3>
+<figure><img class="m" src="captures/etape14_rn_etat1_saisie.jpg"><figcaption>1. saisie</figcaption></figure>
+<figure><img class="m" src="captures/etape17_test5_etat2_chargement.jpg"><figcaption>2. chargement</figcaption></figure>
+<figure><img class="m" src="captures/etape14_rn_etat3_resultat_benali.jpg"><figcaption>3. resultat</figcaption></figure>
+<figure><img class="m" src="captures/etape14_rn_etat4_erreur_moins5.jpg"><figcaption>4. erreur (-5)</figcaption></figure>
+<h3>Flutter (port 8082)</h3>
+<figure><img class="m" src="captures/etape14_flutter_etat1_saisie.jpg"><figcaption>saisie</figcaption></figure>
+<figure><img class="m" src="captures/etape14_flutter_etat3_resultat_benali.jpg"><figcaption>resultat (ref. ddef6732)</figcaption></figure>
+<figure><img class="m" src="captures/etape14_flutter_etat4_erreur_moins5.jpg"><figcaption>erreur (-5)</figcaption></figure>
+<pre>Journal de l'API : chaque appel depuis le navigateur est precede de la pre-verification CORS
+INFO:     127.0.0.1:59565 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-02 16:09:10,246 INFO prediction id=bcceed17 version=1.0.0 proba=0.8899 duree_ms=172.2   (React Native)
+INFO:     127.0.0.1:54630 - "OPTIONS /v1/predict HTTP/1.1" 200 OK
+2026-12-02 16:10:52,377 INFO prediction id=ddef6732 version=1.0.0 proba=0.8899 duree_ms=133.9   (Flutter)</pre>
+
+<h2 class="pb">Partie D - Conteneur, trace et plan de tests (etapes 15 a 17)</h2>
+<pre>$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+fraude-tp11  Up 13 seconds  0.0.0.0:8000->8000/tcp
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"a8a21c56"}
+$ docker logs fraude-tp11
+2026-12-02 16:11:53,025 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+2026-12-02 16:12:14,585 INFO prediction id=a0c6344a version=1.0.0 proba=0.8899 duree_ms=81.8    (application)
+2026-12-02 16:12:22,477 INFO prediction id=4fbce751 version=1.0.0 proba=0.8899 duree_ms=30.3    (Django)</pre>
+<figure><img class="m" src="captures/etape16_rn_conteneur_ref.jpg"><figcaption>application : ref. a0c6344a</figcaption></figure>
+<figure><img class="w" src="captures/etape16_django_conteneur_ref.jpg"><figcaption>Django : ref. 4fbce751</figcaption></figure>
+
+<h3>Plan de tests</h3>
+<table><tr><th>#</th><th>Test</th><th>Attendu</th><th>Obtenu</th></tr>
+<tr><td>1</td><td>Mme Benali</td><td>verdict, 0.8899, version, reference</td><td>Fraude probable, 0.8899, 1.0.0, a0c6344a</td></tr>
+<tr><td>2</td><td>montant -5</td><td>Donnees saisies invalides.</td><td>idem</td></tr>
+<tr><td>3</td><td>mauvaise cle</td><td>Application non autorisee.</td><td>idem</td></tr>
+<tr><td>4</td><td>conteneur arrete</td><td>Pas de connexion / Service indisponible</td><td>idem (app et Django)</td></tr>
+<tr><td>5</td><td>API muette</td><td>Le service ne repond pas, reessayez.</td><td>bouton grise ~8 s puis message</td></tr>
+<tr><td>6</td><td>sans CORS (web)</td><td>Pas de connexion au service.</td><td>idem + console « blocked by CORS policy »</td></tr>
+<tr><td>7</td><td>Django -5</td><td>refuse, aucune ligne dans le journal</td><td>idem</td></tr>
+<tr><td>8</td><td>mode avion</td><td>Pas de connexion au service.</td><td>non joue (pas de telephone)</td></tr></table>
+<figure><img class="m" src="captures/etape17_test3_mauvaise_cle.jpg"><figcaption>test 3</figcaption></figure>
+<figure><img class="m" src="captures/etape17_test4_conteneur_arrete_app.jpg"><figcaption>test 4 (app)</figcaption></figure>
+<figure><img class="m" src="captures/etape17_test5_api_muette.jpg"><figcaption>test 5</figcaption></figure>
+<figure><img class="m" src="captures/etape17_test6_sans_cors.jpg"><figcaption>test 6</figcaption></figure>
+<figure><img class="w" src="captures/etape17_test4_conteneur_arrete_django.jpg"><figcaption>test 4 (Django)</figcaption></figure>
+<figure><img class="w" src="captures/etape17_test7_django_moins5.jpg"><figcaption>test 7</figcaption></figure>
+<pre>Console du navigateur (test 6) :
+Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked
+by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+$ docker logs sans-cors
+2026-12-02 16:14:56,033 INFO origines web autorisees (CORS) : AUCUNE</pre>
+<p class="note">Test 6 : la pre-verification reussie juste avant etait en cache dans le navigateur (Access-Control-Max-Age = 600 s
+envoye par l'API) ; il n'a pas refait d'OPTIONS. Le POST a atteint l'API, mais le navigateur a bloque la reponse
+(pas d'en-tete Access-Control-Allow-Origin). Sans ce cache, le journal montre « OPTIONS /v1/predict 400 ».</p>
+
+<h2 class="pb">Reponses aux questions</h2>
+<p class="q">1. Pourquoi le modele ne proteste-t-il pas devant -5 ? Ou verifie-t-on les donnees ?</p>
+<p>Un modele n'est qu'une fonction mathematique : il calcule une probabilite pour n'importe quel vecteur de nombres, sans
+notion de ce qui est realiste. Un montant negatif n'existait pas dans les donnees d'entrainement, il est donc simplement place
+d'un cote des seuils des arbres (ici 0,0011). On verifie maintenant les donnees a quatre endroits : dans l'API (bornes Pydantic,
+422), dans Flask v2 (dictionnaire BORNES), dans le formulaire Django (min_value/max_value, avant tout appel) et dans le
+navigateur (champs de type number). L'application mobile s'appuie sur la verification de l'API et affiche son message.</p>
+
+<p class="q">2. Flask charge model.pkl, Django appelle l'API : quand une nouvelle version du modele arrive ?</p>
+<p>Avec Flask, chaque application qui embarque le modele doit etre mise a jour et redeployee (site, mobile, guichet...) :
+plusieurs copies du fichier et des verifications a garder synchronisees, et un risque que deux applications donnent des
+verdicts differents. Avec l'API, on remplace le modele (ou l'image du conteneur) a un seul endroit : Django et le mobile
+n'ont rien a changer tant que le contrat reste le meme, et la version_modele renvoyee montre la version utilisee. L'appel
+reseau ajoute en contrepartie une latence et une dependance a la disponibilite de l'API (d'ou le delai et le message d'erreur).</p>
+
+<p class="q">3. Role des fichiers Django ; que garde la base que le journal ne garde pas ?</p>
+<p><b>models.py</b> decrit la table Verification ; <b>forms.py</b> les champs et leurs bornes, verifies par Django ;
+<b>views.py</b> la fonction de la page (formulaire, appel de l'API, enregistrement) ; <b>urls.py</b> associe chaque adresse
+a une vue ; <b>admin.py</b> affiche l'historique dans l'administration. La base garde les donnees du dossier (montant,
+anciennete, operations, nuit) avec le verdict et la date : c'est l'historique metier dont l'agent a besoin, protege par
+le compte d'administration. Le journal de l'API ne garde que l'identifiant, la version, la probabilite et la duree : il
+sert a l'exploitation, peut etre lu par plus de monde et conserve longtemps, donc on n'y met aucune donnee personnelle.</p>
+
+<p class="q">4. Pourquoi CORS pour le navigateur et pas pour Django ou un telephone ? Et une page sur le port 8090 ?</p>
+<p>CORS est une regle appliquee par le navigateur : une page chargee depuis une origine (http://localhost:8081) ne peut lire
+la reponse d'une autre origine (http://localhost:8000) que si celle-ci l'autorise. Django appelle l'API de serveur a serveur
+avec requests, et une application native sur telephone n'est pas une page web : aucun navigateur n'applique la regle. Pour une
+page sur le port 8090, on ajoute http://localhost:8090 a ORIGINES_WEB dans api/.env puis on redemarre l'API (ou le conteneur),
+et on le verifie avec verifier_cors.py ; on ne touche pas a l'application.</p>
+
+<p class="q">5. localhost dans l'emulateur, 10.0.2.2 dans Chrome, kIsWeb, vrai telephone ?</p>
+<p>Dans l'emulateur Android, localhost designe l'emulateur lui-meme, pas le poste. 10.0.2.2 est l'alias du poste vu depuis
+l'emulateur ; il n'existe pas ailleurs, donc dans Chrome l'appel attend jusqu'au delai puis echoue. kIsWeb vaut true quand
+l'application tourne dans un navigateur : config.dart choisit alors localhost, et 10.0.2.2 sur l'emulateur. Pour un vrai
+telephone sur le meme wifi, on met l'adresse IP du poste, ici http://10.22.89.173:8000 (API lancee avec --host 0.0.0.0).</p>
+
+<p class="q">6. Pourquoi tester la couche service avant l'ecran ? Sans delai au cas 5 ?</p>
+<p>On isole la logique reseau : les cinq situations (succes, 422, 401, pas de connexion, pas de reponse) se rejouent en une
+commande, sans navigateur, et chaque panne doit donner un message lisible avant qu'on dessine l'ecran. Une erreur trouvee
+ensuite vient forcement de l'ecran. Sans delai d'attente, au cas 5 l'appel ne se terminerait jamais (le serveur muet garde la
+connexion ouverte) : le bouton resterait grise avec la roue qui tourne indefiniment, sans aucun message.</p>
+
+<p class="q">7. Les quatre etats et le bouton desactive</p>
+<p>Saisie (etat initial), chargement (appel en cours, roue), resultat (verdict, probabilite, version, reference) et erreur
+(message de la couche service). Le bouton est desactive pendant l'appel pour eviter les doubles envois (deux predictions et
+deux lignes de journal pour une seule verification, risque d'atteindre la limite de 60 par minute) et pour montrer a
+l'utilisateur que sa demande est prise en compte.</p>
+
+<p class="q">8. Pourquoi le passage d'uvicorn au conteneur n'a rien change pour les applications ?</p>
+<p>Les applications ne dependent que du contrat (adresse, en-tete X-API-Key, champs envoyes et renvoyes). Le conteneur publie
+le meme port 8000 et recoit la meme configuration (cle et origines) par --env-file .env au lancement, sans rien ecrire dans
+l'image. Meme adresse, meme contrat, meme modele : les applications ne voient pas la difference.</p>
+
+<p class="q">9. La cle cle-app-mobile-tp11 reste-t-elle secrete ? Pour une application grand public ?</p>
+<p>Elle reste secrete cote Django : elle est lue dans .env sur le serveur et le navigateur ne la voit jamais. Dans
+l'application mobile ou web elle est livree a chaque utilisateur (visible dans le code JavaScript ou en decompilant l'APK) :
+elle identifie l'application mais ne la protege pas. Pour une application grand public, il faut authentifier les
+utilisateurs (comptes, jetons OAuth2/OIDC de courte duree), passer par un serveur intermediaire qui garde la vraie cle,
+limiter le debit par utilisateur, et ajouter une attestation de l'application (Play Integrity, App Attest) et une
+rotation des cles.</p>
+
+<p class="q">10. HTTP en clair refuse par Android : que changer avant de publier ?</p>
+<p>Cote API : la servir en HTTPS avec un certificat valide (proxy inverse ou hebergeur), et restreindre ORIGINES_WEB aux
+vraies adresses de production. Cote application : remplacer l'adresse par https://..., retirer
+android:usesCleartextTraffic="true" du manifeste (garder la permission INTERNET), et ne plus utiliser 10.0.2.2 ni une IP
+locale. Le HTTPS protege aussi la cle et les donnees du dossier pendant le transport.</p>
+
+<h2>Livrables</h2>
+<p><code>tp11-projet/</code> : api/ (sans .env), web_flask/, web_django/ (sans db.sqlite3), app_mobile/ et app_fraude/
+(sans node_modules, build ni .dart_tool), muet.py, README.md, .gitignore, bilan-tp11.md.
+<code>reports/</code> : sorties brutes de chaque etape ; <code>captures/</code> : captures reelles du navigateur.</p>
+</body></html>

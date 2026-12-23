@@ -1,0 +1,16 @@
+﻿PS> kubectl apply -f experiences/service-mauvais-selector.yaml
+service/fraude-api-mauvais created
+PS> kubectl get pods -l app=fraude --no-headers   # pods portant l'etiquette du selector
+No resources found in default namespace.
+PS> kubectl get endpointslices -l kubernetes.io/service-name=fraude-api-mauvais
+NAME                       ADDRESSTYPE   PORTS     ENDPOINTS   AGE
+fraude-api-mauvais-hkslc   IPv4          <unset>   <unset>     3s
+PS> kubectl get endpointslices -l kubernetes.io/service-name=fraude-api       # le bon Service
+NAME               ADDRESSTYPE   PORTS   ENDPOINTS                 AGE
+fraude-api-c6ppb   IPv4          8000    10.244.0.13,10.244.0.14   6m7s
+PS> # appel des deux Services depuis un pod du cluster
+fraude-api-mauvais -> ERREUR : <urlopen error [Errno 111] Connection refused>
+fraude-api -> {"statut":"ok","version":"2.0","hote":"fraude-api-5646748c6d-pvmfc"}
+pod "testsvc" deleted from default namespace
+PS> kubectl delete -f experiences/service-mauvais-selector.yaml
+service "fraude-api-mauvais" deleted from default namespace

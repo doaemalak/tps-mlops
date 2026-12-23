@@ -1,0 +1,46 @@
+--- A2 taille et empreinte
+530243 octets | MD5 68a57c72d5eeb4c5256fba3322393d32
+--- A3 lignes, colonnes, classe 1
+5917 lignes, 12 colonnes
+non remboursees : 1977 soit 33.41%
+--- A4 DOSAGE1
+vides : 181 | non convertibles (vides compris) : 946
+        NOM                                             DCI1   DOSAGE1 UNITE_DOSAGE1
+        AVT ACIDE ACETYLSALICYLIQUE / THIAMINE (VITAMINE B1)   600 / 5       MG / MG
+   PRETERAX                         INDAPAMIDE / PERINDOPRIL 0.625 / 2       MG / MG
+RHINOFEBRAL                     PARACETAMOL / CHLORPHENAMINE 240 / 3.2       MG / MG
+   RIFASONE                        RIFAMYCINE / PREDNISOLONE  0.25 / 1         G / G
+     UNASYN                          AMPICILLINE / SULBACTAM   1 / 0.5         G / G
+  BIRODOGYL                      SPIRAMYCINE / METRONIDAZOLE 1.5 / 250      MUI / MG
+--- A5 DCI la plus frequente
+DCI1
+AMOXICILLINE                         157
+AMOXICILLINE / ACIDE CLAVULANIQUE    119
+CIPROFLOXACINE                        99
+--- A6 decoupage avec G = 316
+4437 lignes entrainement, 1480 de test | classe 1 : test 0.3345, global 0.3341, entrainement 0.3340
+--- Medicament personnel : rang G mod 1977 = 316
+                                                938
+CODE                                  6118010121968
+NOM                               ZINOXIME 1.5 G IV
+DCI1                                     CEFUROXIME
+DOSAGE1                                         1.5
+UNITE_DOSAGE1                                     G
+FORME               POUDRE POUR SOLUTION INJECTABLE
+PRESENTATION                       1 BOITE 1 FLACON
+PPV                                            58.1
+PH                                             38.4
+PRIX_BR                                        58.1
+PRINCEPS_GENERIQUE                                G
+TAUX_REMBOURSEMENT                               0%
+                938
+ppv            58.1
+ph             38.4
+prix_br        58.1
+ecart_br        0.0
+dosage          1.5
+generique       1.0
+nb_meme_dci    14.0
+injectable      1.0
+comprime        0.0
+non_rembourse   1.0

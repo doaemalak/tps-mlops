@@ -1,0 +1,10 @@
+$ python appel.py GET http://localhost:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}
+$ python appel.py POST http://localhost:8000/v1/predict --cle cle-app-mobile-tp11
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"5b6c2510"}
+$ python verifier_cors.py
+http://localhost:8081    -> 200  autorisee
+http://localhost:8082    -> 200  autorisee
+http://localhost:9999    -> 400  REFUSEE

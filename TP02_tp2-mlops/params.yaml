@@ -1,0 +1,17 @@
+preparation:
+  test_size: 0.25            # part des donnees reservee a l'evaluation
+  random_state: 42           # graine du decoupage
+entrainement:
+  modele: regression_logistique   # random_forest | regression_logistique
+  n_estimators: 300          # random_forest : nombre d'arbres
+  max_depth: 12              # random_forest : profondeur maximale
+  C: 1.0                     # regression_logistique : inverse de la regularisation
+  log_montant: true          # regression_logistique : montant passe en log10
+  ajuster_seuil: true        # seuil de decision optimise sur le F1 (validation croisee)
+  cv_folds: 5                # nombre de plis de la validation croisee
+  random_state: 42           # graine du modele et des plis
+validation:
+  seuil_f1: 0.82             # sous ce seuil, le modele est refuse
+defi:
+  taille_max_mo: 2.0
+  latence_max_ms: 10     # latence mesuree du modele de base (30.3 ms) / 3

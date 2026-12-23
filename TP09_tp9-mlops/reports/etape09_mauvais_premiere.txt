@@ -1,0 +1,130 @@
+﻿#0 building with "desktop-linux" instance using docker driver
+System.Management.Automation.RemoteException
+#1 [internal] load build definition from Dockerfile.mauvais
+#1 transferring dockerfile: 241B 0.0s done
+#1 DONE 0.0s
+System.Management.Automation.RemoteException
+#2 [internal] load metadata for docker.io/library/python:3.12-slim
+#2 DONE 0.0s
+System.Management.Automation.RemoteException
+#3 [internal] load .dockerignore
+#3 transferring context: 68B done
+#3 DONE 0.0s
+System.Management.Automation.RemoteException
+#4 [internal] load build context
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#5 [1/4] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+#5 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+#5 DONE 0.0s
+System.Management.Automation.RemoteException
+#6 [2/4] WORKDIR /app
+#6 CACHED
+System.Management.Automation.RemoteException
+#4 [internal] load build context
+#4 transferring context: 2.79kB 0.0s done
+#4 DONE 0.0s
+System.Management.Automation.RemoteException
+#7 [3/4] COPY . .
+#7 DONE 0.1s
+System.Management.Automation.RemoteException
+#8 [4/4] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+#8 4.942 Collecting fastapi==0.162.0 (from -r requirements.txt (line 1))
+#8 5.700   Downloading fastapi-0.162.0-py3-none-any.whl.metadata (26 kB)
+#8 6.172 Collecting uvicorn==0.54.0 (from -r requirements.txt (line 2))
+#8 6.454   Downloading uvicorn-0.54.0-py3-none-any.whl.metadata (6.6 kB)
+#8 7.719 Collecting scikit-learn==1.9.1 (from -r requirements.txt (line 3))
+#8 7.859   Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (9.3 kB)
+#8 9.324 Collecting pandas==3.1.0 (from -r requirements.txt (line 4))
+#8 9.619   Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl.metadata (18 kB)
+#8 10.12 Collecting joblib==1.6.0 (from -r requirements.txt (line 5))
+#8 10.63   Downloading joblib-1.6.0-py3-none-any.whl.metadata (6.5 kB)
+#8 11.39 Collecting starlette>=0.46.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 11.77   Downloading starlette-1.10.0-py3-none-any.whl.metadata (6.6 kB)
+#8 13.57 Collecting pydantic>=2.9.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 14.06   Downloading pydantic-2.14.2-py3-none-any.whl.metadata (137 kB)
+#8 15.70 Collecting typing-extensions>=4.8.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 15.78   Downloading typing_extensions-4.16.0-py3-none-any.whl.metadata (3.3 kB)
+#8 15.84 Collecting typing-inspection>=0.4.2 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 15.95   Downloading typing_inspection-0.4.5-py3-none-any.whl.metadata (2.6 kB)
+#8 16.03 Collecting annotated-doc>=0.0.2 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 16.10   Downloading annotated_doc-0.0.5-py3-none-any.whl.metadata (6.5 kB)
+#8 16.41 Collecting opentelemetry-api>=1.44.0 (from fastapi==0.162.0->-r requirements.txt (line 1))
+#8 16.48   Downloading opentelemetry_api-1.45.2-py3-none-any.whl.metadata (1.4 kB)
+#8 16.67 Collecting click>=7.0 (from uvicorn==0.54.0->-r requirements.txt (line 2))
+#8 16.72   Downloading click-8.5.0-py3-none-any.whl.metadata (2.6 kB)
+#8 16.79 Collecting h11>=0.8 (from uvicorn==0.54.0->-r requirements.txt (line 2))
+#8 16.84   Downloading h11-0.16.0-py3-none-any.whl.metadata (8.3 kB)
+#8 18.81 Collecting numpy>=1.24.1 (from scikit-learn==1.9.1->-r requirements.txt (line 3))
+#8 18.92   Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (6.6 kB)
+#8 19.90 Collecting scipy>=1.10.0 (from scikit-learn==1.9.1->-r requirements.txt (line 3))
+#8 19.96   Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl.metadata (62 kB)
+#8 20.90 Collecting narwhals>=2.0.1 (from scikit-learn==1.9.1->-r requirements.txt (line 3))
+#8 21.10   Downloading narwhals-2.28.0-py3-none-any.whl.metadata (15 kB)
+#8 21.70 Collecting threadpoolctl>=3.5.0 (from scikit-learn==1.9.1->-r requirements.txt (line 3))
+#8 21.89   Downloading threadpoolctl-3.7.0-py3-none-any.whl.metadata (24 kB)
+#8 22.43 Collecting python-dateutil>=2.9.0 (from pandas==3.1.0->-r requirements.txt (line 4))
+#8 22.52   Downloading python_dateutil-4.0.0-py3-none-any.whl.metadata (7.3 kB)
+#8 22.83 Collecting cloudpickle>=3.0 (from joblib==1.6.0->-r requirements.txt (line 5))
+#8 22.99   Downloading cloudpickle-3.1.2-py3-none-any.whl.metadata (7.1 kB)
+#8 23.24 Collecting annotated-types>=0.6.0 (from pydantic>=2.9.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#8 23.44   Downloading annotated_types-0.8.0-py3-none-any.whl.metadata (15 kB)
+#8 29.83 Collecting pydantic-core==2.50.2 (from pydantic>=2.9.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#8 30.38   Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl.metadata (6.5 kB)
+#8 30.70 Collecting tzdata (from python-dateutil>=2.9.0->pandas==3.1.0->-r requirements.txt (line 4))
+#8 30.88   Downloading tzdata-2026.6-py2.py3-none-any.whl.metadata (1.4 kB)
+#8 31.25 Collecting anyio<5,>=4.0.0 (from starlette>=0.46.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#8 31.32   Downloading anyio-4.16.0-py3-none-any.whl.metadata (4.7 kB)
+#8 31.73 Collecting idna>=2.8 (from anyio<5,>=4.0.0->starlette>=0.46.0->fastapi==0.162.0->-r requirements.txt (line 1))
+#8 31.96   Downloading idna-3.20-py3-none-any.whl.metadata (7.2 kB)
+#8 32.23 Downloading fastapi-0.162.0-py3-none-any.whl (148 kB)
+#8 33.76 Downloading uvicorn-0.54.0-py3-none-any.whl (87 kB)
+#8 34.79 Downloading scikit_learn-1.9.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (9.2 MB)
+#8 68.70    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 9.2/9.2 MB 310.3 kB/s eta 0:00:00
+#8 68.97 Downloading pandas-3.1.0-cp312-cp312-manylinux_2_24_x86_64.manylinux_2_28_x86_64.whl (12.0 MB)
+#8 101.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 12.0/12.0 MB 367.1 kB/s eta 0:00:00
+#8 102.2 Downloading joblib-1.6.0-py3-none-any.whl (306 kB)
+#8 103.1 Downloading annotated_doc-0.0.5-py3-none-any.whl (5.3 kB)
+#8 103.3 Downloading click-8.5.0-py3-none-any.whl (125 kB)
+#8 103.6 Downloading cloudpickle-3.1.2-py3-none-any.whl (22 kB)
+#8 103.7 Downloading h11-0.16.0-py3-none-any.whl (37 kB)
+#8 103.9 Downloading narwhals-2.28.0-py3-none-any.whl (490 kB)
+#8 105.2 Downloading numpy-2.5.4-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (16.7 MB)
+#8 150.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 16.7/16.7 MB 331.6 kB/s eta 0:00:00
+#8 150.8 Downloading opentelemetry_api-1.45.2-py3-none-any.whl (60 kB)
+#8 151.0 Downloading pydantic-2.14.2-py3-none-any.whl (490 kB)
+#8 152.5 Downloading pydantic_core-2.50.2-cp312-cp312-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.2 MB)
+#8 161.7    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.2/2.2 MB 240.2 kB/s eta 0:00:00
+#8 161.9 Downloading python_dateutil-4.0.0-py3-none-any.whl (92 kB)
+#8 162.8 Downloading scipy-1.18.1-cp312-cp312-manylinux_2_27_x86_64.manylinux_2_28_x86_64.whl (35.3 MB)
+#8 274.8    ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 35.3/35.3 MB 444.3 kB/s eta 0:00:00
+#8 274.9 Downloading starlette-1.10.0-py3-none-any.whl (80 kB)
+#8 275.5 Downloading threadpoolctl-3.7.0-py3-none-any.whl (26 kB)
+#8 275.9 Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
+#8 276.1 Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
+#8 276.2 Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
+#8 276.3 Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
+#8 277.0 Downloading tzdata-2026.6-py2.py3-none-any.whl (348 kB)
+#8 278.0 Downloading idna-3.20-py3-none-any.whl (69 kB)
+#8 278.5 Installing collected packages: tzdata, typing-extensions, threadpoolctl, numpy, narwhals, idna, h11, cloudpickle, click, annotated-types, annotated-doc, uvicorn, typing-inspection, scipy, python-dateutil, pydantic-core, opentelemetry-api, joblib, anyio, starlette, scikit-learn, pydantic, pandas, fastapi
+#8 295.6 Successfully installed annotated-doc-0.0.5 annotated-types-0.8.0 anyio-4.16.0 click-8.5.0 cloudpickle-3.1.2 fastapi-0.162.0 h11-0.16.0 idna-3.20 joblib-1.6.0 narwhals-2.28.0 numpy-2.5.4 opentelemetry-api-1.45.2 pandas-3.1.0 pydantic-2.14.2 pydantic-core-2.50.2 python-dateutil-4.0.0 scikit-learn-1.9.1 scipy-1.18.1 starlette-1.10.0 threadpoolctl-3.7.0 typing-extensions-4.16.0 typing-inspection-0.4.5 tzdata-2026.6 uvicorn-0.54.0
+#8 295.6 WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable. It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.
+#8 296.6 
+#8 296.6 [notice] A new release of pip is available: 25.0.1 -> 26.3
+#8 296.6 [notice] To update, run: pip install --upgrade pip
+#8 DONE 297.1s
+System.Management.Automation.RemoteException
+#9 exporting to image
+#9 exporting layers
+#9 exporting layers 15.9s done
+#9 exporting manifest sha256:35229ddff855d1f5b57226dddad42418ec7ae842485930c74d59afe5c253440d 0.0s done
+#9 exporting config sha256:bd579bb8eaff581ef240f0285407c7629075a62a15d5e6de57da130710e5e6ba 0.0s done
+#9 exporting attestation manifest sha256:17c53e4ab4f59efcd6496b5cf8114d1282eed14acf73cd0b5897ff5c825f10f3 0.1s done
+#9 exporting manifest list sha256:59a44e679cc4c6bf7269a9ff67eb214813ee95ca92440c8c39e72361a9aaae86
+#9 exporting manifest list sha256:59a44e679cc4c6bf7269a9ff67eb214813ee95ca92440c8c39e72361a9aaae86 0.0s done
+#9 naming to docker.io/library/fraude-api:mauvais done
+#9 unpacking to docker.io/library/fraude-api:mauvais
+#9 unpacking to docker.io/library/fraude-api:mauvais 5.4s done
+#9 DONE 21.5s
+System.Management.Automation.RemoteException
+View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/nupid6jcy4qtp2w9jfk4u0bqh

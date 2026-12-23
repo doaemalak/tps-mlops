@@ -1,0 +1,7 @@
+$ python src/c7_ligne_seule.py
+calcule sur tout le fichier  nb_meme_dci  14 | probabilite 0.5622
+calcule sur la ligne seule   nb_meme_dci   1 | probabilite 0.6399
+  nb_meme_dci =   1 : probabilite 0.6399
+  nb_meme_dci =   5 : probabilite 0.4925
+  nb_meme_dci =  50 : probabilite 0.1664
+  nb_meme_dci = 157 : probabilite 0.1725

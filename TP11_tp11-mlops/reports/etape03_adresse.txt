@@ -1,0 +1,12 @@
+$ ipconfig  (Adresse IPv4)
+Carte Ethernet Ethernet :
+Carte Ethernet vEthernet (WSL (Hyper-V firewall)) :
+   Adresse IPv4. . . . . . . . . . . . . .: 172.21.240.1
+Carte r‚seau sans fil Connexion au r‚seau local* 1ÿ:
+Carte r‚seau sans fil Connexion au r‚seau local* 2ÿ:
+Carte r‚seau sans fil Wi-Fiÿ:
+   Adresse IPv4. . . . . . . . . . . . . .: 10.22.89.173
+Carte Ethernet Connexion r‚seau Bluetooth :
+$ python appel.py GET http://10.22.89.173:8000/health
+200 OK
+{"statut":"ok","modele_charge":true}

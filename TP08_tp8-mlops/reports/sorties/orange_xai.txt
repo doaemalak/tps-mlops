@@ -1,0 +1,20 @@
+File : 5000 lignes | montant (numeric), anciennete (numeric), freq_24h (numeric), nuit (categorical) | cible fraude
+Data Sampler : 3750 | 1250
+Random Forest : RandomForestClassifier(skl_model=RandomForestClassifier(min_samples_split=5, n_jobs=1, random_state=0))  # params={'n_estimators': 100, 'criterion': 'gini', 'max_depth': None, 'min_samples_split': 5, 'min_samples_leaf': 1, 'min_weight_fraction_leaf': 0.0, 'max_features': 'sqrt', 'max_leaf_nodes': None, 'bootstrap': True, 'oob_score': False, 'n_jobs': 1, 'random_state': 0, 'verbose': 0, 'class_weight': None}
+Feature Importance (AUC, 5 permutations) : {'montant': 0.275, 'nuit': 0.094, 'freq_24h': 0.083, 'anciennete': 0.058}
+   capture feature_importance
+   capture explain_model
+ICE : variable montant | classe cible 1 | centre True | moyenne True
+   capture ice_montant
+File benali.csv : montant=1800.0, anciennete=30, freq_24h=4, nuit=1
+Explain Prediction (Mme Benali, classe 1) : prediction 0.91 ; valeur de base 0.11
+   montant      +0.384
+   nuit=0       +0.184
+   nuit=1       +0.173
+   anciennete   +0.092
+   freq_24h     -0.026
+   verification : 0.107 + +0.807 = 0.914
+   capture explain_prediction
+reports/orange_xai.json ecrit
+workflows/explication-tp8.ows : 11505 octets, 8 widgets, 11 liens
+canevas dessine

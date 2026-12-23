@@ -1,0 +1,7 @@
+16:19:16.112 | INFO    | Flow run 'refreshing-muskox' - Beginning flow run 'refreshing-muskox' for flow 'controle-explicabilite'
+16:19:16.176 | INFO    | Flow run 'refreshing-muskox' - View at http://127.0.0.1:4200/runs/flow-run/205ef6f8-4ab1-4316-9202-58423fe5bce6
+16:19:22.407 | INFO    | Task run 'expliquer-556' - Finished in state Completed()
+16:19:22.454 | INFO    | Task run 'controler-6cb' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:19:22.470 | INFO    | Task run 'controler-6cb' - explications plausibles : montant en tete (44%)
+16:19:22.487 | INFO    | Task run 'controler-6cb' - Finished in state Completed()
+16:19:22.822 | INFO    | Flow run 'refreshing-muskox' - Finished in state Completed()

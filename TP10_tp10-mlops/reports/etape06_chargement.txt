@@ -1,0 +1,6 @@
+Modele charge une seule fois (api.main) :
+200 requetes, 1 clients : 35 req/s, mediane 27.8 ms, p95 43.6 ms
+Modele recharge a chaque appel (api.main_lent) :
+200 requetes, 1 clients : 8 req/s, mediane 108.3 ms, p95 212.8 ms
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"e9d44049"}

@@ -1,0 +1,52 @@
+# Tous les reglages du projet : aucune valeur reglable n'est ecrite en dur dans les scripts.
+matricule: R-2023-000316
+graine: 316                     # G : les 4 derniers chiffres du matricule (0316)
+
+donnees:
+  fichier_brut: data/brut/ref-des-medicaments-cnops-2014.xlsx
+  train: data/prepare/train.csv
+  test: data/prepare/test.csv
+
+medicament_personnel:
+  code: 6118010121968           # ZINOXIME 1.5 G IV : rang 316 (G mod 1977) parmi les non remboursees, donnees v1
+  taille_groupe: 1977           # nombre de presentations non remboursees (donnees v1)
+
+preparation:
+  test_size: 0.25
+
+entrainement:
+  n_estimators: 200
+  max_depth: 12
+
+validation:
+  seuil_f1: 0.65                # regle de qualite : un modele n'est enregistre que si F1 >= seuil
+  colonnes: [CODE, NOM, DCI1, DOSAGE1, UNITE_DOSAGE1, FORME, PRESENTATION, PPV, PH, PRIX_BR, PRINCEPS_GENERIQUE, TAUX_REMBOURSEMENT]
+  taux_admis: ["0%", "70%"]
+  statuts_admis: [P, G]
+  lignes_min: 1000
+
+modele:
+  fichier: models/model.pkl
+  metriques: reports/metrics.json
+
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience: medicaments-R-2023-000316
+  modele_rf: remboursement-rf
+  modele_automl: remboursement-automl
+  skops_trusted_types: [sklearn.tree._tree.Tree]   # type interne de la foret, revu (format skops de MLflow)
+
+automl:
+  flaml_budgets: [60, 120]
+  h2o_max_modeles: 10
+
+services:
+  rf: 8000
+  automl: 8100
+  nb_requetes_latence: 50
+
+explications:
+  repetitions_permutation: 10
+  graines_lime: 5
+  part_max: 0.6                 # controle d'explicabilite : aucune variable au-dela de 60 % de l'importance
+  taux_inversion_fuite: 0.03    # F13 : decision_cnops = cible avec 3 % de valeurs inversees

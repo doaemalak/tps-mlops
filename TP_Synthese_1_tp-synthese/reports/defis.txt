@@ -1,0 +1,15 @@
+﻿[doublons] 250 lignes de test sur 1480 (16.9%) ont un jumeau identique (hors code-barres) dans le train
+[doublons] 90.6% des lignes de test ont leur molecule deja vue a l'entrainement
+
+[groupes] test : 1340 lignes, 284 molecules jamais vues a l'entrainement
+algorithme                F1 aleatoire  F1 par molecule   ecart  F1 sur jumeaux  F1 sans jumeaux
+regression_logistique           0.6972           0.6463 -0.0509          0.7760           0.6800
+arbre_decision                  0.7629           0.5396 -0.2234          0.9051           0.7328
+gradient_boosting               0.7837           0.7124 -0.0713          0.8939           0.7600
+hist_gradient_boosting          0.8049           0.6902 -0.1147          0.9924           0.7640
+
+[texte] variables ajoutees : ['forme_injectable', 'forme_orale_solide', 'forme_orale_liquide', 'forme_locale', 'freq_forme']
+regression_logistique    F1 sans texte 0.6972 | avec FORME 0.6941 | apport -0.0032
+arbre_decision           F1 sans texte 0.7629 | avec FORME 0.7505 | apport -0.0124
+gradient_boosting        F1 sans texte 0.7837 | avec FORME 0.7886 | apport +0.0050
+hist_gradient_boosting   F1 sans texte 0.8049 | avec FORME 0.8044 | apport -0.0006

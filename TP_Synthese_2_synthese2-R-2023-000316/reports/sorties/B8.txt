@@ -1,0 +1,30 @@
+# profondeur 2 (seule modification)
+$ grep -n max_depth\|seuil_f1 params.yaml
+19:  max_depth: 2
+22:  seuil_f1: 0.65                # regle de qualite : un modele n'est enregistre que si F1 >= seuil
+$ dvc repro
+'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : foret 200 arbres, profondeur 2, graine 316
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : F1 0.3409, precision 0.8167, rappel 0.2154
+MODELE REFUSE : F1 0.3409 < seuil 0.65 (validation.seuil_f1, params.yaml)
+ERROR: failed to reproduce 'evaluer': failed to run: python src/evaluer.py, exited with 1
+code de sortie de dvc repro : 255
+$ cat reports/metrics.json
+{
+  "f1": 0.3409,
+  "precision": 0.8167,
+  "recall": 0.2154
+}
+$ dvc status
+evaluer:
+	changed deps:
+		modified:           models\model.pkl
+	changed outs:
+		modified:           reports\metrics.json

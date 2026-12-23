@@ -1,0 +1,20 @@
+$ git clone -q . ../_clone_test
+$ dvc pull
+4 files fetched and 4 files added
+$ dvc repro --force
+Running stage 'preparer':
+validation : fichier conforme (5917 lignes, 12 colonnes)
+preparation : 4437 lignes d'entrainement, 1480 de test (graine 316)
+Running stage 'entrainer':
+entrainement : foret 200 arbres, profondeur 12, graine 316
+Running stage 'evaluer':
+evaluation : F1 0.7727, precision 0.8322, rappel 0.7212
+regle de qualite : F1 0.7727 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+$ cat reports/metrics.json
+{  "f1": 0.7727,  "precision": 0.8322,  "recall": 0.7212}
+$ dvc status
+Data and pipelines are up to date.
+$ git status --short
+ M data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+ M dvc.lock
+3a182034dda5f2bc6e5e780e5718e1ea *

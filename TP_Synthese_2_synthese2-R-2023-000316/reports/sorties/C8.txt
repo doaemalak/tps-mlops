@@ -1,0 +1,35 @@
+# execution directe
+$ python src/principal.py
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 664.11it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 885.48it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 430.73it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 396.19it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 258.52it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 258.52it/s]
+🏃 View run principal profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/6f2fa10551344aa5a983d50d76efbd2c
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+profondeur 12 : F1 0.733, precision 0.8184, rappel 0.6637
+# avec le MLproject : l'URI du serveur doit etre connue de mlflow run (sinon il cree le run dans une base locale et le script ne le retrouve pas)
+$ mlflow run . --env-manager local --experiment-name medicaments-R-2023-000316 -P profondeur=12
+2026/11/05 15:31:23 INFO mlflow.projects.utils: === Created directory C:\Users\douae\AppData\Local\Temp\tmpqcp57h4x for downloading remote URIs passed to arguments of type 'path' ===
+2026/11/05 15:31:23 INFO mlflow.projects.backend.local: === Running command 'python src/principal.py --profondeur 12' in run with ID '3b80961cd4fd4c679928e57da2bf66db' === 
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<?, ?it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<?, ?it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 1067.18it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 1067.18it/s]
+🏃 View run principal profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/3b80961cd4fd4c679928e57da2bf66db
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+profondeur 12 : F1 0.733, precision 0.8184, rappel 0.6637
+2026/11/05 15:31:40 INFO mlflow.projects: === Run (ID '3b80961cd4fd4c679928e57da2bf66db') succeeded ===
+🏃 View run principal profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/3b80961cd4fd4c679928e57da2bf66db
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+--- avec mlflow run
+source.type            PROJECT
+source.name            file://C:\Users\douae\mlops\synthese2-R-2023-000316
+source.git.commit      fed0f04472024bcb5765f97733cc73785f8303d3
+source.git.repoURL     None
+project.entryPoint     main
+project.backend        local
+project.env            None
+params.profondeur      12
+--- execution directe
+source.type            LOCAL
+source.name            src/principal.py
+source.git.commit      fed0f04472024bcb5765f97733cc73785f8303d3
+source.git.repoURL     None
+project.entryPoint     nan
+project.backend        nan
+project.env            None
+params.profondeur      nan

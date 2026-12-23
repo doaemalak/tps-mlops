@@ -1,0 +1,160 @@
+$ dvc repro
+'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' didn't change, skipping
+Running stage 'preparer':
+> python src/preparer.py
+validation : fichier conforme (5709 lignes, 12 colonnes)
+preparation : 4281 lignes d'entrainement, 1428 de test (graine 316)
+Generating lock file 'dvc.lock'
+Updating lock file 'dvc.lock'
+
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : foret 200 arbres, profondeur 12, graine 316
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : F1 0.733, precision 0.8184, rappel 0.6637
+regle de qualite : F1 0.733 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock 'models\.gitignore' 'data\prepare\.gitignore'
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+$ dvc dag
++---------------------------------------------------+  
+| data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc |  
++---------------------------------------------------+  
+                          *                            
+                          *                            
+                          *                            
+                    +----------+                       
+                    | preparer |                       
+                    +----------+                       
+                   ***         ***                     
+                  *               *                    
+                **                 ***                 
+        +-----------+                 *                
+        | entrainer |              ***                 
+        +-----------+             *                    
+                   ***         ***                     
+                      *       *                        
+                       **   **                         
+                     +---------+                       
+                     | evaluer |                       
+                     +---------+                       
+$ dvc dag --md
+```mermaid
+flowchart TD
+	node1["data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc"]
+	node2["entrainer"]
+	node3["evaluer"]
+	node4["preparer"]
+	node1-->node4
+	node2-->node3
+	node4-->node2
+	node4-->node3
+```
+$ dvc stage list
+preparer   Outputs data/prepare/train.csv, data/prepare/test.csv
+entrainer  Outputs models/model.pkl
+evaluer    Reports reports/metrics.json
+$ cat dvc.lock
+schema: '2.0'
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps:
+    - path: data/brut/ref-des-medicaments-cnops-2014.xlsx
+      hash: md5
+      md5: 6b13bc574deeb85b334c281355c18c7c
+      size: 440348
+    - path: src/commun.py
+      hash: md5
+      md5: 70e722e767b9f3804ce1e5c9dc19f1f8
+      size: 573
+    - path: src/preparation.py
+      hash: md5
+      md5: a90de729201ad9fb9eea32c427a97fdd
+      size: 1114
+    - path: src/preparer.py
+      hash: md5
+      md5: 95cbef8f23a31cf6ce395d71f4bdc0d6
+      size: 862
+    - path: src/validation.py
+      hash: md5
+      md5: 0dbd31067ac4cac458c73993f5b801aa
+      size: 2033
+    params:
+      params.yaml:
+        graine: 316
+        preparation:
+          test_size: 0.25
+        validation.colonnes:
+        - CODE
+        - NOM
+        - DCI1
+        - DOSAGE1
+        - UNITE_DOSAGE1
+        - FORME
+        - PRESENTATION
+        - PPV
+        - PH
+        - PRIX_BR
+        - PRINCEPS_GENERIQUE
+        - TAUX_REMBOURSEMENT
+        validation.lignes_min: 1000
+        validation.statuts_admis:
+        - P
+        - G
+        validation.taux_admis:
+        - 0%
+        - 70%
+    outs:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: 895e8643dd6358da5b965e7547517a6b
+      size: 53704
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: 455d15a06994211a50ed9af501ea7ff5
+      size: 160087
+  entrainer:
+    cmd: python src/entrainer.py
+    deps:
+    - path: data/prepare/train.csv
+      hash: md5
+      md5: 455d15a06994211a50ed9af501ea7ff5
+      size: 160087
+    - path: src/entrainer.py
+      hash: md5
+      md5: aa793a356a7f3f3946a410b142420872
+      size: 736
+    params:
+      params.yaml:
+        entrainement:
+          n_estimators: 200
+          max_depth: 12
+        graine: 316
+    outs:
+    - path: models/model.pkl
+      hash: md5
+      md5: e2b90a2f6ea7b226f17b84d82ed2c6b8
+      size: 10516169
+  evaluer:
+    cmd: python src/evaluer.py
+    deps:
+    - path: data/prepare/test.csv
+      hash: md5
+      md5: 895e8643dd6358da5b965e7547517a6b
+     $ cat reports/metrics.json
+{
+  "f1": 0.733,
+  "precision": 0.8184,
+  "recall": 0.6637
+}

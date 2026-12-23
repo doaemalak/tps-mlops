@@ -1,0 +1,133 @@
+﻿
+[1] Environnements et serveur MLflow
+  projet : flaml 2.7.0 | scikit-learn 1.9.1 | mlflow 3.17.2
+  orange : 3.40.0
+
+[2] Etape 1 : reference (regression logistique)
+  reference F1 = 0.7407
+
+[3] Etape 2 : FLAML, budgets 10, 60, 120 s
+  budget 10 s | modele lgbm | F1 0.8514
+  config : {'n_estimators': 25, 'num_leaves': 4, 'min_child_samples': 7, 'learning_rate': np.float64(0.40106881032023267), 'log_max_bin': 10, 'colsample_bytree': np.float64(0.8591464191448509), 'reg_alpha': 0.0009765625, 'reg_lambda': np.float64(0.1458645420529982)}
+  budget 60 s | modele xgboost | F1 0.8359
+  config : {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+  budget 120 s | modele xgboost | F1 0.8359
+  config : {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+
+[4] Etape 3 : journal d'audit de la recherche
+  C:\Users\douae\mlops\tp5-mlops\src\inspecter_flaml.py:22: ResourceWarning: unclosed file <_io.TextIOWrapper name='reports/flaml_tous_essais.log' mode='r' encoding='cp1252'>
+    essais = [json.loads(l) for l in open('reports/flaml_tous_essais.log') if '"learner"' in l]
+  ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  C:\Users\douae\mlops\tp5-mlops\src\inspecter_flaml.py:23: ResourceWarning: unclosed file <_io.TextIOWrapper name='reports/flaml.log' mode='r' encoding='cp1252'>
+    print('lignes du journal par defaut :', sum(1 for _ in open('reports/flaml.log')),
+  ResourceWarning: Enable tracemalloc to get the object allocation traceback
+  modeles essayes : ['lgbm', 'rf', 'xgboost', 'extra_tree', 'xgb_limitdepth', 'sgd', 'lrl1']
+  meilleure config : {'n_estimators': 57, 'max_leaves': 6, 'min_child_weight': np.float64(2.053824126632482), 'learning_rate': np.float64(0.6115291712980646), 'subsample': 1.0, 'colsample_bylevel': np.float64(0.508550359279992), 'colsample_bytree': np.float64(0.7208090706891741), 'reg_alpha': np.float64(0.0017607866203119683), 'reg_lambda': np.float64(0.5158699674576049)}
+  temps du meilleur essai : 0.13 s
+  modele retenu : xgboost | F1 validation interne : 0.8235 | F1 test : 0.8359
+  lignes du journal par defaut : 7 | essais reels (log_type=all) : 112
+  essais par famille : {'lgbm': 29, 'sgd': 18, 'xgboost': 36, 'extra_tree': 3, 'rf': 19, 'xgb_limitdepth': 6, 'lrl1': 1}
+  reports/flaml.log : 7 lignes (equivalent PowerShell de wc -l)
+
+[5] Etapes 4 a 6 : workflow Orange (vrais widgets, hors ecran)
+  Etape 4 : 5000 instances | montant (numeric), anciennete (numeric), freq_24h (numeric), nuit (categorical) | cible fraude ('0', '1')
+     capture data_table
+  Etape 5 : Data Sampler 5000 -> 3750 | 1250
+     capture data_sampler
+  Etape 5 : Test and Score (test on test data, target = 1)
+  Model                   AUC     CA     F1   Prec Recall
+  Logistic Regression   0.979  0.952  0.781  0.811  0.754
+  kNN                   0.825  0.904  0.478  0.625  0.387
+  Tree                  0.845  0.950  0.756  0.857  0.676
+  Random Forest         0.977  0.958  0.813  0.831  0.796
+  Gradient Boosting     0.989  0.965  0.837  0.883  0.796
+     capture test_and_score_avant
+  Etape 6 : preprocesseur du widget Preprocess : Normalize()
+     capture preprocess
+  Etape 6 : apres normalisation du kNN et forest a 100 arbres
+  Model                   AUC     CA     F1   Prec Recall
+  Logistic Regression   0.979  0.952  0.781  0.811  0.754
+  kNN                   0.964  0.951  0.780  0.800  0.761
+  Tree                  0.845  0.950  0.756  0.857  0.676
+  Random Forest         0.984  0.963  0.833  0.858  0.810
+  Gradient Boosting     0.989  0.965  0.837  0.883  0.796
+     capture test_and_score_apres
+     capture confusion_gb
+  Matrice Gradient Boosting : reel0 [1093, 15] | reel1 [29, 113]
+     capture roc
+  models/fraude-gb.pkcls : 314 Ko
+  reports/orange_resultats.json ecrit
+  File -> 5000 lignes | domaine : [montant, anciennete, freq_24h, nuit | fraude]
+  Test and Score : [('Logistic Regression', 0.9794261961661667), ('kNN', 0.9641372603854172), ('Tree', 0.8451085574820767), ('Random Forest', 0.9839706106676158), ('Gradient Boosting', 0.9890775156353282)]
+  workflows/fraude-tp5.ows : 15126 octets, 14 widgets, 16 liens
+  canevas dessine
+
+[6] Etapes 7 a 10 : equivalent Python du workflow KNIME
+  noeud 3 : sortie haute 3750 lignes (426 fraudes) | sortie basse 1250 lignes (142 fraudes)
+  == Scorer : Logistic Regression  (0.02 s)
+     matrice      predit 0  predit 1   total
+     reel 0          1089        19    1108
+     reel 1            55        87     142
+     classe  Precision  Recall  F-measure
+          0      0.952   0.983      0.967
+          1      0.821   0.613      0.702
+     exactitude (accuracy) : 0.941
+  == Scorer : Random Forest  (0.37 s)
+     matrice      predit 0  predit 1   total
+     reel 0          1093        15    1108
+     reel 1            39       103     142
+     classe  Precision  Recall  F-measure
+          0      0.966   0.986      0.976
+          1      0.873   0.725      0.792
+     exactitude (accuracy) : 0.957
+  == Scorer : Gradient Boosted Trees  (1.06 s)
+     matrice      predit 0  predit 1   total
+     reel 0          1091        17    1108
+     reel 1            33       109     142
+     classe  Precision  Recall  F-measure
+          0      0.971   0.985      0.978
+          1      0.865   0.768      0.813
+     exactitude (accuracy) : 0.960
+     Logistic Regression      F1 validation croisee = 0.7599 | {'logisticregression__C': 10}
+     Decision Tree            F1 validation croisee = 0.7668 | {'max_depth': 8}
+     Random Forest            F1 validation croisee = 0.8259 | {'max_depth': None, 'n_estimators': 100}
+     Gradient Boosted Trees   F1 validation croisee = 0.8282 | {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 300}
+     XGBoost Trees            F1 validation croisee = 0.8379 | {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 300}
+  composant AutoML : modele retenu = XGBoost Trees (F1 validation croisee 0.8379), 62 s
+  == Scorer : AutoML XGBoost Trees  (62.47 s)
+     matrice      predit 0  predit 1   total
+     reel 0           872        14     886
+     reel 1            27        87     114
+     classe  Precision  Recall  F-measure
+          0      0.970   0.984      0.977
+          1      0.861   0.763      0.809
+     exactitude (accuracy) : 0.959
+
+[7] Etape 11 : tableau comparatif et journalisation MLflow
+     deja present : reference | regression logistique
+     deja present : manuel TP3 | rf-500-16 (rapporte)
+     deja present : orange | Logistic Regression | avant
+     deja present : orange | kNN | avant
+     deja present : orange | Tree | avant
+     deja present : orange | Random Forest | avant
+     deja present : orange | Gradient Boosting | avant
+     deja present : orange | Logistic Regression | apres
+     deja present : orange | kNN | apres
+     deja present : orange | Tree | apres
+     deja present : orange | Random Forest | apres
+     deja present : orange | Gradient Boosting | apres
+     journaux FLAML attaches a flaml-60s
+  | Approche | F1 cl. 1 | Temps humain | Temps machine | Cout | Explicabilite | Export |
+  |---|---:|---|---|---|---|---|
+  | Reference (regression logistique) | 0.7407 | 5 min | < 1 s | 0 MAD | totale (coefficients) | MLflow |
+  | Manuel (TP 3) | 0.8669 | ~2 h | 5 min | 0 MAD | totale | MLflow |
+  | FLAML 10 s | 0.8514 | 5 min | 10 s | 0 MAD | bonne (journal) | MLflow |
+  | FLAML 60 s | 0.8359 | 5 min | 60 s | 0 MAD | bonne (journal) | MLflow |
+  | FLAML 120 s | 0.8359 | 5 min | 121 s | 0 MAD | bonne (journal) | MLflow |
+  | Orange, Gradient Boosting | 0.8370 | ~45 min (etapes 4-6) | 1.0 s (5 modeles) | 0 MAD | moyenne (reglages visibles, pas de journal) | .pkcls + .ows |
+  | KNIME*, meilleur modele (GBT) | 0.8134 | ~45 min (etapes 7-9) | 1.1 s | 0 MAD | moyenne (Scorer par modele) | workflow .knwf |
+  | KNIME*, composant AutoML | 0.8093 | ~10 min (etape 10) | 62 s | 0 MAD | bonne (classement des familles) | workflow de deploiement |
+  *KNIME : equivalent Python du workflow (memes reglages), faute d'interface graphique sur le poste.
+     deja present : tableau comparatif
+
+TP5 termine en 431 s - resultats dans MLflow : http://127.0.0.1:5000 (experience tp5-automl)

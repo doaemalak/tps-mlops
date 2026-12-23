@@ -1,0 +1,7 @@
+1 processus :
+400 requetes, 20 clients : 31 req/s, mediane 619.3 ms, p95 882.1 ms
+2 processus :
+400 requetes, 20 clients : 53 req/s, mediane 381.9 ms, p95 556.9 ms
+INFO:     Started parent process [38280]
+INFO:     Started server process [40288]
+INFO:     Started server process [40544]

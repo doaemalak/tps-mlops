@@ -1,0 +1,54 @@
+﻿
+[1] Outils, serveur MLflow et donnees
+  prefect 3.9.0 | dvc 3.67.1 | mlflow 3.17.2 | sqlalchemy 2.0.55
+  node v24.15.0 | node-red 5.0.9
+  OK  parametres de reference (max_depth 12), seuil F1 0.82
+
+[2] Etape 1 : serveur Prefect
+  OK  tableau de bord : http://127.0.0.1:4200
+
+[3] Etape 2 : workflow reentrainement-fraude
+  12:01:28.371 | INFO    | Task run 'valider-38b' - F1 0.8636 >= 0.82 : modele accepte
+  12:01:28.407 | INFO    | Task run 'notifier-018' - NOTIFICATION equipe : nouveau modele F1=0.8636
+  12:01:29.125 | INFO    | Flow run 'blazing-raven' - Finished in state Completed()
+  OK  workflow termine (Completed), modele accepte
+
+[4] Etape 3 : regle de qualite (max_depth 2, puis retour a 12)
+  12:02:54.591 | ERROR   | Task run 'valider-99d' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+  12:02:54.620 | ERROR   | Task run 'valider-99d' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+  12:02:55.451 | INFO    | Flow run 'weightless-gopher' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+  OK  workflow arrete (Failed) par la regle de qualite
+  Stage 'entrainer' is cached - skipping run, checking out outputs
+  Stage 'evaluer' is cached - skipping run, checking out outputs
+  mlflow : run 'dvc repro | depth=12 n=300 | donnees v2' journalise (f1 0.8636, donnees v2 21e20379)
+  12:04:23.026 | INFO    | Task run 'valider-9b5' - F1 0.8636 >= 0.82 : modele accepte
+  12:04:23.535 | INFO    | Flow run 'polar-duck' - Finished in state Completed()
+  OK  retour a 12 : modele repris du cache DVC, workflow Completed
+
+[5] Etape 4 : planification (pool, deploiement hebdomadaire, worker)
+  │ Deployment 'reentrainement-fraude/hebdomadaire' successfully created with   │
+  identifiant du deploiement : 229ed9a9-8ea7-42b3-99e5-c45db33ca5eb
+  OK  executions planifiees creees : 2026-11-09T06:00:00Z, 2026-11-16T06:00:00Z, 2026-11-23T06:00:00Z (UTC)
+
+[6] Etape 5 : execution du deploiement (equivalent du Quick run)
+  OK  execution 'venomous-heron' executee par le worker : Completed
+
+[7] Etapes 6 et 7 : Node-RED et flux 1 (reentrainer d'un clic)
+  flux deployes : 4 noeuds (flux 1) + 10 noeuds (flux 2) | regle 2 du switch : == 0 | revision 0528faa0760a68ae2447873fcec7db63915544a0bb78015c72656916f0437e81
+  OK  bouton Node-RED -> execution 'caped-whippet' : Completed
+
+[8] Etape 8 : flux 2 (surveillance du service FLAML, port 8101)
+  OK  service en marche : aucune alerte en 25 s
+  serve-8101 arrete
+  OK  panne : 2 alertes horodatees ajoutees a reports\alertes.log
+  2026-11-03T12:07:11.887Z ALERTE service du modele indisponible : RequestError: connect ECONNREFUSED 127.0.0.1:8101
+  OK  service relance : les alertes cessent
+
+[9] Etape 9 : export des flux (nodered/flows.json, JSON formate)
+  OK  nodered/flows.json : 16 objets (2 onglets, 14 noeuds)
+  prefect-worker arrete
+  node-red arrete
+  serve-8101 arrete
+  prefect-serveur arrete
+
+TP7 termine en 481 s - Prefect : http://127.0.0.1:4200 | Node-RED : http://127.0.0.1:1880 | MLflow : http://127.0.0.1:5000 (experience tp7-automatisation)

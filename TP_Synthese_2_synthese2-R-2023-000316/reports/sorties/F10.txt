@@ -1,0 +1,30 @@
+$ python src/xp_lisibles.py
+foret F1 0.7727 | logistique F1 0.4994 | ecart 0.2734
+coefficients standardises : {'ph': -2.996, 'ecart_br': -2.746, 'prix_br': 2.268, 'nb_meme_dci': -1.468, 'comprime': -0.333, 'injectable': -0.312, 'generique': -0.201, 'ppv': -0.176, 'dosage': 0.003}
+generique : coefficient standardise -0.201 | rapport de cotes par ecart-type 0.818 | ecart-type 0.500 | rapport de cotes generique / princeps (0 -> 1) 0.668
+medicament personnel : logistique P = 0.2281 | foret P = 0.5622
+arbre profondeur 2 : F1 0.6122
+|--- nb_meme_dci <= 15.5
+|   |--- ecart_br <= 0.1
+|   |   |--- weights: [1104.0, 1207.0] class: 1
+|   |--- ecart_br >  0.1
+|   |   |--- weights: [122.0, 0.0] class: 0
+|--- nb_meme_dci >  15.5
+|   |--- nb_meme_dci <= 40.0
+|   |   |--- weights: [847.0, 218.0] class: 0
+|   |--- nb_meme_dci >  40.0
+|   |   |--- weights: [882.0, 57.0] class: 0
+
+--- non linearite : taux de classe 1 par tranche de ppv et de nb_meme_dci (entrainement)
+ppv
+(-0.001, 25.0]      0.499
+(25.0, 48.64]       0.348
+(48.64, 88.46]      0.267
+(88.46, 205.0]      0.246
+(205.0, 38480.0]    0.308
+nb_meme_dci
+(0.999, 3.0]     0.600
+(3.0, 8.0]       0.461
+(8.0, 19.0]      0.338
+(19.0, 44.0]     0.194
+(44.0, 157.0]    0.065

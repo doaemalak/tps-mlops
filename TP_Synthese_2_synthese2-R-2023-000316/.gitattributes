@@ -1,0 +1,6 @@
+* text=auto eol=lf
+*.png -text
+*.pdf -text
+*.xlsx -text
+*.ps1 text eol=crlf
+*.ows -text

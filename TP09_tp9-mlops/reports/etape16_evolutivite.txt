@@ -1,0 +1,22 @@
+﻿PS> kubectl scale deployment fraude-api --replicas=4
+deployment.apps/fraude-api scaled
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bxv4v   0/1     Running   0          3s
+fraude-api-7b597b698c-gdtw2   1/1     Running   0          66s
+fraude-api-7b597b698c-p2bzz   1/1     Running   0          66s
+fraude-api-7b597b698c-r64hp   0/1     Running   0          3s
+PS> kubectl get pods     # quelques secondes plus tard
+NAME                          READY   STATUS    RESTARTS   AGE
+fraude-api-7b597b698c-bxv4v   1/1     Running   0          15s
+fraude-api-7b597b698c-gdtw2   1/1     Running   0          78s
+fraude-api-7b597b698c-p2bzz   1/1     Running   0          78s
+fraude-api-7b597b698c-r64hp   1/1     Running   0          15s
+PS> kubectl run client --rm -i --restart=Never --image=fraude-api:1.0 -- python api/client.py 6
+All commands and output from this session will be recorded in container logs, including credentials and sensitive information passed through the command prompt.
+If you don't see a command prompt, try pressing enter.
+14:08:29 {'v1.0': 24} pods: 4 erreurs: 0
+14:08:31 {'v1.0': 23} pods: 4 erreurs: 0
+14:08:33 {'v1.0': 24} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-bxv4v': 17, 'fraude-api-7b597b698c-gdtw2': 18, 'fraude-api-7b597b698c-p2bzz': 18, 'fraude-api-7b597b698c-r64hp': 18}
+pod "client" deleted from default namespace

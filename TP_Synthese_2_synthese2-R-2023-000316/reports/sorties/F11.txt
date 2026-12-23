@@ -1,0 +1,17 @@
+File : 4437 lignes | ppv (numerique), ph (numerique), prix_br (numerique), ecart_br (numerique), dosage (numerique), generique (categorielle), nb_meme_dci (numerique), injectable (categorielle), comprime (categorielle)
+valeurs recues : {'ppv': 58.1, 'ph': 38.4, 'prix_br': 58.1, 'ecart_br': 0.0, 'dosage': 1.5, 'generique': '1', 'nb_meme_dci': 14.0, 'injectable': '1', 'comprime': '0'}
+Explain Prediction (classe 1) : prediction 0.5154 | valeur de base 0.3902
+   dosage         +0.0666
+   injectable=0   -0.0480
+   ph             +0.0430
+   injectable=1   -0.0363
+   nb_meme_dci    +0.0344
+   prix_br        +0.0295
+   ppv            +0.0162
+   comprime=1     +0.0128
+   comprime=0     +0.0122
+   generique=1    -0.0027
+   generique=0    -0.0020
+   ecart_br       -0.0006
+   verification : 0.3902 +0.1251 = 0.5153
+orange/explication-R-2023-000316.ows ecrit, canevas dessine

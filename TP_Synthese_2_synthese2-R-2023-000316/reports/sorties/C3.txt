@@ -1,0 +1,19 @@
+$ python src/registre.py signature production
+inputs: 
+  ['ppv': double (required), 'ph': double (required), 'prix_br': double (required), 'ecart_br': double (required), 'dosage': double (required), 'generique': long (required), 'nb_meme_dci': long (required), 'injectable': long (required), 'comprime': long (required)]
+outputs: 
+  [long (required)]
+params: 
+  None
+
+nombre d entrees : 9
+  ppv          DataType.double
+  ph           DataType.double
+  prix_br      DataType.double
+  ecart_br     DataType.double
+  dosage       DataType.double
+  generique    DataType.long
+  nb_meme_dci  DataType.long
+  injectable   DataType.long
+  comprime     DataType.long
+exemple d entree journalise : input_example.json

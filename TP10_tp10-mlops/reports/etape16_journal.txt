@@ -1,0 +1,21 @@
+Terminal 1 (brouillon) : extrait
+2026-12-01 21:53:17,276 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-01 21:53:27,306 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-01 21:53:43,530 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-01 21:53:49,133 INFO cle=admin donnees={'montant': -5000, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+2026-12-01 21:53:49,176 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 7}
+2026-12-01 21:53:49,195 INFO cle=admin donnees={'montant': 1e+300, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+
+  ... 110 lignes contiennent la cle et le dossier du client
+
+Terminal 2 (version securisee) : extrait
+2026-12-01 21:53:16,897 INFO prediction id=39d31436 version=1.0.0 proba=0.8899 duree_ms=38.1
+2026-12-01 21:53:40,540 INFO prediction id=cce7af57 version=1.0.0 proba=0.8899 duree_ms=12.9
+2026-12-01 21:53:51,966 INFO prediction id=10a77d77 version=1.0.0 proba=0.8899 duree_ms=13.9
+2026-12-01 21:53:51,983 INFO prediction id=ac7599a4 version=1.0.0 proba=0.8899 duree_ms=11.8
+
+  Comptes par code HTTP dans le journal de la version securisee :
+    54 x 200 OK
+    14 x 401 Unauthorized
+    7 x 422 Unprocessable Entity
+    49 x 429 Too Many Requests

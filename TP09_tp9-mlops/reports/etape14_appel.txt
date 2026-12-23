@@ -1,0 +1,4 @@
+﻿PS> Invoke-RestMethod http://localhost:8080/health
+{"statut":"ok","version":"1.0","hote":"fraude-api-7b597b698c-gdtw2"}
+PS> Invoke-RestMethod -Method Post -Uri http://localhost:8080/predict -ContentType application/json -Body $corps
+{"fraude":true,"probabilite":0.8899,"version":"1.0","hote":"fraude-api-7b597b698c-gdtw2"}

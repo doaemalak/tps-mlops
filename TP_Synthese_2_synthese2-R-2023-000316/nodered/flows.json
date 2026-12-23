@@ -1,0 +1,240 @@
+[
+    {
+        "id": "alerte",
+        "type": "tab",
+        "label": "Surveillance R-2023-000316",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "minute",
+        "type": "inject",
+        "z": "alerte",
+        "name": "Chaque minute",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "60",
+        "crontab": "",
+        "once": true,
+        "onceDelay": 2,
+        "topic": "",
+        "payload": "{\"dataframe_records\": [{\"ppv\": 58.1, \"ph\": 38.4, \"prix_br\": 58.1, \"ecart_br\": 0.0, \"dosage\": 1.5, \"generique\": 1, \"nb_meme_dci\": 14, \"injectable\": 1, \"comprime\": 0}]}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 120,
+        "wires": [
+            [
+                "service"
+            ]
+        ]
+    },
+    {
+        "id": "service",
+        "type": "http request",
+        "z": "alerte",
+        "name": "Service port 8000",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8000/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 360,
+        "y": 120,
+        "wires": [
+            [
+                "aiguillage"
+            ]
+        ]
+    },
+    {
+        "id": "aiguillage",
+        "type": "switch",
+        "z": "alerte",
+        "name": "Prediction = 1 ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 570,
+        "y": 120,
+        "wires": [
+            [
+                "message"
+            ],
+            [
+                "normal"
+            ]
+        ]
+    },
+    {
+        "id": "message",
+        "type": "change",
+        "z": "alerte",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'ALERTE ZINOXIME 1.5 G IV : prediction ' & $string(payload.predictions[0]) & ' (non rembourse) - R-2023-000316'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 790,
+        "y": 80,
+        "wires": [
+            [
+                "debug_alerte"
+            ]
+        ]
+    },
+    {
+        "id": "normal",
+        "type": "change",
+        "z": "alerte",
+        "name": "Pas d alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'ZINOXIME 1.5 G IV : prediction 0, pas d alerte'",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 790,
+        "y": 160,
+        "wires": [
+            [
+                "debug_normal"
+            ]
+        ]
+    },
+    {
+        "id": "debug_alerte",
+        "type": "debug",
+        "z": "alerte",
+        "name": "Alerte",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1010,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "debug_normal",
+        "type": "debug",
+        "z": "alerte",
+        "name": "Normal",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1010,
+        "y": 160,
+        "wires": []
+    },
+    {
+        "id": "erreur",
+        "type": "catch",
+        "z": "alerte",
+        "name": "Service injoignable",
+        "scope": [
+            "service"
+        ],
+        "uncaught": false,
+        "x": 160,
+        "y": 240,
+        "wires": [
+            [
+                "message_erreur"
+            ]
+        ]
+    },
+    {
+        "id": "message_erreur",
+        "type": "change",
+        "z": "alerte",
+        "name": "Message panne",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'SERVICE INJOIGNABLE : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 390,
+        "y": 240,
+        "wires": [
+            [
+                "debug_panne"
+            ]
+        ]
+    },
+    {
+        "id": "debug_panne",
+        "type": "debug",
+        "z": "alerte",
+        "name": "Panne",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 620,
+        "y": 240,
+        "wires": []
+    }
+]

@@ -1,0 +1,134 @@
+﻿17:52:19.959 | INFO    | Flow run 'eggplant-avocet' - Beginning flow run 'eggplant-avocet' for flow 'reentrainement-fraude'
+17:52:20.000 | INFO    | Flow run 'eggplant-avocet' - View at http://127.0.0.1:4200/runs/flow-run/42b8963e-94cf-47bc-b00b-9391adadfd53
+17:53:17.350 | INFO    | Task run 'rejouer_pipeline-a7c' - n src/entrainer.py
+entrainement : modele ecrit dans models/model.pkl
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : {'f1': 0.2013, 'precision': 1.0, 'recall': 0.1119}
+Updating lock file 'dvc.lock'
+
+Running stage 'journaliser':
+> python src/journaliser_mlflow.py
+🏃 View run dvc repro | depth=2 n=300 | donnees v2 at: http://127.0.0.1:5000/#/experiments/4/runs/706b689374624698ac2acb9260e13f58
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/4
+mlflow : run 'dvc repro | depth=2 n=300 | donnees v2' journalise (f1 0.2013, donnees v2 21e20379)
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+        git add dvc.lock
+
+To enable auto staging, run:
+
+        dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+
+17:53:17.388 | INFO    | Task run 'rejouer_pipeline-a7c' - Finished in state Completed()
+17:53:17.432 | INFO    | Task run 'lire_metriques-260' - Finished in state Completed()
+17:53:17.470 | ERROR   | Task run 'valider-fc0' - Task run failed with exception: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 18, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+17:53:17.495 | ERROR   | Task run 'valider-fc0' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+17:53:18.053 | ERROR   | Flow run 'eggplant-avocet' - Encountered exception during execution: ValueError('F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 28, in reentrainement
+    valider(mets)
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 18, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse
+17:53:18.202 | INFO    | Flow run 'eggplant-avocet' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.2013 < seuil 0.82 : modele refuse')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 31, in <module>
+    reentrainement()
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 28, in reentrainement
+    valider(mets)
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\tp7-mlops\flow_mlops.py", line 18, in valider
+    raise ValueError(f"F1 {mets['f1']} < seuil {seuil} : modele refuse")
+ValueError: F1 0.2013 < seuil 0.82 : modele refuse

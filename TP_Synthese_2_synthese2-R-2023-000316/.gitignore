@@ -1,0 +1,17 @@
+# Environnement et caches Python
+.venv/
+__pycache__/
+*.pyc
+# Stockage local MLflow (jamais commite)
+mlruns/
+mlartifacts/
+mlflow.db
+# Journaux des services ; dossier de travail Node-RED ; sorties H2O
+*.log
+.node-red/
+h2o_*.json
+# Fichiers de travail
+*.tmp
+.prefect/
+# modeles AutoML (regeneres par src/flaml_automl.py)
+models/flaml_*.pkl

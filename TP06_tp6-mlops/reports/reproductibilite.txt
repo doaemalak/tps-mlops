@@ -1,0 +1,13 @@
+﻿--------------------------  -----------------------------
+--------------------------  -----------------------------
+--- H2O, budget en modeles (max_models=10, seed=42)
+repro_modeles  12 modeles | AUC du meilleur 0.986956 | F1 test 0.8613 | classement : StackedEnsemble_AllModels_1, StackedEnsemble_BestOfFamily_1, GBM_1, GBM_grid_1, GBM_grid_1, GBM_5
+   identique au premier lancement (AUC 0.986956, F1 0.8613) : True
+--- H2O, budget en secondes (max_runtime_secs=45, seed=42), deux fois
+repro_temps_1  17 modeles | AUC du meilleur 0.986929 | F1 test 0.8676 | classement : StackedEnsemble_AllModels_3, StackedEnsemble_BestOfFamily_1, StackedEnsemble_BestOfFamily_3, StackedEnsemble_AllModels_1, StackedEnsemble_AllModels_2, StackedEnsemble_BestOfFamily_2
+repro_temps_2  18 modeles | AUC du meilleur 0.986906 | F1 test 0.8528 | classement : StackedEnsemble_BestOfFamily_1, StackedEnsemble_AllModels_3, StackedEnsemble_BestOfFamily_3, StackedEnsemble_AllModels_1, StackedEnsemble_AllModels_2, StackedEnsemble_BestOfFamily_2
+   deux lancements identiques : False
+--- FLAML, budget en essais (max_iter=25, seed=42), deux fois
+flaml lancement 1 : lgbm | F1 test 0.8359
+flaml lancement 2 : lgbm | F1 test 0.8359
+   deux lancements identiques : True

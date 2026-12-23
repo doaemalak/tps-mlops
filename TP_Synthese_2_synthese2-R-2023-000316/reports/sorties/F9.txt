@@ -1,0 +1,10 @@
+$ python src/xp_fuite_prix.py
+avec prix_br et ecart_br (9 variables)   F1 0.7727 | precision 0.8322 | rappel 0.7212
+sans prix_br ni ecart_br (7 variables)   F1 0.7616 | precision 0.8394 | rappel 0.6970
+medicament personnel : P avec 0.5622 | P sans 0.6082
+--- le lien entre ecart_br et la cible (entrainement)
+             mean  count
+ecart_nul               
+False      0.2429    531
+True       0.3464   3906
+prix_br nul : 21 | taux de classe 1 si prix_br > ppv : 0.7725 | si prix_br < ppv : 0.0

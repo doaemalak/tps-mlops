@@ -1,0 +1,331 @@
+[
+    {
+        "id": "flux1",
+        "type": "tab",
+        "label": "R?entra?ner d'un clic",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "f1_inject",
+        "type": "inject",
+        "z": "flux1",
+        "name": "Lancer le r?entra?nement",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{}",
+        "payloadType": "json",
+        "x": 190,
+        "y": 120,
+        "wires": [
+            [
+                "f1_prefect"
+            ]
+        ]
+    },
+    {
+        "id": "f1_prefect",
+        "type": "http request",
+        "z": "flux1",
+        "name": "Prefect : cr?er une ex?cution",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:4200/api/deployments/229ed9a9-8ea7-42b3-99e5-c45db33ca5eb/create_flow_run",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 470,
+        "y": 120,
+        "wires": [
+            [
+                "f1_resume"
+            ]
+        ]
+    },
+    {
+        "id": "f1_resume",
+        "type": "change",
+        "z": "flux1",
+        "name": "R?sum?",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "'Ex?cution ' & payload.name & ' cr??e, ?tat : ' & payload.state.name",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 690,
+        "y": 120,
+        "wires": [
+            [
+                "f1_debug"
+            ]
+        ]
+    },
+    {
+        "id": "f1_debug",
+        "type": "debug",
+        "z": "flux1",
+        "name": "R?ponse de Prefect",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 880,
+        "y": 120,
+        "wires": []
+    },
+    {
+        "id": "flux2",
+        "type": "tab",
+        "label": "Surveiller le mod?le",
+        "disabled": false,
+        "info": ""
+    },
+    {
+        "id": "f2_inject",
+        "type": "inject",
+        "z": "flux2",
+        "name": "Toutes les 10 s",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "10",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "payload": "{\"dataframe_records\":[{\"montant\":8500.0,\"anciennete\":3,\"freq_24h\":9,\"nuit\":1}]}",
+        "payloadType": "json",
+        "x": 150,
+        "y": 100,
+        "wires": [
+            [
+                "f2_modele"
+            ]
+        ]
+    },
+    {
+        "id": "f2_modele",
+        "type": "http request",
+        "z": "flux2",
+        "name": "Mod?le : /invocations",
+        "method": "POST",
+        "ret": "obj",
+        "paytoqs": "ignore",
+        "url": "http://127.0.0.1:8101/invocations",
+        "tls": "",
+        "persist": false,
+        "proxy": "",
+        "insecureHTTPParser": false,
+        "authType": "",
+        "senderr": false,
+        "headers": [],
+        "x": 360,
+        "y": 100,
+        "wires": [
+            [
+                "f2_switch"
+            ]
+        ]
+    },
+    {
+        "id": "f2_switch",
+        "type": "switch",
+        "z": "flux2",
+        "name": "Fraude pr?dite ?",
+        "property": "payload.predictions[0]",
+        "propertyType": "msg",
+        "rules": [
+            {
+                "t": "eq",
+                "v": "1",
+                "vt": "num"
+            },
+            {
+                "t": "eq",
+                "v": "0",
+                "vt": "num"
+            }
+        ],
+        "checkall": "true",
+        "repair": false,
+        "outputs": 2,
+        "x": 570,
+        "y": 100,
+        "wires": [
+            [
+                "f2_alerte"
+            ],
+            [
+                "f2_normale"
+            ]
+        ]
+    },
+    {
+        "id": "f2_alerte",
+        "type": "change",
+        "z": "flux2",
+        "name": "Message d'alerte",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "Transaction suspecte : 8500 MAD la nuit",
+                "tot": "str"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 780,
+        "y": 80,
+        "wires": [
+            [
+                "f2_dbg_fraude"
+            ]
+        ]
+    },
+    {
+        "id": "f2_dbg_fraude",
+        "type": "debug",
+        "z": "flux2",
+        "name": "Alerte fraude",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 980,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "f2_normale",
+        "type": "debug",
+        "z": "flux2",
+        "name": "Transaction normale",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 790,
+        "y": 140,
+        "wires": []
+    },
+    {
+        "id": "f2_catch",
+        "type": "catch",
+        "z": "flux2",
+        "name": "Erreur d'appel",
+        "scope": [
+            "f2_modele"
+        ],
+        "uncaught": false,
+        "x": 150,
+        "y": 240,
+        "wires": [
+            [
+                "f2_horodater"
+            ]
+        ]
+    },
+    {
+        "id": "f2_horodater",
+        "type": "change",
+        "z": "flux2",
+        "name": "Horodater l'incident",
+        "rules": [
+            {
+                "t": "set",
+                "p": "payload",
+                "pt": "msg",
+                "to": "$now() & ' ALERTE service du modele indisponible : ' & error.message",
+                "tot": "jsonata"
+            }
+        ],
+        "action": "",
+        "property": "",
+        "from": "",
+        "to": "",
+        "reg": false,
+        "x": 370,
+        "y": 240,
+        "wires": [
+            [
+                "f2_dbg_service",
+                "f2_fichier"
+            ]
+        ]
+    },
+    {
+        "id": "f2_dbg_service",
+        "type": "debug",
+        "z": "flux2",
+        "name": "Alerte service",
+        "active": true,
+        "tosidebar": true,
+        "console": false,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 600,
+        "y": 220,
+        "wires": []
+    },
+    {
+        "id": "f2_fichier",
+        "type": "file",
+        "z": "flux2",
+        "name": "reports/alertes.log",
+        "filename": "C:\\Users\\douae\\mlops\\tp7-mlops\\reports\\alertes.log",
+        "filenameType": "str",
+        "appendNewline": true,
+        "createDir": true,
+        "overwriteFile": "false",
+        "encoding": "none",
+        "x": 620,
+        "y": 270,
+        "wires": [
+            []
+        ]
+    }
+]

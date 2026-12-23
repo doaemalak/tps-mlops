@@ -1,0 +1,53 @@
+7019b5e B6: capture corrigee, compte rendu regenere
+ddb07d6 git log a jour
+472d74a Livrables : compte-rendu.pdf, git log, dvc exp show, dvc dag
+2bf927f F11: Orange, types forces pour le CSV d'une ligne (ecart_br etait faussee), P 0,5154
+e09e80a Rejeu verifie (run_synthese2.ps1), README, captures, complement B6, fiche modele
+fd39bda F13: controle d'explicabilite dans le flux, decision_cnops refusee (F1 0,9544), versions figees
+caf1ee4 F12: explications et MODEL_CARD.md joints a l'execution de production
+22f7b4f F11: Orange Explain sur le medicament personnel, comparaison avec SHAP
+92926aa F6: F1 mesure avec et sans jumeau dans l'entrainement
+d622827 F10: logistique standardisee et regles d'un arbre de profondeur 2
+dc7d891 F9: PRIX_BR, retrait de prix_br et ecart_br
+5623945 F8: equite princeps et generiques avec Fairlearn, avec et sans la variable generique
+8de12c5 F7: LIME avec cinq graines, signes stables et changeants
+016432d F6: contrefactuels, statut inverse et dosage 750 mg, jumeau du medicament
+6b57d89 F5: explication en deux phrases pour le gestionnaire
+2b007f9 F4: explication SHAP du medicament personnel, base + contributions = prediction
+270c61e F3: medicament personnel ZINOXIME, variables et prediction
+c22b906 F2: PDP et ICE de nb_meme_dci et ppv
+630450b F1: retour aux donnees v1, importance par permutation et MDI
+9ad1819 E4: flux Node-RED, surveillance du service du port 8000 chaque minute, alerte si prediction 1
+2cfcc79 E3: deux reessais sur la lecture des donnees, 3 tentatives, etat Failed
+86c42cd E2: planification mensuelle 15 3 1 * *, prochaine execution
+70e3d32 E1: flux Prefect reentrainement-medicaments, execution normale et profondeur 2
+0a58117 D7: comparaison code, AutoML, low-code
+f960188 D6: matrice de confusion d'Orange, non remboursees manquees
+e1f2034 D5: workflow Orange sur le XLSX brut, cible, foret, logistique, Naive Bayes
+c0a68fa D4: remboursement-automl (production), service 8100, latence comparee sur 50 requetes
+4c6d105 D3: H2O AutoML, 10 modeles au plus, graine G, classement par AUC
+ec11793 D2: FLAML 120 s, comparaison des budgets
+2ab0134 D1: FLAML 60 s, metrique F1, graine G
+80294c3 C8: mlflow run rejoue avec l'URI du serveur, comparaison avec l'execution directe
+fed0f04 C6: message d'erreur complet de la requete sans dosage
+a46f6be C8: MLproject, mlflow run compare a l'execution directe
+8788c31 C7: 9 variables construites, nb_meme_dci sur une ligne seule
+214db45 C6: service du modele de production sur le port 8000, requete valide et requete sans dosage
+84fd4a3 C5: retour arriere, production designe la version 1
+7814ecf C4: remboursement-rf version 1 (v1) et 2 (v2), alias production et staging
+f3e7f0f C3: signature (9 entrees) et exemple d'entree du modele de reference
+fa8f9d7 C2: vue de comparaison MLflow
+d77bd62 C1: quatre executions MLflow sur les donnees v2
+6deb6e2 B8: profondeur 2 rejouee apres correction, le modele est refuse par la regle de qualite
+722f105 B6: correction, fins de ligne LF dans preparer et evaluer (code casse par un remplacement rate)
+5087565 B8: profondeur 2, le modele est refuse par la regle de qualite
+29a257a B7: validation des donnees brutes, refus d'un fichier sans PPV
+ded4ecd B6: fins de ligne LF pour les sorties du pipeline, note corrigee
+ec4bad1 B6: experiences DVC, profondeurs 8, 12 et 16 sur v1 et v2
+03752fb B5: dvc repro, cache et relance partielle apres changement de profondeur
+739bd32 B4: pipeline preparer, entrainer, evaluer (dvc.yaml, dvc.lock), graphe dvc dag
+c9a80ff B3: preuve du retour v1 / v2 par git checkout et dvc checkout
+10fe628 B3: version 2 des donnees (PPV nul retire)
+bbec411 B2: stockage DVC local ../stockage-dvc, envoi des donnees
+03be421 B1: fichier brut sous DVC, Git suit le pointeur .dvc
+4aca91d A1 a A6 : projet, gitignore, requirements, preparation imposee, exploration

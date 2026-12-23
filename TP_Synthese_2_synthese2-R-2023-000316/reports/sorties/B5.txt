@@ -1,0 +1,64 @@
+# seconde execution, rien n'a change
+$ dvc repro
+'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Data and pipelines are up to date.
+# on modifie seulement la profondeur (12 -> 8)
+$ dvc status
+entrainer:
+	changed deps:
+		params.yaml:
+			modified:           entrainement
+$ dvc repro
+'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Running stage 'entrainer':
+> python src/entrainer.py
+entrainement : foret 200 arbres, profondeur 8, graine 316
+Updating lock file 'dvc.lock'
+
+Running stage 'evaluer':
+> python src/evaluer.py
+evaluation : F1 0.6718, precision 0.7976, rappel 0.5802
+regle de qualite : F1 0.6718 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+$ cat reports/metrics.json
+{
+  "f1": 0.6718,
+  "precision": 0.7976,
+  "recall": 0.5802
+}# retour a 12 : modele repris du cache
+$ dvc repro
+'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+Stage 'evaluer' is cached - skipping run, checking out outputs
+Updating lock file 'dvc.lock'
+
+To track the changes with git, run:
+
+	git add dvc.lock
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+Use `dvc push` to send your updates to remote storage.
+$ cat reports/metrics.json
+{
+  "f1": 0.733,
+  "precision": 0.8184,
+  "recall": 0.6637
+}

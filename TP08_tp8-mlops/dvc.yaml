@@ -1,0 +1,24 @@
+stages:
+  preparer:
+    cmd: python src/preparer.py
+    deps: [src/preparer.py, data/transactions.csv]    # si l'un change, on rejoue
+    params: [preparation.test_size, preparation.random_state]   # random_state : oubli de l'enonce
+    outs: [data/prepare]
+  entrainer:
+    cmd: python src/entrainer.py
+    deps: [src/entrainer.py, data/prepare]
+    params: [entrainement.n_estimators, entrainement.max_depth]
+    outs: [models/model.pkl]
+  evaluer:
+    cmd: python src/evaluer.py
+    deps: [src/evaluer.py, models/model.pkl, data/prepare]
+    metrics:
+      - reports/metrics.json:
+          cache: false                                # suivi par Git, pas par DVC
+    plots:
+      - reports/confusion.png:
+          cache: false
+  journaliser:                                        # ajout : resultat visible dans MLflow
+    cmd: python src/journaliser_mlflow.py
+    deps: [src/journaliser_mlflow.py, reports/metrics.json, models/model.pkl]
+    params: [entrainement.n_estimators, entrainement.max_depth, preparation.test_size]

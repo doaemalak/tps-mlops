@@ -1,0 +1,7 @@
+{
+  "modele": "StackedEnsemble_AllModels_1_AutoML_1_20261105_163624",
+  "metrique": "auc",
+  "f1": 0.8237,
+  "precision": 0.78,
+  "recall": 0.8725
+}

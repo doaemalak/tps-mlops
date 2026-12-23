@@ -1,0 +1,15 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Stockage local MLflow (le serveur de suivi du TP)
+mlflow.db
+mlartifacts/
+*.log
+
+# TP 8 : modele "tricheur" et donnees avec fuite, regeneres par src/fuite.py
+models/model_fuite.pkl
+data/transactions_fuite.csv
+models/model_fuite_renommee.pkl
+data/transactions_fuite_renommee.csv

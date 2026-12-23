@@ -1,0 +1,14 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Stockage local MLflow (base de suivi + artefacts) : ne se versionne pas dans Git
+mlflow.db
+mlartifacts/
+mlruns/
+*.log
+
+# Modeles exportes localement
+models/*
+!models/.gitkeep

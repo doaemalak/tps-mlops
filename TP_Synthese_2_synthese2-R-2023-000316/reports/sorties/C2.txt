@@ -1,0 +1,3 @@
+ok m1_experience
+ok m2_comparaison
+['registre foret donnees-v2 | R-2023-000316', 'registre foret donnees-v1 | R-2023-000316', 'regression logistique | R-2023-000316', 'foret profondeur 16 | R-2023-000316', 'foret profondeur 12 | R-2023-000316', 'foret profondeur 8 | R-2023-000316']

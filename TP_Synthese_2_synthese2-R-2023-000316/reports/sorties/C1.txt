@@ -1,0 +1,19 @@
+$ python src/experiences_mlflow.py
+2026/11/05 15:22:02 INFO mlflow.tracking.fluent: Experiment with name 'medicaments-R-2023-000316' does not exist. Creating a new experiment.
+execution                       F1  precision  rappel  donnees
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 869.86it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 809.50it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 944.42it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 706.52it/s]
+foret profondeur 8          0.6718     0.7976  0.5802  donnees-v2
+🏃 View run foret profondeur 8 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/b5cbb49964e044f6be6295eb36416a82
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<?, ?it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 1959.19it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 2285.72it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 729.75it/s] 
+foret profondeur 12         0.7330     0.8184  0.6637  donnees-v2
+🏃 View run foret profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/bad2dde70c044e229d6c1eb30b182aed
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 1499.68it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 1281.94it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 686.06it/s] Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 686.06it/s]
+foret profondeur 16         0.7746     0.8312  0.7253  donnees-v2
+🏃 View run foret profondeur 16 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/dc125bb29f7c4a7ea3456729af459f52
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<00:00, 689.06it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<00:00, 1378.12it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<00:00, 2067.18it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<00:00, 2756.24it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<00:00, 2549.42it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 3059.30it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3569.19it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 3569.19it/s]
+regression logistique       0.4811     0.6246  0.3912  donnees-v2
+🏃 View run regression logistique | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/a4792edf08f84959ac46c70fc30ce674
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8

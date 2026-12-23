@@ -1,0 +1,11 @@
+# Question 5 : un Service dont le selector ne correspond a aucun pod (app: fraude au lieu de app: fraude-api)
+apiVersion: v1
+kind: Service
+metadata:
+  name: fraude-api-mauvais
+spec:
+  selector:
+    app: fraude
+  ports:
+    - port: 80
+      targetPort: 8000

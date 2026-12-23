@@ -1,0 +1,9 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Stockage local MLflow (le serveur de suivi du TP)
+mlflow.db
+mlartifacts/
+*.log

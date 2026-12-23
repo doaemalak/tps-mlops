@@ -1,0 +1,43 @@
+﻿noeud 3 : sortie haute 3750 lignes (426 fraudes) | sortie basse 1250 lignes (142 fraudes)
+
+== Scorer : Logistic Regression  (0.09 s)
+   matrice      predit 0  predit 1   total
+   reel 0          1089        19    1108
+   reel 1            55        87     142
+   classe  Precision  Recall  F-measure
+        0      0.952   0.983      0.967
+        1      0.821   0.613      0.702
+   exactitude (accuracy) : 0.941
+
+== Scorer : Random Forest  (0.46 s)
+   matrice      predit 0  predit 1   total
+   reel 0          1093        15    1108
+   reel 1            39       103     142
+   classe  Precision  Recall  F-measure
+        0      0.966   0.986      0.976
+        1      0.873   0.725      0.792
+   exactitude (accuracy) : 0.957
+
+== Scorer : Gradient Boosted Trees  (1.06 s)
+   matrice      predit 0  predit 1   total
+   reel 0          1091        17    1108
+   reel 1            33       109     142
+   classe  Precision  Recall  F-measure
+        0      0.971   0.985      0.978
+        1      0.865   0.768      0.813
+   exactitude (accuracy) : 0.960
+   Logistic Regression      F1 validation croisee = 0.7599 | {'logisticregression__C': 10}
+   Decision Tree            F1 validation croisee = 0.7668 | {'max_depth': 8}
+   Random Forest            F1 validation croisee = 0.8259 | {'max_depth': None, 'n_estimators': 100}
+   Gradient Boosted Trees   F1 validation croisee = 0.8282 | {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 300}
+   XGBoost Trees            F1 validation croisee = 0.8379 | {'learning_rate': 0.05, 'max_depth': 3, 'n_estimators': 300}
+composant AutoML : modele retenu = XGBoost Trees (F1 validation croisee 0.8379), 67 s
+
+== Scorer : AutoML XGBoost Trees  (67.45 s)
+   matrice      predit 0  predit 1   total
+   reel 0           872        14     886
+   reel 1            27        87     114
+   classe  Precision  Recall  F-measure
+        0      0.970   0.984      0.977
+        1      0.861   0.763      0.809
+   exactitude (accuracy) : 0.959

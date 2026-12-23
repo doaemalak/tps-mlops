@@ -1,0 +1,9 @@
+name: projet-medicaments
+entry_points:
+  main:
+    parameters:
+      # 'params' = algorithme de params.yaml ; sinon un nom du catalogue (defi bonus -P).
+      # Nom distinct du parametre 'algorithme' journalise par pipeline.py : mlflow run
+      # journalise deja ce parametre sur le run, et un parametre MLflow est immuable.
+      choix_algorithme: {type: string, default: params}
+    command: "python pipeline.py --algorithme {choix_algorithme}"

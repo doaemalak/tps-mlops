@@ -1,0 +1,417 @@
+﻿
+[1] Verifications : environnement, modele, ports
+  OK  .venv present
+  OK  models\model.pkl present
+  OK  port 5000 libre
+  OK  port 8010 libre
+  OK  port 8001 libre
+  OK  port 8443 libre
+  OK  port 9001 libre
+  OK  port 9443 libre
+  OK  port 8081 libre
+  OK  port 8082 libre
+
+[2] Etape 2 : Flask contre FastAPI sur montant=abc
+  OK  etape02_flask en ecoute sur le port 5000 (pid 32032)
+  OK  etape02_fastapi en ecoute sur le port 8010 (pid 42240)
+    == POST http://127.0.0.1:5000/predict
+    200 OK
+    {"fraude":true,"probabilite":0.8899}
+    
+    == POST http://127.0.0.1:5000/predict montant=abc
+    500 INTERNAL SERVER ERROR
+    <!doctype html>
+    <html lang=en>
+    <title>500 Internal Server Error</title>
+    <h1>Internal Server Error</h1>
+    <p>The server encountered an internal error and was unable to complete your request. Either the server is overloaded or there is an error in the application.</p>
+    
+    == POST http://127.0.0.1:8010/predict
+    200 OK
+    {"fraude":true,"probabilite":0.8899}
+    == POST http://127.0.0.1:8010/predict montant=abc
+    422 Unprocessable Entity
+    {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]}
+  OK  Flask : 500 sur montant=abc
+  OK  FastAPI : 422 sur montant=abc
+  OK  avertissement du serveur de developpement Flask
+
+[3] Etape 4 : l'API en six etapes, codes HTTP
+  OK  etape04_api en ecoute sur le port 8010 (pid 3412)
+    *   Trying 127.0.0.1:8010...
+    * Established connection to 127.0.0.1 (127.0.0.1 port 8010) from 127.0.0.1 port 52316 
+    * using HTTP/1.x
+    > GET /health HTTP/1.1
+    System.Management.Automation.RemoteException
+    > Host: 127.0.0.1:8010
+    System.Management.Automation.RemoteException
+    > User-Agent: curl/8.22.0
+    System.Management.Automation.RemoteException
+    > Accept: */*
+    System.Management.Automation.RemoteException
+    > 
+    System.Management.Automation.RemoteException
+    * Request completely sent off
+    < HTTP/1.1 200 OK
+    System.Management.Automation.RemoteException
+    < date: Tue, 01 Dec 2026 21:51:31 GMT
+    System.Management.Automation.RemoteException
+    < server: uvicorn
+    System.Management.Automation.RemoteException
+    < content-length: 36
+    System.Management.Automation.RemoteException
+    < content-type: application/json
+    System.Management.Automation.RemoteException
+    < 
+    System.Management.Automation.RemoteException
+    { [36 bytes data]
+    * Connection #0 to host 127.0.0.1:8010 left intact
+    {"statut":"ok","modele_charge":true}
+    
+    200 OK
+    {"statut":"ok","modele_charge":true}
+    200 OK
+    {"version_modele":"1.0.0","variables":["montant","anciennete","freq_24h","nuit"]}
+    200 OK
+    {"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"b29c8ee0"}
+    422 Unprocessable Entity
+    {"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":-5,"ctx":{"gt":0.0}}]}
+    422 Unprocessable Entity
+    {"detail":[{"type":"extra_forbidden","loc":["body","pays"],"msg":"Extra inputs are not permitted","input":"MA"}]}
+    405 Method Not Allowed
+    {"detail":"Method Not Allowed"}
+    404 Not Found
+    {"detail":"Not Found"}
+    422 Unprocessable Entity
+    {"detail":[{"type":"greater_than","loc":["body","montant"],"msg":"Input should be greater than 0","input":0,"ctx":{"gt":0.0}}]}
+  OK  Mme Benali : 0.8899
+  OK  422 sur montant=-5 et pays=MA
+  OK  405 (GET) et 404 (ancienne route)
+
+[4] Etape 5 : tests automatiques
+    .....                                                                    [100%]
+    5 passed in 2.36s
+  OK  5 tests passent
+
+[5] Etape 6 : modele charge une fois contre recharge a chaque requete
+  OK  etape06_lent en ecoute sur le port 8001 (pid 32160)
+    Modele charge une seule fois (api.main) :
+    200 requetes, 1 clients : 35 req/s, mediane 27.8 ms, p95 43.6 ms
+    Modele recharge a chaque appel (api.main_lent) :
+    200 requetes, 1 clients : 8 req/s, mediane 108.3 ms, p95 212.8 ms
+    200 OK
+    {"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"e9d44049"}
+  OK  meme probabilite avec la version lente
+
+[6] Etape 7 : 1 processus contre 2 processus, 20 clients
+    1 processus :
+    400 requetes, 20 clients : 31 req/s, mediane 619.3 ms, p95 882.1 ms
+  OK  etape07_workers2 en ecoute sur le port 8010 (pid 38936)
+    2 processus :
+    400 requetes, 20 clients : 53 req/s, mediane 381.9 ms, p95 556.9 ms
+  OK  deux processus serveur demarres
+
+[7] Etape 8 : cle forte, certificat HTTPS, brouillon (HTTP) et version securisee (HTTPS)
+  OK  cle de 43 caracteres dans .env
+    API_KEY=<43 caracteres, non recopiee ici>
+    Generated a certificate for 'localhost', '127.0.0.1', '::1'
+    Configure your server to use the following files:
+      cert=certs\server.pem
+      key=certs\server.key
+    Configure your client to use the following files:
+      cert=certs\client.pem
+  OK  brouillon en ecoute sur le port 8001 (pid 10344)
+  OK  securisee en ecoute sur le port 8443 (pid 43220)
+    200 OK
+    {"statut":"ok","modele_charge":true}
+    200 OK
+    {"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"39d31436"}
+    200 OK
+    {"fraude":true,"probabilite":0.8899}
+  OK  0.8899 sur les deux versions
+
+[8] Etape 9 - Pratique 1 HTTPS : un espion sur le reseau
+  OK  espion_http en ecoute sur le port 9001 (pid 7944)
+    == client : POST http://127.0.0.1:9001/v1/predict
+    200 OK
+    {"fraude":true,"probabilite":0.8899}
+    espion en ecoute sur 9001, relaie vers 8001
+    --- client -> serveur : 287 octets ---
+    POST /v1/predict HTTP/1.1
+    Host: 127.0.0.1:9001
+    User-Agent: python-requests/2.34.2
+    Accept-Encoding: gzip, deflate
+    Accept: */*
+    Connection: keep-alive
+    X-API-Key: admin
+    Content-Length: 61
+    Content-Type: application/json
+    
+    {"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+  OK  espion_https en ecoute sur le port 9443 (pid 21708)
+    == client : POST https://127.0.0.1:9443/v1/predict
+    200 OK
+    {"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"cce7af57"}
+    espion en ecoute sur 9443, relaie vers 8443
+    --- client -> serveur : 517 octets ---
+    16 03 01 02 00 01 00 01 fc 03 03 c6 9b 01 f6 e2 40 fa 71 56 59 28 f7 d3 ...
+    --- client -> serveur : 80 octets ---
+    14 03 03 00 01 01 17 03 03 00 45 da a8 63 4c 77 40 54 58 28 aa 99 1d c3 ...
+    --- client -> serveur : 369 octets ---
+    17 03 03 01 19 83 33 59 3d 14 36 3e 56 8f f1 50 3e 31 5f fd ea b7 fe f6 ...
+  OK  en HTTP, l'espion lit la cle
+  OK  en HTTPS, l'espion ne voit que des octets chiffres
+
+[9] Etape 10 - Pratique 2 Cle d API : attaque par dictionnaire
+    == brouillon (http://127.0.0.1:8001)
+    essai  1  cle=''              -> 401
+    essai  2  cle='test'          -> 401
+    essai  3  cle='1234'          -> 401
+    essai  4  cle='123456'        -> 401
+    essai  5  cle='azerty'        -> 401
+    essai  6  cle='password'      -> 401
+    essai  7  cle='secret'        -> 401
+    essai  8  cle='api'           -> 401
+    essai  9  cle='apikey'        -> 401
+    essai 10  cle='cle'           -> 401
+    essai 11  cle='admin'         -> 200
+    CLE TROUVEE en 11 essais : 'admin'
+    == version securisee (https://127.0.0.1:8443)
+    essai  1  cle=''              -> 401
+    essai  2  cle='test'          -> 401
+    essai  3  cle='1234'          -> 401
+    essai  4  cle='123456'        -> 401
+    essai  5  cle='azerty'        -> 401
+    essai  6  cle='password'      -> 401
+    essai  7  cle='secret'        -> 401
+    essai  8  cle='api'           -> 401
+    essai  9  cle='apikey'        -> 401
+    essai 10  cle='cle'           -> 401
+    essai 11  cle='admin'         -> 401
+    essai 12  cle='root'          -> 401
+    essai 13  cle='changeme'      -> 401
+    essai 14  cle='cle-tp-2026'   -> 401
+    echec : aucune des 14 cles n'a fonctionne
+  OK  brouillon : cle trouvee en 11 essais
+  OK  version securisee : 14 echecs
+
+[10] Etape 11 - Pratique 3 Secrets : le code et les images Docker
+    C:\Users\douae\mlops\tp10-mlops\tp10-api\api\brouillon.py:13:CLE_API = "admin"                         # FAILLES 2 et 3 : cle faible, ecrite dans le code
+    C:\Users\douae\mlops\tp10-mlops\tp10-api\api\main_securisee.py:15:CLE_API = os.environ["API_KEY"]                       # secret lu dans l'environnement
+    #0 building with "desktop-linux" instance using docker driver
+    System.Management.Automation.RemoteException
+    #1 [internal] load build definition from Dockerfile.mauvais
+    #1 transferring dockerfile: 454B 0.0s done
+    #1 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #2 [internal] load metadata for docker.io/library/python:3.12-slim
+    #2 DONE 0.1s
+    System.Management.Automation.RemoteException
+    #3 [internal] load .dockerignore
+    #3 transferring context: 121B done
+    #3 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #4 [1/6] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+    #4 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+    #4 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #5 [internal] load build context
+    #5 transferring context: 196B 0.0s done
+    #5 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #6 [3/6] COPY requirements.txt .
+    #6 CACHED
+    System.Management.Automation.RemoteException
+    #7 [2/6] WORKDIR /app
+    #7 CACHED
+    System.Management.Automation.RemoteException
+    #8 [4/6] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+    #8 CACHED
+    System.Management.Automation.RemoteException
+    #9 [5/6] COPY api/ ./api/
+    #9 CACHED
+    System.Management.Automation.RemoteException
+    #10 [6/6] COPY models/ ./models/
+    #10 CACHED
+    System.Management.Automation.RemoteException
+    #11 exporting to image
+    #11 exporting layers done
+    #11 exporting manifest sha256:a766863658f12883893ea9c9e227164e73803de524f9131db475a196129e16ed done
+    #11 exporting config sha256:02346d2295b39886cea8ce01463596e6eedfa6c16d331d0393af9c585630c6e6 0.0s done
+    #11 exporting attestation manifest sha256:3542349d70a5a341a5ff92e55364bca0f78a24f886aaeb3aa52a079e7fedbd6e
+    #11 exporting attestation manifest sha256:3542349d70a5a341a5ff92e55364bca0f78a24f886aaeb3aa52a079e7fedbd6e 0.0s done
+    #11 exporting manifest list sha256:9e135485d481f1a03c09daf016f9925ba07198708c470679d2036f0543a904d2 0.0s done
+    #11 naming to docker.io/library/fraude-api:mauvais done
+    #11 unpacking to docker.io/library/fraude-api:mauvais 0.0s done
+    #11 DONE 0.1s
+    System.Management.Automation.RemoteException
+     [33m1 warning found (use docker --debug to expand):
+    [0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+    System.Management.Automation.RemoteException
+    View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/qcde13ryj5w4h1pae1jtouwwl
+  OK  image fraude-api:mauvais construite
+    #0 building with "desktop-linux" instance using docker driver
+    System.Management.Automation.RemoteException
+    #1 [internal] load build definition from Dockerfile
+    #1 transferring dockerfile: 477B 0.0s done
+    #1 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #2 [internal] load metadata for docker.io/library/python:3.12-slim
+    #2 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #3 [internal] load .dockerignore
+    #3 transferring context: 121B done
+    #3 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #4 [1/7] FROM docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30
+    #4 resolve docker.io/library/python:3.12-slim@sha256:b18b261e1b4974b4f321451ad5251ded85abb22c2b8b262da527dda1d031ab30 0.0s done
+    #4 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #5 [internal] load build context
+    #5 transferring context: 196B done
+    #5 DONE 0.0s
+    System.Management.Automation.RemoteException
+    #6 [3/7] COPY requirements.txt .
+    #6 CACHED
+    System.Management.Automation.RemoteException
+    #7 [2/7] WORKDIR /app
+    #7 CACHED
+    System.Management.Automation.RemoteException
+    #8 [4/7] RUN pip install --no-cache-dir --timeout 180 --retries 10 -r requirements.txt
+    #8 CACHED
+    System.Management.Automation.RemoteException
+    #9 [5/7] COPY api/ ./api/
+    #9 CACHED
+    System.Management.Automation.RemoteException
+    #10 [6/7] COPY models/ ./models/
+    #10 CACHED
+    System.Management.Automation.RemoteException
+    #11 [7/7] RUN useradd --create-home app
+    #11 CACHED
+    System.Management.Automation.RemoteException
+    #12 exporting to image
+    #12 exporting layers done
+    #12 exporting manifest sha256:5d63b9513466abbc9e4a3a4927d957c73c1ac81392f4e699f97fa33962394ce0 done
+    #12 exporting config sha256:0dded8452d6edb47e8154a5a76cc689ded3011c4732fe87734c854b8283d3a2b done
+    #12 exporting attestation manifest sha256:355f14f5783711dd16476e0c4cc97f4e8dad269a0599f43b773cc966b79414ae 0.1s done
+    #12 exporting manifest list sha256:a0431aba946dc8d6f57262febade34600a330619affea0099eadf65b1967daf8 0.0s done
+    #12 naming to docker.io/library/fraude-api:securisee
+    #12 naming to docker.io/library/fraude-api:securisee done
+    #12 unpacking to docker.io/library/fraude-api:securisee 0.0s done
+    #12 DONE 0.2s
+    System.Management.Automation.RemoteException
+    View build details: docker-desktop://dashboard/build/desktop-linux/desktop-linux/9iqmb8qxl54rt1wl8y7okxpe4
+  OK  image fraude-api:securisee construite
+    == avertissement a la construction de fraude-api:mauvais :
+     [33m1 warning found (use docker --debug to expand):
+    [0m - SecretsUsedInArgOrEnv: Do not use ARG or ENV instructions for sensitive data (ENV "API_KEY") (line 8)
+    == docker history fraude-api:mauvais | Select-String API_KEY
+    <missing>                                                                 7 minutes ago   ENV API_KEY=k3y-ex3mple-2026                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          0B        buildkit.dockerfile.v0
+    == docker run fraude-api:mauvais printenv API_KEY
+    k3y-ex3mple-2026
+    == docker history fraude-api:securisee | Select-String API_KEY
+    == docker run fraude-api:securisee printenv API_KEY
+    (code de sortie : 1, aucune cle)
+  OK  la cle de la mauvaise image est lisible
+  OK  aucune cle dans la bonne image
+
+[11] Etape 12 - Pratique 4 Validation : entrees piegees
+    Brouillon :
+    montant negatif      -> 200  {"fraude":false,"probabilite":0.0011}
+    nuit = 7             -> 200  {"fraude":true,"probabilite":0.8899}
+    montant gigantesque  -> 500  Traceback (most recent call last):   File "C:\Users\doua
+    champ en plus        -> 200  {"fraude":true,"probabilite":0.8899}
+    montant texte        -> 500  Traceback (most recent call last):   File "C:\Users\doua
+    champ manquant       -> 500  Traceback (most recent call last):   File "C:\Users\doua
+    
+    Version securisee :
+    montant negatif      -> 422  {"detail":[{"type":"greater_than","loc":["body","montant
+    nuit = 7             -> 422  {"detail":[{"type":"less_than_equal","loc":["body","nuit
+    montant gigantesque  -> 422  {"detail":[{"type":"less_than_equal","loc":["body","mont
+    champ en plus        -> 422  {"detail":[{"type":"extra_forbidden","loc":["body","role
+    montant texte        -> 422  {"detail":[{"type":"float_parsing","loc":["body","montan
+    champ manquant       -> 422  {"detail":[{"type":"missing","loc":["body","nuit"],"msg"
+  OK  version securisee : 6 refus 422
+
+[12] Etape 13 - Pratique 5 Limite de debit : 100 requetes
+    Brouillon :
+    100 requetes en 1.7 s
+      HTTP 200 : 100
+    Version securisee :
+    100 requetes en 1.0 s
+      HTTP 200 : 52
+      HTTP 429 : 48
+    Appel suivant :
+    429 Too Many Requests
+    {"detail":"trop de requetes, reessayez dans une minute"}
+  OK  version securisee : reponses 429
+
+[13] Etape 14 - Pratique 6 Erreurs discretes
+    Brouillon (debug=True) :
+    HTTP 500 - 5347 caracteres de reponse
+    chemin et ligne du code : File "C:\Users\douae\mlops\tp10-mlops\tp10-api\api\brouillon.py", line 22, in predict
+    instruction fautive     : p = float(modele.predict_proba(X)[0, 1])
+    bibliotheques visibles  : anyio, fastapi, pandas, sklearn, starlette
+    derniere ligne          : ValueError: could not convert string to float: 'abc'
+    
+    Version securisee :
+    HTTP 422 - 151 caracteres de reponse
+    reponse                 : {"detail":[{"type":"float_parsing","loc":["body","montant"],"msg":"Input should be a valid number, unable to parse string as a number","input":"abc"}]
+  OK  le brouillon revele son code
+  OK  brouillon en ecoute sur le port 8001 (pid 33300)
+    
+    Brouillon corrige (debug=False) :
+    HTTP 500 - 21 caracteres de reponse
+    reponse                 : Internal Server Error
+  OK  brouillon corrige : Internal Server Error seulement
+
+[14] Etape 15 - Pratique 7 Conteneur sans privileges
+    bb1fce4bdb54da35e4fe7647ac30eba7236141692a3e24732479eef613b3e1d4
+    caaecb3c6182700785e84a290848948d502aa540f836eae68777037f6f3d7b87
+    200 OK
+    {"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"7b4eaa58"}
+    == mauvais : whoami / touch / ls
+    root
+    total 7956
+    -rwxr-xr-x 1 root root 8145241 Dec  1 17:06 model.pkl
+    -rw-r--r-- 1 root root       0 Dec  1 21:55 modele_pirate.pkl
+    == securisee : whoami / touch / ls
+    app
+    touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+    total 7956
+    -rwxr-xr-x 1 root root 8145241 Dec  1 17:06 model.pkl
+  OK  conteneur mauvais : root, faux modele depose
+  OK  conteneur securise : Permission denied
+
+[15] Etape 16 - Pratique 8 Journal
+    Terminal 1 (brouillon) : extrait
+    2026-12-01 21:53:17,276 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+    2026-12-01 21:53:27,306 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+    2026-12-01 21:53:43,530 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+    2026-12-01 21:53:49,133 INFO cle=admin donnees={'montant': -5000, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+    2026-12-01 21:53:49,176 INFO cle=admin donnees={'montant': 1800, 'anciennete': 30, 'freq_24h': 4, 'nuit': 7}
+    2026-12-01 21:53:49,195 INFO cle=admin donnees={'montant': 1e+300, 'anciennete': 30, 'freq_24h': 4, 'nuit': 1}
+    
+      ... 110 lignes contiennent la cle et le dossier du client
+    
+    Terminal 2 (version securisee) : extrait
+    2026-12-01 21:53:16,897 INFO prediction id=39d31436 version=1.0.0 proba=0.8899 duree_ms=38.1
+    2026-12-01 21:53:40,540 INFO prediction id=cce7af57 version=1.0.0 proba=0.8899 duree_ms=12.9
+    2026-12-01 21:53:51,966 INFO prediction id=10a77d77 version=1.0.0 proba=0.8899 duree_ms=13.9
+    2026-12-01 21:53:51,983 INFO prediction id=ac7599a4 version=1.0.0 proba=0.8899 duree_ms=11.8
+    
+      Comptes par code HTTP dans le journal de la version securisee :
+        54 x 200 OK
+        14 x 401 Unauthorized
+        7 x 422 Unprocessable Entity
+        49 x 429 Too Many Requests
+  OK  la cle n apparait jamais dans le journal securise
+
+[16] Etape 17 : nettoyage
+    mauvais
+    securisee
+    Untagged: fraude-api:mauvais
+    Deleted: sha256:9e135485d481f1a03c09daf016f9925ba07198708c470679d2036f0543a904d2
+  OK  conteneurs supprimes, image fraude-api:mauvais supprimee, fraude-api:securisee conservee
+
+TP 10 rejoue avec succes. Sorties dans reports\

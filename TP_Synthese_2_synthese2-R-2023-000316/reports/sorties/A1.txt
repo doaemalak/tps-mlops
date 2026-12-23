@@ -1,0 +1,7 @@
+$ git check-ignore -v .venv/ mlruns/ mlartifacts/ mlflow.db
+.gitignore:2:.venv/	.venv/
+.gitignore:6:mlruns/	mlruns/
+.gitignore:7:mlartifacts/	mlartifacts/
+.gitignore:8:mlflow.db	mlflow.db
+# et la contre-epreuve : aucun de ces dossiers n'est propose a Git
+$ git status --short --untracked-files=normal -- .venv mlruns

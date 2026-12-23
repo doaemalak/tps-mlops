@@ -1,0 +1,15 @@
+$ docker logs fraude-tp11
+2026-12-02 16:11:53,025 INFO origines web autorisees (CORS) : ['http://localhost:8081', 'http://localhost:8082']
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-02 16:11:57,895 INFO prediction id=a8a21c56 version=1.0.0 proba=0.8899 duree_ms=110.8
+INFO:     172.17.0.1:57566 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-02 16:12:14,585 INFO prediction id=a0c6344a version=1.0.0 proba=0.8899 duree_ms=81.8
+INFO:     172.17.0.1:35324 - "POST /v1/predict HTTP/1.1" 200 OK
+2026-12-02 16:12:22,477 INFO prediction id=4fbce751 version=1.0.0 proba=0.8899 duree_ms=30.3
+INFO:     172.17.0.1:45858 - "POST /v1/predict HTTP/1.1" 200 OK
+
+(application React Native : modele 1.0.0 - ref. a0c6344a)
+(site Django : reference 4fbce751)

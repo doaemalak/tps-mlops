@@ -1,0 +1,13 @@
+# fichier conforme
+$ python src/validation.py
+validation : fichier conforme (5709 lignes, 12 colonnes)
+# copie du fichier sans la colonne PPV
+$ python -c import pandas as pd, sys; pd.read_excel(sys.argv[1]).drop(columns='PPV').to_excel(sys.argv[2], index=False) data/brut/ref-des-medicaments-cnops-2014.xlsx C:/Users/douae/AppData/Local/Temp/copie_sans_ppv.xlsx
+$ python src/validation.py C:/Users/douae/AppData/Local/Temp/copie_sans_ppv.xlsx
+FICHIER REFUSE : colonnes manquantes : ['PPV']
+code de sortie : 1
+# copie avec un taux inconnu et un prix negatif
+$ python -c import pandas as pd, sys; d=pd.read_excel(sys.argv[1]); d.loc[0,'TAUX_REMBOURSEMENT']='50%'; d.loc[1,'PH']=-3.0; d.to_excel(sys.argv[2], index=False) data/brut/ref-des-medicaments-cnops-2014.xlsx C:/Users/douae/AppData/Local/Temp/copie_taux.xlsx
+$ python src/validation.py C:/Users/douae/AppData/Local/Temp/copie_taux.xlsx
+FICHIER REFUSE : PH : 0 valeurs non numeriques, 1 negatives ; TAUX_REMBOURSEMENT : valeurs non admises ['50%']
+code de sortie : 1

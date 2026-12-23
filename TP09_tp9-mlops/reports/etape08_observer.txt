@@ -1,0 +1,40 @@
+﻿PS> docker logs fraude
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+INFO:     172.17.0.1:39698 - "GET /health HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39698 - "POST /predict HTTP/1.1" 200 OK
+INFO:     172.17.0.1:39698 - "POST /predict HTTP/1.1" 422 Unprocessable Entity
+INFO:     172.17.0.1:46570 - "GET /docs HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51994 - "GET /openapi.json HTTP/1.1" 200 OK
+INFO:     172.17.0.1:51994 - "POST /predict HTTP/1.1" 200 OK
+PS> docker exec fraude python -c "import sklearn; print(sklearn.__version__)"
+1.9.1
+PS> docker exec fraude ls /app /app/models
+/app:
+api
+models
+requirements.txt
+
+/app/models:
+model.pkl
+PS> docker stats --no-stream fraude
+NAME      CPU %     MEM USAGE / LIMIT
+fraude    0.35%     140.8MiB / 11.68GiB
+PS> docker exec fraude pip list (bibliotheques non epinglees par requirements.txt)
+fastapi==0.162.0
+numpy==2.5.4
+pandas==3.1.0
+pydantic==2.14.2
+scikit-learn==1.9.1
+scipy==1.18.1
+PS> docker stop fraude
+fraude
+PS> docker ps -a --filter name=fraude
+CONTAINER ID   IMAGE            COMMAND                  CREATED          STATUS                              PORTS     NAMES
+3c76831b563e   fraude-api:1.0   "uvicorn api.main:ap…"   53 seconds ago   Exited (0) Less than a second ago             fraude
+PS> docker rm fraude
+fraude
+PS> docker ps -a --filter name=fraude
+CONTAINER ID   IMAGE     COMMAND   CREATED   STATUS    PORTS     NAMES

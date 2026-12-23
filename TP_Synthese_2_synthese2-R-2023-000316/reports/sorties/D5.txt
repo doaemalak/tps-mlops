@@ -1,0 +1,15 @@
+File : 5709 lignes | attributs : ['PPV', 'PH', 'PRIX_BR', 'PRINCEPS_GENERIQUE', 'FORME'] | metas : ['CODE', 'UNITE_DOSAGE1', 'TAUX_REMBOURSEMENT', 'NOM', 'DCI1', 'DOSAGE1', 'PRESENTATION']
+   capture file
+Feature Constructor : non_rembourse ('0', '1') | classe 1 : 1820
+   capture feature_constructor
+Select Columns : ['PPV', 'PH', 'PRIX_BR', 'PRINCEPS_GENERIQUE', 'FORME'] | cible non_rembourse | metas ['CODE', 'NOM', 'DCI1', 'DOSAGE1', 'UNITE_DOSAGE1', 'PRESENTATION']
+   capture select_columns
+Data Sampler : 4282 | 1427
+Foret R-2023-000316          AUC 0.8792 | F1 0.7145 | precision 0.7827 | rappel 0.6571
+Logistique R-2023-000316     AUC 0.8308 | F1 0.5662 | precision 0.6921 | rappel 0.4791
+Naive Bayes R-2023-000316    AUC 0.7618 | F1 0.5422 | precision 0.6614 | rappel 0.4593
+   capture test_and_score
+   capture confusion
+Meilleur apprenant : Foret R-2023-000316 | reel 0 : [889, 83] | reel 1 : [156, 299] | non remboursees manquees : 156
+orange/remboursement-R-2023-000316.ows : 9 widgets, 9 liens
+canevas dessine

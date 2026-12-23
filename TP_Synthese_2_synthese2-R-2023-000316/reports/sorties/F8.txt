@@ -1,0 +1,29 @@
+$ python src/xp_equite.py
+taux reel de non remboursement : {'generique': 0.2528, 'princeps': 0.4118} | effectifs test : {'princeps': 760, 'generique': 720}
+--- modele de reference (9 variables) | F1 0.7727
+           taux_prediction_1  fausses_alertes  rappel
+groupe                                               
+generique             0.1486           0.0186  0.5330
+princeps              0.4237           0.1387  0.8307
+ecart : {'taux_prediction_1': 0.2751, 'fausses_alertes': 0.1201, 'rappel': 0.2977}
+--- reentraine sans generique (8 variables) | F1 0.7241
+           taux_prediction_1  fausses_alertes  rappel
+groupe                                               
+generique             0.1389           0.0260  0.4725
+princeps              0.3618           0.1029  0.7316
+ecart : {'taux_prediction_1': 0.223, 'fausses_alertes': 0.0769, 'rappel': 0.2591}
+--- variables proches de generique (correlation, entrainement)
+nb_meme_dci    0.320
+y             -0.214
+injectable    -0.131
+prix_br       -0.120
+ph            -0.117
+ppv           -0.108
+ecart_br       0.069
+comprime       0.047
+dosage         0.003
+--- medianes par groupe (entrainement)
+            ppv    ph  nb_meme_dci  ecart_br  dosage
+generique                                           
+0          75.3  49.8          6.0       0.0    10.0
+1          59.0  37.4         24.0       0.0    20.0

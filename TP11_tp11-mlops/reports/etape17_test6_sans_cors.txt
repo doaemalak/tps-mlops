@@ -1,0 +1,20 @@
+$ docker rm -f fraude-tp11
+fraude-tp11
+$ docker run -d --name sans-cors -p 8000:8000 -e API_KEY=cle-app-mobile-tp11 fraude-api:tp11
+b7b235f031fb4605aa91acdaa104b31aa1c1bc53f429a7cbea6b4b75beb0ecce
+
+Application : Pas de connexion au service.
+Console du navigateur :
+Access to fetch at 'http://localhost:8000/v1/predict' from origin 'http://localhost:8081' has been blocked by CORS policy: No 'Access-Control-Allow-Origin' header is present on the requested resource.
+$ docker logs sans-cors
+2026-12-02 16:14:56,033 INFO origines web autorisees (CORS) : AUCUNE
+INFO:     Started server process [1]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     Uvicorn running on http://0.0.0.0:8000 (Press CTRL+C to quit)
+2026-12-02 16:15:11,476 INFO prediction id=9bb4d16c version=1.0.0 proba=0.8899 duree_ms=116.2
+INFO:     172.17.0.1:33732 - "POST /v1/predict HTTP/1.1" 200 OK
+$ docker rm -f sans-cors
+sans-cors
+$ docker run -d --name fraude-tp11 -p 8000:8000 --env-file .env fraude-api:tp11
+bb25cb1ba6752e3a044e9479620f511c8290b7cde05fba06ae801f047ec2fc3c

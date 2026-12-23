@@ -1,0 +1,9 @@
+﻿q5 : selector ecrit
+q7_avec_prestop -> fraude-api:1.0 : BILAN : 335 reponses, 0 erreurs (pire tranche de 2 s : 0 erreurs)
+q7_avec_prestop -> fraude-api:2.0 : BILAN : 445 reponses, 0 erreurs (pire tranche de 2 s : 0 erreurs)
+q7_avec_prestop -> fraude-api:1.0 : BILAN : 512 reponses, 0 erreurs (pire tranche de 2 s : 0 erreurs)
+q7_sans_prestop -> fraude-api:1.0 : BILAN : 474 reponses, 11 erreurs (pire tranche de 2 s : 7 erreurs)
+q7_sans_prestop -> fraude-api:2.0 : BILAN : 411 reponses, 6 erreurs (pire tranche de 2 s : 4 erreurs)
+q7_sans_prestop -> fraude-api:1.0 : BILAN : 486 reponses, 10 erreurs (pire tranche de 2 s : 6 erreurs)
+q6_sans_readiness -> fraude-api:2.1 : BILAN : 102 reponses, 312 erreurs (pire tranche de 2 s : 39 erreurs)
+termine : Deployment de l enonce reapplique

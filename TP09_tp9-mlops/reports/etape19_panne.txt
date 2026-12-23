@@ -1,0 +1,33 @@
+﻿PS> kubectl set image deployment/fraude-api api=fraude-api:2.1
+deployment.apps/fraude-api image updated
+PS> kubectl rollout status deployment/fraude-api --timeout=40s
+Waiting for deployment "fraude-api" rollout to finish: 1 out of 2 new replicas have been updated...
+error: timed out waiting for the condition
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+client                        1/1     Running   0             46s
+fraude-api-5646748c6d-7vtrx   1/1     Running   0             2m10s
+fraude-api-5646748c6d-pvmfc   1/1     Running   0             118s
+fraude-api-5d84bf5589-7mkg2   0/1     Error     2 (35s ago)   40s
+PS> kubectl logs fraude-api-5d84bf5589-7mkg2 | Select-Object -Last 4
+  File "/usr/local/lib/python3.12/site-packages/joblib/numpy_pickle.py", line 741, in load
+    with open(filename, "rb") as f:
+         ^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'models/modele.pkl'
+PS> kubectl rollout undo deployment/fraude-api
+deployment.apps/fraude-api rolled back
+PS> kubectl rollout status deployment/fraude-api
+deployment "fraude-api" successfully rolled out
+PS> kubectl get pods
+NAME                          READY   STATUS    RESTARTS      AGE
+client                        1/1     Running   0             47s
+fraude-api-5646748c6d-7vtrx   1/1     Running   0             2m11s
+fraude-api-5646748c6d-pvmfc   1/1     Running   0             119s
+fraude-api-5d84bf5589-7mkg2   0/1     Error     2 (36s ago)   41s
+PS> kubectl rollout history deployment/fraude-api
+deployment.apps/fraude-api 
+REVISION  CHANGE-CAUSE
+1         <none>
+3         <none>
+4         <none>
+

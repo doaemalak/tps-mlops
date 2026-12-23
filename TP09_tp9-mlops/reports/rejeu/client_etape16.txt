@@ -1,0 +1,4 @@
+﻿14:38:52 {'v1.0': 24} pods: 4 erreurs: 0
+14:38:54 {'v1.0': 25} pods: 4 erreurs: 0
+14:38:57 {'v1.0': 23} pods: 4 erreurs: 0
+reponses par pod : {'fraude-api-7b597b698c-wlm66': 17, 'fraude-api-7b597b698c-h6zvt': 27, 'fraude-api-7b597b698c-c24tq': 16, 'fraude-api-7b597b698c-v2ch9': 12}

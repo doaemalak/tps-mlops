@@ -1,0 +1,14 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Stockage local MLflow (le serveur de suivi du TP)
+mlflow.db
+mlartifacts/
+*.log
+
+# TP 7 : Node-RED installe localement et son dossier de travail (le flux versionne est nodered/flows.json)
+outils/
+.node-red/
+!reports/alertes.log

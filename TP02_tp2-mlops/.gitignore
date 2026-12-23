@@ -1,0 +1,20 @@
+# Environnement Python
+.venv/
+__pycache__/
+*.pyc
+
+# Donnees : regenerees par donnees.py (graine fixe) et src/preparer.py
+data/*.csv
+data/prepare/
+
+# Sorties du pipeline (artefacts journalises dans MLflow)
+models/*
+!models/.gitkeep
+reports/*
+!reports/.gitkeep
+
+# Stockage local MLflow
+mlruns/
+mlartifacts/
+mlflow.db
+*.log

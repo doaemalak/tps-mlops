@@ -1,0 +1,13 @@
+$ dvc remote add -d local ../stockage-dvc
+Setting 'local' as a default remote.
+$ cat .dvc/config
+[core]
+    analytics = false
+    remote = local
+['remote "local"']
+    url = ../../stockage-dvc
+$ dvc push
+1 file pushed
+# contenu du stockage :
+./files/md5/68/a57c72d5eeb4c5256fba3322393d32
+520K	.

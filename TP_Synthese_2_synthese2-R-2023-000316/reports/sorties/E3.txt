@@ -1,0 +1,171 @@
+# fichier de donnees renomme temporairement
+$ ls data/brut
+ref-des-medicaments-cnops-2014.xlsx.dvc
+ref-des-medicaments-cnops-2014.xlsx.renomme
+$ python flows/flow_reentrainement.py
+15:58:10.897 | INFO    | Flow run 'R-2023-000316-profondeur-12' - Beginning flow run 'R-2023-000316-profondeur-12' for flow 'reentrainement-medicaments'
+15:58:10.989 | INFO    | Flow run 'R-2023-000316-profondeur-12' - View at http://127.0.0.1:4200/runs/flow-run/5cc804db-6f32-4476-ba66-12c918b091d1
+15:58:13.325 | INFO    | Task run 'lire_donnees-df3' - Task run failed with exception: FileNotFoundError(2, 'No such file or directory') - Retry 1/2 will start 5 second(s) from now
+15:58:18.432 | INFO    | Task run 'lire_donnees-df3' - Task run failed with exception: FileNotFoundError(2, 'No such file or directory') - Retry 2/2 will start 5 second(s) from now
+15:58:23.500 | ERROR   | Task run 'lire_donnees-df3' - Task run failed with exception: FileNotFoundError(2, 'No such file or directory') - Retries are exhausted
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 25, in lire_donnees
+    brut = lire_brut()
+           ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\src\commun.py", line 12, in lire_brut
+    return pd.read_excel(fichier or params()['donnees']['fichier_brut'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 481, in read_excel
+    io = ExcelFile(
+         ^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1604, in __init__
+    ext = inspect_excel_format(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1452, in inspect_excel_format
+    with get_handle(
+         ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/brut/ref-des-medicaments-cnops-2014.xlsx'
+15:58:23.552 | ERROR   | Task run 'lire_donnees-df3' - Finished in state Failed("Task run encountered an exception FileNotFoundError: [Errno 2] No such file or directory: 'data/brut/ref-des-medicaments-cnops-2014.xlsx'")
+15:58:24.253 | ERROR   | Flow run 'R-2023-000316-profondeur-12' - Encountered exception during execution: FileNotFoundError(2, 'No such file or directory')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 79, in reentrainement
+    brut = lire_donnees()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 25, in lire_donnees
+    brut = lire_brut()
+           ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\src\commun.py", line 12, in lire_brut
+    return pd.read_excel(fichier or params()['donnees']['fichier_brut'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 481, in read_excel
+    io = ExcelFile(
+         ^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1604, in __init__
+    ext = inspect_excel_format(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1452, in inspect_excel_format
+    with get_handle(
+         ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/brut/ref-des-medicaments-cnops-2014.xlsx'
+15:58:24.420 | INFO    | Flow run 'R-2023-000316-profondeur-12' - Finished in state Failed("Flow run encountered an exception: FileNotFoundError: [Errno 2] No such file or directory: 'data/brut/ref-des-medicaments-cnops-2014.xlsx'")
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 90, in <module>
+    reentrainement(a.parse_args().profondeur)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 79, in reentrainement
+    brut = lire_donnees()
+           ^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 25, in lire_donnees
+    brut = lire_brut()
+           ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\src\commun.py", line 12, in lire_brut
+    return pd.read_excel(fichier or params()['donnees']['fichier_brut'])
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 481, in read_excel
+    io = ExcelFile(
+         ^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1604, in __init__
+    ext = inspect_excel_format(
+          ^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\excel\_base.py", line 1452, in inspect_excel_format
+    with get_handle(
+         ^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\pandas\io\common.py", line 939, in get_handle
+    handle = open(handle, ioargs.mode)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: 'data/brut/ref-des-medicaments-cnops-2014.xlsx'
+code de sortie : 1
+# fichier remis
+$ md5sum data/brut/ref-des-medicaments-cnops-2014.xlsx
+6b13bc574deeb85b334c281355c18c7c *data/brut/ref-des-medicaments-cnops-2014.xlsx
+$ dvc status
+Data and pipelines are up to date.
+# nombre de tentatives :

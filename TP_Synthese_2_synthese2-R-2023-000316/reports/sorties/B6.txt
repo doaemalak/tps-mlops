@@ -1,0 +1,52 @@
+# donnees v2 (etat du depot)
+$ dvc exp run -q -n v2-prof8 -S entrainement.max_depth=8
+$ dvc exp run -q -n v2-prof12 -S entrainement.max_depth=12
+$ dvc exp run -q -n v2-prof16 -S entrainement.max_depth=16
+entrainement : foret 200 arbres, profondeur 16, graine 316
+evaluation : F1 0.7746, precision 0.8312, rappel 0.7253
+regle de qualite : F1 0.7746 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+$ dvc exp show --no-pager --md --only-changed --drop Created|data.*|src.*|models.*
+| Experiment              | f1     | precision   | recall   | entrainement.max_depth   |
+|-------------------------|--------|-------------|----------|--------------------------|
+| workspace               | 0.7746 | 0.8312      | 0.7253   | 16                       |
+| master                  | 0.733  | 0.8184      | 0.6637   | 12                       |
+| ├── e001c3c [v2-prof16] | 0.7746 | 0.8312      | 0.7253   | 16                       |
+| ├── 0305a54 [v2-prof12] | 0.733  | 0.8184      | 0.6637   | 12                       |
+| └── 27838b4 [v2-prof8]  | 0.6718 | 0.7976      | 0.5802   | 8                        |
+
+# dvc exp run ecrit lui-meme la valeur dans params.yaml (pas de modification a la main) ; git checkout la retablit :
+$ git status --short -- params.yaml dvc.lock
+ M dvc.lock
+ M params.yaml
+$ grep max_depth params.yaml
+  max_depth: 16
+# donnees v1
+$ dvc exp run -q -n v1-prof8 -S entrainement.max_depth=8
+validation : fichier conforme (5917 lignes, 12 colonnes)
+preparation : 4437 lignes d'entrainement, 1480 de test (graine 316)
+entrainement : foret 200 arbres, profondeur 8, graine 316
+evaluation : F1 0.676, precision 0.7951, rappel 0.5879
+regle de qualite : F1 0.676 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+$ dvc exp run -q -n v1-prof12 -S entrainement.max_depth=12
+entrainement : foret 200 arbres, profondeur 12, graine 316
+evaluation : F1 0.7727, precision 0.8322, rappel 0.7212
+regle de qualite : F1 0.7727 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+$ dvc exp run -q -n v1-prof16 -S entrainement.max_depth=16
+entrainement : foret 200 arbres, profondeur 16, graine 316
+evaluation : F1 0.7991, precision 0.843, rappel 0.7596
+regle de qualite : F1 0.7991 >= seuil 0.65 (validation.seuil_f1, params.yaml)
+$ dvc exp show -A --md --drop ".*" --keep "Experiment|f1|precision|recall|entrainement.max_depth"
+| Experiment              | f1     | precision   | recall   | entrainement.max_depth   |
+|-------------------------|--------|-------------|----------|--------------------------|
+| ├── 7f99aac [v1-prof16] | 0.7991 | 0.843       | 0.7596   | 16                       |
+| ├── d3efd98 [v1-prof12] | 0.7727 | 0.8322      | 0.7212   | 12                       |
+| ├── 25f952e [v1-prof8]  | 0.676  | 0.7951      | 0.5879   | 8                        |
+| ├── e001c3c [v2-prof16] | 0.7746 | 0.8312      | 0.7253   | 16                       |
+| ├── 0305a54 [v2-prof12] | 0.733  | 0.8184      | 0.6637   | 12                       |
+| └── 27838b4 [v2-prof8]  | 0.6718 | 0.7976      | 0.5802   | 8                        |
+# complement : meme mesure sur les lignes de test sans jumeau (donnees v1)
+$ python src/xp_profondeur_jumeaux.py
+profondeur  F1 tout le test  F1 sans jumeau  F1 entrainement
+         8           0.6760          0.6570           0.7506
+        12           0.7727          0.7329           0.9212
+        16           0.7991          0.7497           0.9939

@@ -1,0 +1,11 @@
+{
+  "port": "8101",
+  "statut": 200,
+  "reponse": {
+    "predictions": [
+      1
+    ]
+  },
+  "mediane_ms": 47.3,
+  "p95_ms": 154.6
+}

@@ -1,0 +1,55 @@
+﻿
+[1] Outils, moteur Docker et modele du TP 8
+  docker 29.3.1 linux | kind v0.33.0 go1.26.7 windows/amd64
+  OK  modele identique au TP 8 (md5 5bfb2ca0)
+  OK  api/main.py : VERSION 1.0, models/model.pkl
+
+[2] Etape 1 : premiers conteneurs
+  OK  dans le conteneur : Python 3.12.16 (machine : Python 3.11.9)
+  OK  sans --rm, le conteneur arrete reste visible (docker ps -a)
+  OK  docker rm essai : supprime
+
+[3] Etapes 6 a 8 : image, conteneur, test, observation
+  OK  docker build -t fraude-api:1.0 . : 3.0 s
+  OK  Docker : probabilite 0.8899, hote bb61af38957e
+  OK  requete sans "nuit" : code 422
+  OK  scikit-learn dans le conteneur : 1.9.1
+  OK  conteneur arrete et supprime ; image conservee
+
+[4] Etape 9 : effet de l ordre des instructions
+  OK  bon ordre, code modifie : 3.1 s, pip repris du cache
+  OK  mauvais ordre, code modifie : 62.5 s, tout est reinstalle (rapport 20)
+
+[5] Etape 10 : transporter l image sans registre
+  OK  docker save (151 Mo), puis image supprimee
+  OK  docker load : meme identifiant (31c0ccab3ad2)
+
+[6] Etapes 11 a 14 : cluster kind, Deployment, Service, tunnel
+  OK  noeud Ready : tp-mlops-control-plane   Ready   control-plane   23s   v1.37.0
+  OK  kind load docker-image fraude-api:1.0
+  OK  kubectl apply -f k8s/ : 2 pods prets
+  OK  Kubernetes : probabilite 0.8899, hote fraude-api-7b597b698c-c24tq
+
+[7] Etapes 15 a 17 : repartition, 4 pods, auto-reparation
+  OK  2 pods : 125 reponses reparties, 0 erreur
+  OK  4 pods : 72 reponses reparties, 0 erreur
+  OK  pod fraude-api-7b597b698c-c24tq supprime : fraude-api-7b597b698c-cbmnn recree sans intervention
+
+[8] Etape 18 : mise a jour progressive vers la version 2.0
+  deployment "fraude-api" successfully rolled out
+  OK  497 requetes pendant la mise a jour, 0 erreur (versions : 1.0, 2.0)
+
+[9] Etape 19 : version en panne 2.1, puis retour arriere
+  OK  kubectl rollout status : timed out, la mise a jour ne progresse pas
+  fraude-api-5d84bf5589-d7l44   0/1   Error     2 (34s ago)   41s
+  OK  pod en panne : fraude-api-5d84bf5589-d7l44
+  OK  kubectl logs : FileNotFoundError models/modele.pkl
+  deployment "fraude-api" successfully rolled out
+  OK  kubectl rollout undo : retour a la version 2.0
+  OK  896 requetes pendant la panne, 0 erreur, uniquement v2.0
+
+[10] Etape 20 : nettoyage
+  OK  cluster tp-mlops supprime
+  OK  image fraude-api:1.0 et code d origine conserves (TP 10 et 12)
+
+TP9 termine en 549 s - 0.8899 sur la machine, dans Docker et dans Kubernetes

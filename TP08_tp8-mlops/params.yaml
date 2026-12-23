@@ -1,0 +1,12 @@
+preparation:
+  test_size: 0.25            # part des donnees reservee a l'evaluation
+  random_state: 42           # graine du decoupage
+entrainement:
+  n_estimators: 300          # nombre d'arbres (reglage de reference)
+  max_depth: 12              # profondeur maximale (reglage de reference)
+validation:
+  seuil_f1: 0.82             # regle de qualite du workflow (TP 7) : en dessous, modele refuse
+mlflow:
+  tracking_uri: http://127.0.0.1:5000
+  experience: tp8-explicabilite       # TP 8 : le pipeline et les explications dans la meme experience
+  modele_enregistre: null    # pas de registre au TP 8 (le run reste visible)

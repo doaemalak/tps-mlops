@@ -1,0 +1,5 @@
+name: tp2-pipeline
+entry_points:
+  main:
+    # les donnees ne sont pas dans Git : on les regenere (graine fixe) avant le pipeline
+    command: 'python donnees.py && python pipeline.py'

@@ -1,0 +1,20 @@
+16:33:19.574 | INFO    | Flow run 'petite-boa' - Beginning flow run 'petite-boa' for flow 'reentrainement-fraude'
+16:33:19.605 | INFO    | Flow run 'petite-boa' - View at http://127.0.0.1:4200/runs/flow-run/d7a22a8c-b153-4bcf-a5af-04d8411d3a3d
+16:33:25.373 | INFO    | Task run 'rejouer_pipeline-7a8' - 'data\transactions.csv.dvc' didn't change, skipping
+Stage 'preparer' didn't change, skipping
+Stage 'entrainer' didn't change, skipping
+Stage 'evaluer' didn't change, skipping
+Stage 'journaliser' didn't change, skipping
+Data and pipelines are up to date.
+
+16:33:25.383 | INFO    | Task run 'rejouer_pipeline-7a8' - Finished in state Completed()
+16:33:25.415 | INFO    | Task run 'lire_metriques-44d' - Finished in state Completed()
+16:33:25.438 | INFO    | Task run 'valider-90b' - F1 0.8636 >= 0.82 : modele accepte
+16:33:25.449 | INFO    | Task run 'valider-90b' - Finished in state Completed()
+16:33:28.354 | INFO    | Task run 'expliquer-ab8' - Finished in state Completed()
+16:33:28.361 | INFO    | Task run 'controler-c94' - importances : montant 0.586, freq_24h 0.283, anciennete 0.264, nuit 0.194
+16:33:28.373 | INFO    | Task run 'controler-c94' - explications plausibles : montant en tete (44%)
+16:33:28.381 | INFO    | Task run 'controler-c94' - Finished in state Completed()
+16:33:28.396 | INFO    | Task run 'notifier-603' - NOTIFICATION equipe : nouveau modele F1=0.8636
+16:33:28.404 | INFO    | Task run 'notifier-603' - Finished in state Completed()
+16:33:29.188 | INFO    | Flow run 'petite-boa' - Finished in state Completed()

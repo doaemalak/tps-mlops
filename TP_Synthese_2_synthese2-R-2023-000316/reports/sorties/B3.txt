@@ -1,0 +1,43 @@
+$ git tag donnees-v1
+$ python src/creer_v2.py
+5917 lignes -> 5709 lignes (208 presentations a PPV nul retirees)
+$ dvc add data/brut/ref-des-medicaments-cnops-2014.xlsx
+
+To track the changes with git, run:
+
+	git add 'data\brut\ref-des-medicaments-cnops-2014.xlsx.dvc'
+
+To enable auto staging, run:
+
+	dvc config core.autostage true
+$ dvc push
+1 file pushed
+$ git tag donnees-v2
+# v2 dans le dossier de travail :
+$ python -c import pandas as pd; d=pd.read_excel("data/brut/ref-des-medicaments-cnops-2014.xlsx"); print(len(d), "lignes |", "PPV nuls :", (d.PPV==0).sum(), "| non remboursees :", (d.TAUX_REMBOURSEMENT=="0%").sum())
+5709 lignes | PPV nuls : 0 | non remboursees : 1820
+$ md5sum data/brut/ref-des-medicaments-cnops-2014.xlsx
+6b13bc574deeb85b334c281355c18c7c *data/brut/ref-des-medicaments-cnops-2014.xlsx
+# retour exact a la v1 : deux commandes
+$ git checkout donnees-v1 -- data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+$ dvc checkout data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+M       data\brut\ref-des-medicaments-cnops-2014.xlsx
+# preuve : meme md5 que A2, 5917 lignes
+$ md5sum data/brut/ref-des-medicaments-cnops-2014.xlsx
+68a57c72d5eeb4c5256fba3322393d32 *data/brut/ref-des-medicaments-cnops-2014.xlsx
+$ python -c import pandas as pd; d=pd.read_excel("data/brut/ref-des-medicaments-cnops-2014.xlsx"); print(len(d), "lignes |", "PPV nuls :", (d.PPV==0).sum(), "| non remboursees :", (d.TAUX_REMBOURSEMENT=="0%").sum())
+5917 lignes | PPV nuls : 208 | non remboursees : 1977
+# retour a la v2
+$ git checkout donnees-v2 -- data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+$ dvc checkout data/brut/ref-des-medicaments-cnops-2014.xlsx.dvc
+M       data\brut\ref-des-medicaments-cnops-2014.xlsx
+$ md5sum data/brut/ref-des-medicaments-cnops-2014.xlsx
+6b13bc574deeb85b334c281355c18c7c *data/brut/ref-des-medicaments-cnops-2014.xlsx
+$ python -c import pandas as pd; d=pd.read_excel("data/brut/ref-des-medicaments-cnops-2014.xlsx"); print(len(d), "lignes |", "PPV nuls :", (d.PPV==0).sum(), "| non remboursees :", (d.TAUX_REMBOURSEMENT=="0%").sum())
+5709 lignes | PPV nuls : 0 | non remboursees : 1820
+$ git status --short -- data
+$ git tag -n1
+donnees-v1      B2: stockage DVC local ../stockage-dvc, envoi des donnees
+donnees-v2      B3: version 2 des donnees (PPV nul retire)
+./files/md5/68/a57c72d5eeb4c5256fba3322393d32
+./files/md5/6b/13bc574deeb85b334c281355c18c7c

@@ -1,0 +1,8 @@
+$ python src/xp_pdp.py
+nb_meme_dci : PDP de 0.123 a 0.543
+    {1: 0.543, 2: 0.489, 5: 0.437, 10: 0.406, 20: 0.312, 50: 0.14, 100: 0.131, 157: 0.123}
+    ICE : amplitude moyenne 0.485 ; a la fin de la grille, ecart centre de -0.912 a 0.268
+ppv : PDP de 0.311 a 0.453
+    {25: 0.41, 50: 0.377, 100: 0.332, 200: 0.314, 500: 0.318, 1000: 0.32}
+    ICE : amplitude moyenne 0.202 ; a la fin de la grille, ecart centre de -0.552 a 0.316
+graphique : reports/pdp_ice.png

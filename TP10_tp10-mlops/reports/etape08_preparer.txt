@@ -1,0 +1,13 @@
+API_KEY=<43 caracteres, non recopiee ici>
+Generated a certificate for 'localhost', '127.0.0.1', '::1'
+Configure your server to use the following files:
+  cert=certs\server.pem
+  key=certs\server.key
+Configure your client to use the following files:
+  cert=certs\client.pem
+200 OK
+{"statut":"ok","modele_charge":true}
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"39d31436"}
+200 OK
+{"fraude":true,"probabilite":0.8899}

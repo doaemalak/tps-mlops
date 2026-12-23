@@ -1,0 +1,6 @@
+# Lu par le client Python d'H2O (h2o.init) depuis ce dossier, donc aussi par 'mlflow models serve'.
+# H2O n'ecoute que sur 127.0.0.1 (-ip / -web_ip 127.0.0.1, pas d'exposition sur le reseau local).
+# Sans cette ligne, h2o.init() vise 'localhost', que Windows resout d'abord en ::1 (IPv6) :
+# chaque requete vers H2O attend alors 2 s avant de se rabattre sur 127.0.0.1.
+[init]
+url = http://127.0.0.1:54321

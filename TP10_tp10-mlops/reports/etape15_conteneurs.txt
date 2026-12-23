@@ -1,0 +1,14 @@
+bb1fce4bdb54da35e4fe7647ac30eba7236141692a3e24732479eef613b3e1d4
+caaecb3c6182700785e84a290848948d502aa540f836eae68777037f6f3d7b87
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"7b4eaa58"}
+== mauvais : whoami / touch / ls
+root
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec  1 17:06 model.pkl
+-rw-r--r-- 1 root root       0 Dec  1 21:55 modele_pirate.pkl
+== securisee : whoami / touch / ls
+app
+touch: cannot touch 'models/modele_pirate.pkl': Permission denied
+total 7956
+-rwxr-xr-x 1 root root 8145241 Dec  1 17:06 model.pkl

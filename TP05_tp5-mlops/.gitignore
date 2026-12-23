@@ -1,0 +1,15 @@
+# Environnement Python (Orange a son propre environnement : $HOME\orange-env)
+.venv/
+__pycache__/
+*.pyc
+catboost_info/
+
+# Stockage MLflow local eventuel
+mlflow.db
+mlartifacts/
+mlruns/
+*.log
+!reports/flaml.log
+
+# Donnees regenerees par donnees.py (graine fixe)
+data/*.csv

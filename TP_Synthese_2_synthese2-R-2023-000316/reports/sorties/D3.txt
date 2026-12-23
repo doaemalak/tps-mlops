@@ -1,0 +1,66 @@
+$ python src/h2o_automl.py
+Checking whether there is an H2O instance running at http://127.0.0.1:54321. connected.
+--------------------------  -----------------------------
+H2O_cluster_uptime:         15 secs
+H2O_cluster_timezone:       Africa/Casablanca
+H2O_data_parsing_timezone:  UTC
+H2O_cluster_version:        3.46.0.12
+H2O_cluster_version_age:    2 months and 25 days
+H2O_cluster_name:           douae
+H2O_cluster_total_nodes:    1
+H2O_cluster_free_memory:    3.928 Gb
+H2O_cluster_total_cores:    16
+H2O_cluster_allowed_cores:  16
+H2O_cluster_status:         locked, healthy
+H2O_connection_url:         http://127.0.0.1:54321
+H2O_connection_proxy:       {"http": null, "https": null}
+H2O_internal_security:      False
+Python_version:             3.11.9 final
+H2O_telemetry_server:       disabled
+H2O_telemetry_client:       disabled
+--------------------------  -----------------------------
+
++------------------------------------------------------------------+
+| You are running the community edition of H2O-3 OSS.              |
+|                                                                  |
+| For commercial use, H2O-3 Secure is now recommended.             |
+| This includes production support, CVE fixes, multi-node scaling, |
+| model artifact extraction, and more.                             |
+| See h2o.ai/h2o-3/oss-vs-secure for additional details.           |
+| Contact enterprise@h2o.ai to upgrade.                            |
++------------------------------------------------------------------+
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+Parse progress: |████████████████████████████████████████████████████████████████| (done) 100%
+AutoML progress: |
+16:36:24.809: AutoML: XGBoost is not available; skipping it.
+
+███████████████████████████████████████████████████████████████| (done) 100%
+C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+projet AutoML : R-2023-000316 | metrique de classement : auc
+                                               model_id    auc  logloss
+   StackedEnsemble_AllModels_1_AutoML_1_20261105_163624 0.9403   0.2880
+                         GBM_4_AutoML_1_20261105_163624 0.9384   0.2941
+StackedEnsemble_BestOfFamily_1_AutoML_1_20261105_163624 0.9381   0.2927
+                         GBM_3_AutoML_1_20261105_163624 0.9380   0.2940
+                         GBM_5_AutoML_1_20261105_163624 0.9308   0.3115
+                         GBM_2_AutoML_1_20261105_163624 0.9287   0.3156
+                         DRF_1_AutoML_1_20261105_163624 0.9138   0.3957
+                         XRT_1_AutoML_1_20261105_163624 0.9091   0.3716
+                         GBM_1_AutoML_1_20261105_163624 0.8835   0.3965
+            GBM_grid_1_AutoML_1_20261105_163624_model_2 0.8615   0.4274
+            GBM_grid_1_AutoML_1_20261105_163624_model_1 0.8515   0.4414
+                         GLM_1_AutoML_1_20261105_163624 0.7959   0.5068
+stackedensemble prediction progress: |C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\h2o\frame.py:1983: H2ODependencyWarning: Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using multi-thread, install polars and pyarrow and use it as pandas_df = h2o_df.as_data_frame(use_multi_thread=True)
+
+  warnings.warn("Converting H2O frame to pandas dataframe using single-thread.  For faster conversion using"
+███████████████████████████████████████████| (done) 100%
+modele en tete : StackedEnsemble_AllModels_1_AutoML_1_20261105_163624
+F1 sur le jeu de test : 0.8237 | precision 0.78 | rappel 0.8725
+🏃 View run h2o automl | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/2ea78597046d4f4da6df2739c8ad4cff
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+Closing connection _sid_a1d2 at exit
+H2O session _sid_a1d2 closed.
+# second lancement, meme graine (reproductibilite)
+F1 sur le jeu de test : 0.8237 | precision 0.78 | rappel 0.8725

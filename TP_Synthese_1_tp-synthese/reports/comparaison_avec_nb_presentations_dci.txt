@@ -1,0 +1,10 @@
+﻿jeu de variables : avec_nb_presentations_dci (8 variables) | train 4437 / test 1480
+algorithme               famille                            F1  prec. rappel    duree
+regression_logistique    modele lineaire                0.6611 0.7117 0.6172    0.23s
+knn                      plus proches voisins           0.7117 0.6892 0.7359    0.04s
+arbre_decision           arbre de decision seul         0.7227 0.6703 0.7839    0.07s
+gradient_boosting        boosting de gradient           0.7716 0.7544 0.7895    6.93s
+hist_gradient_boosting   boosting de gradient           0.7830 0.7620 0.8051    6.77s
+svm_rbf                  machine a vecteurs de support  0.6809 0.7101 0.6540    1.84s
+bayes_naif               bayesien naif                  0.6569 0.4933 0.9831    0.01s
+reseau_neurones          reseau de neurones simple      0.6992 0.6992 0.6992    1.87s

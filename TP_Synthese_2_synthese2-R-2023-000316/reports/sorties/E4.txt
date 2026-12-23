@@ -1,0 +1,6 @@
+$ python nodered/construire_flux.py
+flux deploye : 11 objets ; ordre : Chaque minute (inject) -> Service port 8000 (http request) -> Prediction = 1 ? (switch) -> Message d alerte (change) -> Alerte (debug)
+['05/11/2026 16:00:49']
+['"ALERTE ZINOXIME 1.5 G IV : prediction 1 (non rembourse) - R-2023-000316"']
+['05/11/2026 16:01:49', '05/11/2026 16:02:49']
+['"ALERTE ZINOXIME 1.5 G IV : prediction 1 (non rembourse) - R-2023-000316"', '"ALERTE ZINOXIME 1.5 G IV : prediction 1 (non rembourse) - R-2023-000316"']

@@ -1,0 +1,142 @@
+# execution normale
+$ python flows/flow_reentrainement.py
+15:51:45.042 | INFO    | Flow run 'R-2023-000316-profondeur-12' - Beginning flow run 'R-2023-000316-profondeur-12' for flow 'reentrainement-medicaments'
+15:51:45.084 | INFO    | Flow run 'R-2023-000316-profondeur-12' - View at http://127.0.0.1:4200/runs/flow-run/b78f3c0f-f81b-4997-9fec-bec3060bb318
+15:51:57.333 | INFO    | Task run 'lire_donnees-4cb' - 5709 lignes lues dans data/brut/ref-des-medicaments-cnops-2014.xlsx
+15:51:57.365 | INFO    | Task run 'lire_donnees-4cb' - Finished in state Completed()
+15:51:57.902 | INFO    | Task run 'preparer-0f9' - 4281 lignes entrainement, 1428 test
+15:51:57.930 | INFO    | Task run 'preparer-0f9' - Finished in state Completed()
+15:52:05.218 | INFO    | Task run 'entrainer-94a' - foret 200 arbres, profondeur 12
+15:52:05.249 | INFO    | Task run 'entrainer-94a' - Finished in state Completed()
+15:52:06.158 | INFO    | Task run 'evaluer-12a' - F1 0.733, precision 0.8184, rappel 0.6637
+15:52:06.207 | INFO    | Task run 'evaluer-12a' - Finished in state Completed()
+15:52:06.302 | INFO    | Task run 'controler_qualite-fe0' - F1 0.733 >= seuil 0.65 : modele accepte
+15:52:06.335 | INFO    | Task run 'controler_qualite-fe0' - Finished in state Completed()
+validation : fichier conforme (5709 lignes, 12 colonnes)
+Downloading artifacts:   0%|          | 0/7 [00:00<?, ?it/s]Downloading artifacts:  14%|█▍        | 1/7 [00:00<?, ?it/s]Downloading artifacts:  29%|██▊       | 2/7 [00:00<?, ?it/s]Downloading artifacts:  43%|████▎     | 3/7 [00:00<?, ?it/s]Downloading artifacts:  57%|█████▋    | 4/7 [00:00<?, ?it/s]Downloading artifacts:  71%|███████▏  | 5/7 [00:00<?, ?it/s]Downloading artifacts:  86%|████████▌ | 6/7 [00:00<00:00, 540.62it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 270.82it/s]Downloading artifacts: 100%|██████████| 7/7 [00:00<00:00, 270.82it/s]
+Registered model 'remboursement-rf' already exists. Creating a new version of this model...
+2026/11/05 15:53:10 INFO mlflow.store.model_registry.abstract_store: Waiting up to 300 seconds for model version to finish creation. Model name: remboursement-rf, version 3
+Created version '3' of model 'remboursement-rf'.
+15:53:11.787 | INFO    | Task run 'enregistrer-824' - remboursement-rf version 3 : alias staging
+15:53:11.802 | INFO    | Task run 'enregistrer-824' - Finished in state Completed()
+15:53:12.223 | INFO    | Flow run 'R-2023-000316-profondeur-12' - Finished in state Completed()
+🏃 View run flux prefect profondeur 12 | R-2023-000316 at: http://127.0.0.1:5000/#/experiments/8/runs/03f0fc6d90d4448ca6067f50f7137560
+🧪 View experiment at: http://127.0.0.1:5000/#/experiments/8
+# profondeur 2
+$ python flows/flow_reentrainement.py --profondeur 2
+15:53:42.516 | INFO    | Flow run 'R-2023-000316-profondeur-2' - Beginning flow run 'R-2023-000316-profondeur-2' for flow 'reentrainement-medicaments'
+15:53:42.600 | INFO    | Flow run 'R-2023-000316-profondeur-2' - View at http://127.0.0.1:4200/runs/flow-run/db8bda38-a44d-4629-9521-5b8f09a19e02
+15:53:54.126 | INFO    | Task run 'lire_donnees-9a9' - 5709 lignes lues dans data/brut/ref-des-medicaments-cnops-2014.xlsx
+15:53:54.157 | INFO    | Task run 'lire_donnees-9a9' - Finished in state Completed()
+15:53:54.876 | INFO    | Task run 'preparer-2f8' - 4281 lignes entrainement, 1428 test
+15:53:54.894 | INFO    | Task run 'preparer-2f8' - Finished in state Completed()
+15:53:58.708 | INFO    | Task run 'entrainer-3f5' - foret 200 arbres, profondeur 2
+15:53:58.746 | INFO    | Task run 'entrainer-3f5' - Finished in state Completed()
+15:53:59.092 | INFO    | Task run 'evaluer-e94' - F1 0.3409, precision 0.8167, rappel 0.2154
+15:53:59.108 | INFO    | Task run 'evaluer-e94' - Finished in state Completed()
+15:53:59.149 | ERROR   | Task run 'controler_qualite-825' - Task run failed with exception: ValueError('F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 60, in controler_qualite
+    raise ValueError(f"F1 {m['f1']} < seuil {seuil} : modele refuse (validation.seuil_f1, params.yaml)")
+ValueError: F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)
+15:53:59.173 | ERROR   | Task run 'controler_qualite-825' - Finished in state Failed('Task run encountered an exception ValueError: F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)')
+15:53:59.593 | ERROR   | Flow run 'R-2023-000316-profondeur-2' - Encountered exception during execution: ValueError('F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)')
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 83, in reentrainement
+    controler_qualite(m)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 60, in controler_qualite
+    raise ValueError(f"F1 {m['f1']} < seuil {seuil} : modele refuse (validation.seuil_f1, params.yaml)")
+ValueError: F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)
+15:53:59.753 | INFO    | Flow run 'R-2023-000316-profondeur-2' - Finished in state Failed('Flow run encountered an exception: ValueError: F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)')
+validation : fichier conforme (5709 lignes, 12 colonnes)
+Traceback (most recent call last):
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 90, in <module>
+    reentrainement(a.parse_args().profondeur)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flows.py", line 1887, in __call__
+    return run_flow(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2268, in run_flow
+    ret_val = run_flow_sync(**kwargs)
+              ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2113, in run_flow_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 788, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1330, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 2111, in run_flow_sync
+    engine.call_flow_fn()
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\flow_engine.py", line 1350, in call_flow_fn
+    result = call_with_parameters(self.flow.fn, self.parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 83, in reentrainement
+    controler_qualite(m)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\tasks.py", line 1240, in __call__
+    return run_task(
+           ^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1932, in run_task
+    return run_task_sync(**kwargs)
+           ^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1702, in run_task_sync
+    return engine.state if return_type == "state" else engine.result()
+                                                       ^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 622, in result
+    raise self._raised
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1030, in run_context
+    yield self
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1699, in run_task_sync
+    engine.call_task_fn(txn)
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\task_engine.py", line 1047, in call_task_fn
+    result = call_with_parameters(self.task.fn, parameters)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\.venv\Lib\site-packages\prefect\utilities\callables\__init__.py", line 404, in call_with_parameters
+    return fn(*args, **kwargs)
+           ^^^^^^^^^^^^^^^^^^^
+  File "C:\Users\douae\mlops\synthese2-R-2023-000316\flows\flow_reentrainement.py", line 60, in controler_qualite
+    raise ValueError(f"F1 {m['f1']} < seuil {seuil} : modele refuse (validation.seuil_f1, params.yaml)")
+ValueError: F1 0.3409 < seuil 0.65 : modele refuse (validation.seuil_f1, params.yaml)

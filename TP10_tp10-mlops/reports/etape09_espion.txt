@@ -1,0 +1,28 @@
+== client : POST http://127.0.0.1:9001/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899}
+== espion 9001 -> 8001 :
+espion en ecoute sur 9001, relaie vers 8001
+--- client -> serveur : 287 octets ---
+POST /v1/predict HTTP/1.1
+Host: 127.0.0.1:9001
+User-Agent: python-requests/2.34.2
+Accept-Encoding: gzip, deflate
+Accept: */*
+Connection: keep-alive
+X-API-Key: admin
+Content-Length: 61
+Content-Type: application/json
+
+{"montant": 1800, "anciennete": 30, "freq_24h": 4, "nuit": 1}
+== client : POST https://127.0.0.1:9443/v1/predict
+200 OK
+{"fraude":true,"probabilite":0.8899,"version_modele":"1.0.0","id_requete":"cce7af57"}
+== espion 9443 -> 8443 :
+espion en ecoute sur 9443, relaie vers 8443
+--- client -> serveur : 517 octets ---
+16 03 01 02 00 01 00 01 fc 03 03 c6 9b 01 f6 e2 40 fa 71 56 59 28 f7 d3 ...
+--- client -> serveur : 80 octets ---
+14 03 03 00 01 01 17 03 03 00 45 da a8 63 4c 77 40 54 58 28 aa 99 1d c3 ...
+--- client -> serveur : 369 octets ---
+17 03 03 01 19 83 33 59 3d 14 36 3e 56 8f f1 50 3e 31 5f fd ea b7 fe f6 ...

@@ -1,0 +1,21 @@
+{
+  "feature_importance_auc": {
+    "montant": 0.275,
+    "nuit": 0.094,
+    "freq_24h": 0.083,
+    "anciennete": 0.058
+  },
+  "benali": {
+    "prediction": 0.9148,
+    "base": 0.1072,
+    "contributions": {
+      "montant": 0.384,
+      "anciennete": 0.092,
+      "freq_24h": -0.026,
+      "nuit=0": 0.184,
+      "nuit=1": 0.173
+    }
+  },
+  "train": 3750,
+  "reste": 1250
+}

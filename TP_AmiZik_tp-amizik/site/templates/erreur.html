@@ -1,0 +1,1 @@
+{% extends 'base.html' %}{% block page %}<h1>{{ 'Page introuvable' if e.code == 404 else 'Action impossible' }}</h1><p>{{ '' if e.code == 404 else e.description }}</p><p><a href="{{ url_for('pour_toi') }}">Revenir à l'accueil</a></p>{% endblock %}

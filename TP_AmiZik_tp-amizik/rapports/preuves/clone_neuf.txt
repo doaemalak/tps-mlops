@@ -1,0 +1,14 @@
+$ git clone …      (commit 0952a7c, décembre 2026)
+$ dvc pull
+102 files fetched and 99 files added
+$ dvc repro
+Data and pipelines are up to date.
+$ dvc repro -f      (tout recalculer)
+Running stage 'valider':
+Running stage 'preparer':
+Running stage 'entrainer':
+Running stage 'evaluer':
+Running stage 'preparer_partages':
+Running stage 'entrainer_partage':
+$ git status --short      (vide : rapports et dvc.lock identiques à l'octet près)
+metriques.json et partage.json identiques à ceux du compte rendu

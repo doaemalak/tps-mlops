@@ -1,0 +1,30 @@
+{
+  "validation": {
+    "mois": "2026-11",
+    "historique_debut": "2025-10-01 00:05:57",
+    "historique_fin": "2026-10-31 23:59:21",
+    "test_debut": "2026-11-01 00:10:08",
+    "test_fin": "2026-11-30 23:57:33",
+    "utilisateurs_actifs": 1801,
+    "utilisateurs": 1662,
+    "contenus": 1676,
+    "paires": 7911,
+    "moyenne_par_utilisateur": 4.76,
+    "paires_deja_lues_ecartees": 5224,
+    "paires_publiees_pendant_le_mois_ecartees": 357
+  },
+  "test": {
+    "mois": "2026-12",
+    "historique_debut": "2025-10-01 00:05:57",
+    "historique_fin": "2026-11-30 23:57:33",
+    "test_debut": "2026-12-01 00:01:48",
+    "test_fin": "2026-12-31 23:57:44",
+    "utilisateurs_actifs": 1862,
+    "utilisateurs": 1689,
+    "contenus": 1680,
+    "paires": 7931,
+    "moyenne_par_utilisateur": 4.7,
+    "paires_deja_lues_ecartees": 5428,
+    "paires_publiees_pendant_le_mois_ecartees": 456
+  }
+}

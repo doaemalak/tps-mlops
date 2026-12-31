@@ -1,0 +1,11 @@
+# Seulement ce que l'API exécute ; mêmes versions que l'environnement d'apprentissage
+fastapi==0.150.0
+uvicorn==0.54.0
+mlflow==3.17.2
+pandas==3.0.6
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+PyYAML==6.0.3
+# Si FLAML choisit un jour lgbm ou xgboost (rapports/flaml.json), ajouter ici la bibliothèque correspondante

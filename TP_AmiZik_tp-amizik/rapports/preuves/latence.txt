@@ -1,0 +1,2 @@
+100 appels à /recommandations, 100 utilisateurs différents, k = 10
+moyenne 16.3 ms | médiane 20.4 ms | 95e centile 28.7 ms | max 40.6 ms

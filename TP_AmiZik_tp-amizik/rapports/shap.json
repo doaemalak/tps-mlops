@@ -1,0 +1,36 @@
+{
+  "importance_moyenne_absolue": {
+    "gout_genre": 0.05889,
+    "completion_genre": 0.05015,
+    "gout_relatif": 0.01052,
+    "deja_lu": 0.00863,
+    "ouverts_paire": 0.00385,
+    "popularite": 0.00361,
+    "est_video": 0.00294,
+    "partages_paire": 0.00235,
+    "taux_paire": 0.00187,
+    "anciennete_jours": 0.00123,
+    "nb_amis_destinataire": 0.00113,
+    "lectures_destinataire": 0.00077,
+    "week_end": 0.00067,
+    "taux_destinataire": 0.00067,
+    "heure": 0.00063,
+    "taux_emetteur": 0.0005,
+    "duree_s": 5e-05,
+    "amis_communs": 0.0
+  },
+  "part_contenu": 0.908,
+  "part_relation": 0.078,
+  "exemple": {
+    "partage_id": "P010373",
+    "probabilite": 0.849,
+    "ouvert": 1,
+    "contributions": {
+      "gout_genre": 0.1148,
+      "completion_genre": 0.0963,
+      "deja_lu": 0.0367,
+      "gout_relatif": 0.0136,
+      "popularite": 0.0086
+    }
+  }
+}

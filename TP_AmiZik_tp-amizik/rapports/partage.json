@@ -1,0 +1,55 @@
+{
+  "mois_test": "2026-12",
+  "partages_test": 3080,
+  "taux_ouverture_test": 0.55909,
+  "seuil": 0.42,
+  "references": {
+    "tous_ouverts": {
+      "f1": 0.7172,
+      "precision": 0.55909,
+      "rappel": 1.0,
+      "part_predite_ouverte": 1.0
+    },
+    "aime_ce_genre": {
+      "f1": 0.66917,
+      "precision": 0.6659,
+      "rappel": 0.67247,
+      "part_predite_ouverte": 0.56461
+    }
+  },
+  "modele": {
+    "f1": 0.71811,
+    "precision": 0.56915,
+    "rappel": 0.97271,
+    "part_predite_ouverte": 0.95552,
+    "auc": 0.68984
+  },
+  "modele_seuil_0_5": {
+    "f1": 0.68421,
+    "precision": 0.65413,
+    "rappel": 0.71719,
+    "part_predite_ouverte": 0.61299
+  },
+  "importance_permutation_auc": {
+    "gout_genre": 0.04467,
+    "completion_genre": 0.03056,
+    "gout_relatif": 0.01984,
+    "ouverts_paire": 0.01143,
+    "partages_paire": 0.00408,
+    "deja_lu": 0.00344,
+    "nb_amis_destinataire": 0.00206,
+    "taux_paire": 0.00196,
+    "est_video": 0.00059,
+    "popularite": 0.00037,
+    "taux_destinataire": 0.00024,
+    "lectures_destinataire": 0.00013,
+    "anciennete_jours": 2e-05,
+    "heure": 1e-05,
+    "duree_s": 0.0,
+    "taux_emetteur": 0.0,
+    "week_end": 0.0,
+    "amis_communs": -3e-05
+  },
+  "auc_relation_brouillee": 0.65962,
+  "auc_contenu_brouille": 0.50548
+}

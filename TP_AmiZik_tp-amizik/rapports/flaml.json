@@ -1,0 +1,23 @@
+{
+  "famille": "extra_tree",
+  "reglages": {
+    "n_estimators": 6,
+    "max_features": 0.5579978700137169,
+    "max_leaves": 20,
+    "criterion": "gini"
+  },
+  "metrique": "roc_auc",
+  "score_validation": 0.68486,
+  "budget_s": 60,
+  "duree_s": 60.4,
+  "essais": 435,
+  "temps_du_meilleur_s": 52.9,
+  "mois_validation": "2026-05",
+  "score_par_famille": {
+    "lgbm": 0.68006,
+    "xgboost": 0.68011,
+    "rf": 0.66191,
+    "extra_tree": 0.68486,
+    "lrl1": 0.60719
+  }
+}

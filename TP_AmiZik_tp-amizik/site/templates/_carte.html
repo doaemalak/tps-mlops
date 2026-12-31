@@ -1,0 +1,2 @@
+{% macro carte(c, source, ami='') %}<li><a href="{{ url_for('contenu', contenu_id=c.contenu_id, source=source, ami=ami or none) }}"><span class="titre">{{ c.titre }}</span>
+<span>{{ c.createur }}</span><span class="meta">{{ c.genre_categorie|genre }}, {{ c.minutes }}</span>{{ caller() if caller }}</a></li>{% endmacro %}

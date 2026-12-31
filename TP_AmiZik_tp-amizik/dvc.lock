@@ -1,0 +1,257 @@
+schema: '2.0'
+stages:
+  valider:
+    cmd: python -m src.valider
+    deps:
+    - path: data/raw
+      hash: md5
+      md5: df13961ad14468f0c574b1aad4fc1cfb.dir
+      size: 21230138
+      nfiles: 6
+    - path: src/commun.py
+      hash: md5
+      md5: 280d789785ba149bcd1ac23f8d4e23bc
+      size: 1948
+    - path: src/valider.py
+      hash: md5
+      md5: e354cef74457725c7a494bfd9211849b
+      size: 4785
+    params:
+      params.yaml:
+        validation:
+          corriger_facteur_duree: 10
+          seuils:
+            doublons: 0.01
+            taux_manquant: 0.01
+            duree_impossible: 0.01
+            identifiant_inconnu: 0.001
+            avant_mise_en_ligne: 0.001
+            avant_inscription: 0.001
+            valeur_hors_domaine: 0.001
+    outs:
+    - path: data/prepared/propre
+      hash: md5
+      md5: 058ceec2bb890f8e18429f132f9b9ad4.dir
+      size: 21128171
+      nfiles: 6
+    - path: rapports/validation.json
+      hash: md5
+      md5: d52e2232c9218a9647097131389a08e8
+      size: 1941
+  preparer:
+    cmd: python -m src.preparer
+    deps:
+    - path: data/prepared/propre
+      hash: md5
+      md5: 058ceec2bb890f8e18429f132f9b9ad4.dir
+      size: 21128171
+      nfiles: 6
+    - path: src/commun.py
+      hash: md5
+      md5: 280d789785ba149bcd1ac23f8d4e23bc
+      size: 1948
+    - path: src/mesures.py
+      hash: md5
+      md5: 792f6e9436b600b5dd1a1301323b99b5
+      size: 3584
+    - path: src/preparer.py
+      hash: md5
+      md5: 83d7340a994e72165c8586e600550afb
+      size: 1153
+    params:
+      params.yaml:
+        cible:
+          seuil_completion: 0.6
+        mois_courant: 2026-12
+    outs:
+    - path: data/prepared/test
+      hash: md5
+      md5: 4e5cec30808e2499e3a3b2d1971de582.dir
+      size: 19319068
+      nfiles: 7
+    - path: data/prepared/validation
+      hash: md5
+      md5: b6879ce9712c857c2deecc5170a3355b.dir
+      size: 17477605
+      nfiles: 7
+    - path: rapports/decoupage.json
+      hash: md5
+      md5: 71283921346bbe44a5d9a7eed33c403b
+      size: 920
+  entrainer:
+    cmd: python -m src.entrainer
+    deps:
+    - path: data/prepared/test
+      hash: md5
+      md5: 4e5cec30808e2499e3a3b2d1971de582.dir
+      size: 19319068
+      nfiles: 7
+    - path: data/prepared/validation
+      hash: md5
+      md5: b6879ce9712c857c2deecc5170a3355b.dir
+      size: 17477605
+      nfiles: 7
+    - path: src/entrainer.py
+      hash: md5
+      md5: 2b950f4765eebe599dfe2488c053d6e0
+      size: 805
+    - path: src/recommandeurs.py
+      hash: md5
+      md5: 78ffb14e8c35e51829483d3c9192d591
+      size: 12481
+    params:
+      params.yaml:
+        cible:
+          seuil_completion: 0.6
+        graine: 42
+        mois_courant: 2026-12
+        reco:
+          poids_aime: 1.0
+          demi_vie_amis_jours: 30
+          lien_partages: 1.0
+          lien_anciennete: 0.2
+          lien_amis_communs: 1.0
+          gouts_lissage: 5
+          facteurs: 32
+          tendance_rang: 50
+    outs:
+    - path: models/signaux_test.joblib
+      hash: md5
+      md5: 96fa52982557d12a0949ff1425f6d768
+      size: 16872809
+    - path: models/signaux_validation.joblib
+      hash: md5
+      md5: f568b4d66d9f58eb1131dc58f4b9073b
+      size: 15011349
+  evaluer:
+    cmd: python -m src.evaluer
+    deps:
+    - path: data/prepared/test
+      hash: md5
+      md5: 4e5cec30808e2499e3a3b2d1971de582.dir
+      size: 19319068
+      nfiles: 7
+    - path: data/prepared/validation
+      hash: md5
+      md5: b6879ce9712c857c2deecc5170a3355b.dir
+      size: 17477605
+      nfiles: 7
+    - path: models/signaux_test.joblib
+      hash: md5
+      md5: 96fa52982557d12a0949ff1425f6d768
+      size: 16872809
+    - path: models/signaux_validation.joblib
+      hash: md5
+      md5: f568b4d66d9f58eb1131dc58f4b9073b
+      size: 15011349
+    - path: src/evaluer.py
+      hash: md5
+      md5: 4b6a90b63ac8f2a9a862cc4764f08281
+      size: 2324
+    - path: src/mesures.py
+      hash: md5
+      md5: 792f6e9436b600b5dd1a1301323b99b5
+      size: 3584
+    - path: src/recommandeurs.py
+      hash: md5
+      md5: 78ffb14e8c35e51829483d3c9192d591
+      size: 12481
+    params:
+      params.yaml:
+        evaluation:
+          k_recall: 20
+          k_precision: 10
+          marge: 0.02
+          jours_recent: 31
+        mois_courant: 2026-12
+        reglages:
+          popularite:
+            popularite: 1.0
+          amis:
+            amis: 1.0
+          gouts:
+            gouts: 1.0
+          collaboratif:
+            collaboratif: 1.0
+          hybride_social:
+            popularite: 0.2
+            amis: 0.5
+            gouts: 0.3
+          hybride_equilibre:
+            popularite: 0.2
+            amis: 0.4
+            gouts: 0.2
+            collaboratif: 0.2
+          hybride_perso:
+            amis: 0.4
+            gouts: 0.3
+            collaboratif: 0.3
+          hybride_sans_pop:
+            amis: 0.6
+            gouts: 0.4
+    outs:
+    - path: rapports/comparaison.csv
+      hash: md5
+      md5: d800e7ff3c82e94922b172cb307dd2db
+      size: 1229
+    - path: rapports/metriques.json
+      hash: md5
+      md5: f7cbeb49f27ea1e63a648c028b6d145a
+      size: 6637
+  preparer_partages:
+    cmd: python -m src.preparer_partages
+    deps:
+    - path: data/prepared/propre
+      hash: md5
+      md5: 058ceec2bb890f8e18429f132f9b9ad4.dir
+      size: 21128171
+      nfiles: 6
+    - path: src/partages.py
+      hash: md5
+      md5: d93cc0cb72770afc18d61ea75e64e95d
+      size: 6502
+    - path: src/preparer_partages.py
+      hash: md5
+      md5: 1742b3a48a40c7789893bc69bd6b9357
+      size: 486
+    params:
+      params.yaml:
+        mois_courant: 2026-12
+        partage.premier_mois: 2025-11
+    outs:
+    - path: data/prepared/partages.csv
+      hash: md5
+      md5: be15857cc982a186662beb379b0f6cde
+      size: 2951565
+  entrainer_partage:
+    cmd: python -m src.entrainer_partage
+    deps:
+    - path: data/prepared/partages.csv
+      hash: md5
+      md5: be15857cc982a186662beb379b0f6cde
+      size: 2951565
+    - path: rapports/flaml.json
+      hash: md5
+      md5: e07ed0e73aa7b1930eddc58f82cd1f87
+      size: 497
+    - path: src/entrainer_partage.py
+      hash: md5
+      md5: aa093d6f15783f3f6861afb04eeeaf2f
+      size: 3716
+    - path: src/partages.py
+      hash: md5
+      md5: d93cc0cb72770afc18d61ea75e64e95d
+      size: 6502
+    params:
+      params.yaml:
+        graine: 42
+        mois_courant: 2026-12
+    outs:
+    - path: models/partage.joblib
+      hash: md5
+      md5: 75534f929e29ca2cc1418a479e69bf13
+      size: 10051
+    - path: rapports/partage.json
+      hash: md5
+      md5: 0e6722f95e731c9f1fd5d0066dd47df2
+      size: 1350

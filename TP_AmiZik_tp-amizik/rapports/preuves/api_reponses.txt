@@ -1,0 +1,110 @@
+GET /health
+HTTP 200
+{
+ "statut": "ok",
+ "modele_charge": true,
+ "version_modele": 14
+}
+
+GET /model-info
+HTTP 200
+{
+ "modele": "models:/amizik-reco@champion",
+ "version": 14,
+ "methode": "hybride_equilibre",
+ "poids": {
+  "popularite": 0.2,
+  "amis": 0.4,
+  "gouts": 0.2,
+  "collaboratif": 0.2
+ },
+ "mois_donnees": "2026-12",
+ "commit": "01c6171",
+ "donnees_md5": "df13961ad14468f0c574b1aad4fc1cfb.dir",
+ "appris_avant": "2027-01-01",
+ "utilisateurs": 2060,
+ "contenus": 2510,
+ "modele_partage": {
+  "uri": "models:/amizik-partage@champion",
+  "version": 7
+ },
+ "charge_a": "2026-12-30 15:37:43"
+}
+
+GET /recommandations/U00004?k=3
+HTTP 200
+{
+ "utilisateur_id": "U00004",
+ "profil": "actif",
+ "version_modele": 14,
+ "recommandations": [
+  {
+   "contenu_id": "M00699",
+   "score": 0.46,
+   "signal": "amis",
+   "raison": "17 de vos amis l'ont aimé"
+  },
+  {
+   "contenu_id": "M00863",
+   "score": 0.3266,
+   "signal": "amis",
+   "raison": "10 de vos amis l'ont aimé"
+  },
+  {
+   "contenu_id": "M00877",
+   "score": 0.3037,
+   "signal": "amis",
+   "raison": "14 de vos amis l'ont aimé"
+  }
+ ]
+}
+
+GET /recommandations/U02022?k=3
+HTTP 200
+{
+ "utilisateur_id": "U02022",
+ "profil": "nouveau",
+ "version_modele": 14,
+ "recommandations": [
+  {
+   "contenu_id": "M00177",
+   "score": 1.0002,
+   "signal": "amis",
+   "raison": "2 de vos amis l'ont aimé"
+  },
+  {
+   "contenu_id": "V00890",
+   "score": 0.9441,
+   "signal": "amis",
+   "raison": "un de vos amis l'a aimé"
+  },
+  {
+   "contenu_id": "M00699",
+   "score": 0.8296,
+   "signal": "amis",
+   "raison": "2 de vos amis l'ont aimé"
+  }
+ ]
+}
+
+GET /recommandations/U99999?k=2
+HTTP 200
+{
+ "utilisateur_id": "U99999",
+ "profil": "inconnu",
+ "version_modele": 14,
+ "recommandations": [
+  {
+   "contenu_id": "M00820",
+   "score": 1.0,
+   "signal": "popularite",
+   "raison": "tendance ce mois-ci"
+  },
+  {
+   "contenu_id": "V00890",
+   "score": 0.7414,
+   "signal": "popularite",
+   "raison": "tendance ce mois-ci"
+  }
+ ]
+}

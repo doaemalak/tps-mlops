@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from '_carte.html' import carte %}{% block titre %}Pour toi, AmiZik{% endblock %}{% block page %}<h1>Pour toi</h1>
+<p class="sous">{% if profil in ('nouveau', 'inconnu') %}Bienvenue ! Lance quelques titres, la sélection s'ajustera à tes goûts.{% else %}Des titres que tu n'as pas encore lancés.{% endif %}</p>
+<ul class="grille">{% for c in choix %}{% call carte(c, 'accueil') %}<span class="raison">{{ c.raison[0]|upper }}{{ c.raison[1:] }}</span>{% endcall %}{% endfor %}</ul>
+{% if erreur %}<p><a href="{{ url_for('catalogue', type_='musique') }}">Parcourir les musiques</a></p>{% endif %}{% endblock %}

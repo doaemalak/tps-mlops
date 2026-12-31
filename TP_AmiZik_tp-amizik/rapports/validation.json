@@ -1,0 +1,67 @@
+{
+  "mois_max": "2026-12",
+  "interactions_brutes": 263058,
+  "interactions_propres": 262279,
+  "partages_bruts": 24424,
+  "partages_propres": 24424,
+  "interets_non_declares": 55,
+  "defauts": {
+    "doublons": {
+      "nombre": 779,
+      "part": 0.00296,
+      "part_dernier_mois": 0.00352,
+      "seuil": 0.01,
+      "conforme": true,
+      "traitement": "supprimer (même evenement_id, ligne identique) : sinon la lecture compte deux fois"
+    },
+    "taux_manquant": {
+      "nombre": 517,
+      "part": 0.00197,
+      "part_dernier_mois": 0.00182,
+      "seuil": 0.01,
+      "conforme": true,
+      "traitement": "corriger : recalculé = duree_ecoute_s / duree_s"
+    },
+    "duree_impossible": {
+      "nombre": 458,
+      "part": 0.00174,
+      "part_dernier_mois": 0.00165,
+      "seuil": 0.01,
+      "conforme": true,
+      "traitement": "corriger : durée saisie 10 fois trop grande, divisée par 10 ; sinon plafonnée à la durée du contenu"
+    },
+    "identifiant_inconnu": {
+      "nombre": 0,
+      "part": 0.0,
+      "part_dernier_mois": 0.0,
+      "seuil": 0.001,
+      "conforme": true,
+      "traitement": "supprimer : ni profil ni catalogue à rattacher"
+    },
+    "avant_mise_en_ligne": {
+      "nombre": 0,
+      "part": 0.0,
+      "part_dernier_mois": 0.0,
+      "seuil": 0.001,
+      "conforme": true,
+      "traitement": "supprimer : lecture impossible, et fuite du futur"
+    },
+    "avant_inscription": {
+      "nombre": 0,
+      "part": 0.0,
+      "part_dernier_mois": 0.0,
+      "seuil": 0.001,
+      "conforme": true,
+      "traitement": "supprimer : lecture impossible"
+    },
+    "valeur_hors_domaine": {
+      "nombre": 0,
+      "part": 0.0,
+      "part_dernier_mois": 0.0,
+      "seuil": 0.001,
+      "conforme": true,
+      "traitement": "supprimer : taux hors [0, 1] ou « J'aime » différent de 0/1"
+    }
+  },
+  "conforme": true
+}

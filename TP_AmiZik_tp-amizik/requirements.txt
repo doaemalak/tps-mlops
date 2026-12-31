@@ -1,0 +1,28 @@
+# Environnement du projet AmiZik (Python 3.11). Installation : pip install -r requirements.txt
+# Données, suivi, versionnement (TP 1 à 4)
+dvc==3.67.1
+mlflow==3.17.2
+pandas==3.0.6
+numpy==2.4.6
+scipy==1.17.1
+scikit-learn==1.9.1
+joblib==1.6.0
+PyYAML==6.0.3
+matplotlib==3.11.1
+# AutoML et explications (TP 5, 6, 8)
+flaml[automl]==2.7.0
+lightgbm==4.7.0
+shap==0.51.0
+numba==0.67.0
+# Automatisation (TP 7)
+prefect==3.9.0
+sqlalchemy[asyncio]==2.0.57
+# API et site (TP 10, 11)
+fastapi==0.150.0
+uvicorn==0.54.0
+httpx==0.28.1
+requests==2.34.2
+python-dotenv==1.2.4
+Flask==3.1.3
+waitress==3.0.2
+pytest==9.2.0

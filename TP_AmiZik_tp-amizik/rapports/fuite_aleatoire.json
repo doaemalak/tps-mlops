@@ -1,0 +1,48 @@
+{
+  "lectures_test": 17813,
+  "part_test_avec_futur_dans_apprentissage": 0.9864,
+  "recall_20": {
+    "popularite": 0.10605,
+    "amis": 0.17299,
+    "gouts": 0.15816,
+    "collaboratif": 0.15726,
+    "hybride_social": 0.18968,
+    "hybride_equilibre": 0.19375,
+    "hybride_perso": 0.20674,
+    "hybride_sans_pop": 0.19584
+  },
+  "meme_verite_recall_20": {
+    "popularite": {
+      "sans_futur": 0.11353,
+      "avec_futur": 0.11637
+    },
+    "amis": {
+      "sans_futur": 0.15227,
+      "avec_futur": 0.19832
+    },
+    "gouts": {
+      "sans_futur": 0.16193,
+      "avec_futur": 0.16587
+    },
+    "collaboratif": {
+      "sans_futur": 0.13614,
+      "avec_futur": 0.14681
+    },
+    "hybride_social": {
+      "sans_futur": 0.17852,
+      "avec_futur": 0.21334
+    },
+    "hybride_equilibre": {
+      "sans_futur": 0.18367,
+      "avec_futur": 0.20706
+    },
+    "hybride_perso": {
+      "sans_futur": 0.18715,
+      "avec_futur": 0.21294
+    },
+    "hybride_sans_pop": {
+      "sans_futur": 0.1806,
+      "avec_futur": 0.21696
+    }
+  }
+}

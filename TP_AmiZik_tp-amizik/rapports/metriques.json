@@ -1,0 +1,225 @@
+{
+  "mois_test": "2026-12",
+  "mois_validation": "2026-11",
+  "metrique": "recall_20",
+  "seuil_promotion": 0.18019,
+  "choisi_sur_validation": "hybride_equilibre",
+  "resultats": {
+    "popularite": {
+      "validation": {
+        "recall_20": 0.17079,
+        "precision_10": 0.04856,
+        "ndcg_10": 0.09241,
+        "couverture": 0.03731,
+        "recall_20_recents": 0.17228,
+        "precision_10_recents": 0.04655,
+        "ndcg_10_recents": 0.10382,
+        "couverture_recents": 0.01171,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.16019,
+        "precision_10": 0.04956,
+        "ndcg_10": 0.09059,
+        "couverture": 0.0325,
+        "recall_20_recents": 0.16592,
+        "precision_10_recents": 0.05965,
+        "ndcg_10_recents": 0.08121,
+        "couverture_recents": 0.01292,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "reference"
+    },
+    "amis": {
+      "validation": {
+        "recall_20": 0.16951,
+        "precision_10": 0.04525,
+        "ndcg_10": 0.09176,
+        "couverture": 0.58265,
+        "recall_20_recents": 0.21238,
+        "precision_10_recents": 0.06207,
+        "ndcg_10_recents": 0.11595,
+        "couverture_recents": 0.23688,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.15457,
+        "precision_10": 0.04174,
+        "ndcg_10": 0.08023,
+        "couverture": 0.56083,
+        "recall_20_recents": 0.18031,
+        "precision_10_recents": 0.05965,
+        "ndcg_10_recents": 0.10741,
+        "couverture_recents": 0.22083,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "rejete"
+    },
+    "gouts": {
+      "validation": {
+        "recall_20": 0.1468,
+        "precision_10": 0.04055,
+        "ndcg_10": 0.07948,
+        "couverture": 0.39826,
+        "recall_20_recents": 0.18494,
+        "precision_10_recents": 0.06724,
+        "ndcg_10_recents": 0.13185,
+        "couverture_recents": 0.13406,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.1431,
+        "precision_10": 0.04144,
+        "ndcg_10": 0.07424,
+        "couverture": 0.39667,
+        "recall_20_recents": 0.15845,
+        "precision_10_recents": 0.07193,
+        "ndcg_10_recents": 0.106,
+        "couverture_recents": 0.12708,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "rejete"
+    },
+    "collaboratif": {
+      "validation": {
+        "recall_20": 0.12578,
+        "precision_10": 0.03345,
+        "ndcg_10": 0.06157,
+        "couverture": 0.31584,
+        "recall_20_recents": 0.16878,
+        "precision_10_recents": 0.05517,
+        "ndcg_10_recents": 0.09227,
+        "couverture_recents": 0.14577,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.12948,
+        "precision_10": 0.03304,
+        "ndcg_10": 0.05692,
+        "couverture": 0.31417,
+        "recall_20_recents": 0.1241,
+        "precision_10_recents": 0.04912,
+        "ndcg_10_recents": 0.06532,
+        "couverture_recents": 0.13333,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "rejete"
+    },
+    "hybride_social": {
+      "validation": {
+        "recall_20": 0.1955,
+        "precision_10": 0.05614,
+        "ndcg_10": 0.10708,
+        "couverture": 0.43514,
+        "recall_20_recents": 0.231,
+        "precision_10_recents": 0.06897,
+        "ndcg_10_recents": 0.12845,
+        "couverture_recents": 0.15488,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.19106,
+        "precision_10": 0.05388,
+        "ndcg_10": 0.0982,
+        "couverture": 0.40792,
+        "recall_20_recents": 0.22308,
+        "precision_10_recents": 0.07895,
+        "ndcg_10_recents": 0.13603,
+        "couverture_recents": 0.1475,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "passe_le_seuil"
+    },
+    "hybride_equilibre": {
+      "validation": {
+        "recall_20": 0.20461,
+        "precision_10": 0.05746,
+        "ndcg_10": 0.10858,
+        "couverture": 0.4013,
+        "recall_20_recents": 0.21853,
+        "precision_10_recents": 0.07069,
+        "ndcg_10_recents": 0.12251,
+        "couverture_recents": 0.14837,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.19276,
+        "precision_10": 0.05394,
+        "ndcg_10": 0.09934,
+        "couverture": 0.375,
+        "recall_20_recents": 0.22077,
+        "precision_10_recents": 0.07544,
+        "ndcg_10_recents": 0.13311,
+        "couverture_recents": 0.13542,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "passe_le_seuil"
+    },
+    "hybride_perso": {
+      "validation": {
+        "recall_20": 0.19499,
+        "precision_10": 0.05217,
+        "ndcg_10": 0.09955,
+        "couverture": 0.43688,
+        "recall_20_recents": 0.22395,
+        "precision_10_recents": 0.07759,
+        "ndcg_10_recents": 0.13919,
+        "couverture_recents": 0.16139,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.1763,
+        "precision_10": 0.04849,
+        "ndcg_10": 0.0903,
+        "couverture": 0.42083,
+        "recall_20_recents": 0.20953,
+        "precision_10_recents": 0.07368,
+        "ndcg_10_recents": 0.13159,
+        "couverture_recents": 0.155,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "rejete"
+    },
+    "hybride_sans_pop": {
+      "validation": {
+        "recall_20": 0.18863,
+        "precision_10": 0.05235,
+        "ndcg_10": 0.1026,
+        "couverture": 0.49111,
+        "recall_20_recents": 0.22795,
+        "precision_10_recents": 0.07414,
+        "ndcg_10_recents": 0.1304,
+        "couverture_recents": 0.17484,
+        "nb_utilisateurs": 1662,
+        "nb_recents": 58
+      },
+      "test": {
+        "recall_20": 0.17556,
+        "precision_10": 0.04766,
+        "ndcg_10": 0.0901,
+        "couverture": 0.46875,
+        "recall_20_recents": 0.19356,
+        "precision_10_recents": 0.07018,
+        "ndcg_10_recents": 0.12403,
+        "couverture_recents": 0.17125,
+        "nb_utilisateurs": 1689,
+        "nb_recents": 57
+      },
+      "verdict": "rejete"
+    }
+  }
+}

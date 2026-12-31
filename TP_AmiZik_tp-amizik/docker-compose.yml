@@ -1,0 +1,46 @@
+# docker compose up --build : MLflow, l'API et le site. Le registre existant (mlflow.db, mlartifacts/) est monté.
+# Arrêter d'abord le serveur MLflow local : une seule instance écrit dans mlflow.db.
+services:
+  mlflow:
+    image: amizik-api:1.0          # la même image contient déjà MLflow
+    build: {context: ., dockerfile: api/Dockerfile}
+    user: root                     # écrit dans mlflow.db, monté depuis le poste
+    command: >
+      mlflow server --backend-store-uri sqlite:////mlflow/mlflow.db --artifacts-destination /mlflow/mlartifacts
+      --host 0.0.0.0 --port 5000 --allowed-hosts mlflow:*,localhost:*,127.0.0.1:*,host.docker.internal:*
+    volumes:
+      - ./mlflow.db:/mlflow/mlflow.db
+      - ./mlartifacts:/mlflow/mlartifacts
+    ports: ["127.0.0.1:5000:5000"]
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:5000/health')"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+  api:
+    image: amizik-api:1.0
+    build: {context: ., dockerfile: api/Dockerfile}
+    environment:
+      API_KEY: ${API_KEY:?copier .env.example en .env}
+      MLFLOW_TRACKING_URI: http://mlflow:5000
+      LIMITE_PAR_MINUTE: ${LIMITE_PAR_MINUTE:-120}
+      ORIGINES_WEB: ${ORIGINES_WEB:-}
+    volumes: ["./logs:/app/logs"]
+    ports: ["127.0.0.1:${PORT_API:-8000}:8000"]
+    restart: unless-stopped
+  site:
+    image: amizik-site:1.0
+    build: {context: ., dockerfile: site/Dockerfile}
+    environment:
+      API_URL: http://api:8000
+      API_KEY: ${API_KEY:?}
+      SECRET_SITE: ${SECRET_SITE:?}
+      DONNEES: /donnees/propre
+      ACTIVITE: /donnees/site
+    volumes:
+      - ./data/prepared/propre:/donnees/propre:ro
+      - ./data/site:/donnees/site
+    ports: ["127.0.0.1:5050:5050"]
+    depends_on: {api: {condition: service_healthy}}
+    restart: unless-stopped

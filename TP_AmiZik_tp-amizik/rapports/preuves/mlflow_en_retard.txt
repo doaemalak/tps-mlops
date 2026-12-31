@@ -1,0 +1,5 @@
+$ docker compose stop mlflow api ; docker compose start api      (API sans MLflow)
+{"statut":"chargement","modele_charge":false}   HTTP 503
+$ docker compose start mlflow
+23 s plus tard :
+{"statut":"ok","modele_charge":true,"version_modele":14}   HTTP 200

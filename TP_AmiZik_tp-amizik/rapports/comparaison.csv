@@ -1,0 +1,9 @@
+methode,poids,recall_20_validation,recall_20,precision_10,ndcg_10,couverture,recall_20_recents,precision_10_recents,ndcg_10_recents,couverture_recents,nb_utilisateurs,nb_recents,verdict,choisi
+popularite,popularite=1.0,0.17079,0.16019,0.04956,0.09059,0.0325,0.16592,0.05965,0.08121,0.01292,1689,57,reference,False
+amis,amis=1.0,0.16951,0.15457,0.04174,0.08023,0.56083,0.18031,0.05965,0.10741,0.22083,1689,57,rejete,False
+gouts,gouts=1.0,0.1468,0.1431,0.04144,0.07424,0.39667,0.15845,0.07193,0.106,0.12708,1689,57,rejete,False
+collaboratif,collaboratif=1.0,0.12578,0.12948,0.03304,0.05692,0.31417,0.1241,0.04912,0.06532,0.13333,1689,57,rejete,False
+hybride_social,popularite=0.2 amis=0.5 gouts=0.3,0.1955,0.19106,0.05388,0.0982,0.40792,0.22308,0.07895,0.13603,0.1475,1689,57,passe_le_seuil,False
+hybride_equilibre,popularite=0.2 amis=0.4 gouts=0.2 collaboratif=0.2,0.20461,0.19276,0.05394,0.09934,0.375,0.22077,0.07544,0.13311,0.13542,1689,57,passe_le_seuil,True
+hybride_perso,amis=0.4 gouts=0.3 collaboratif=0.3,0.19499,0.1763,0.04849,0.0903,0.42083,0.20953,0.07368,0.13159,0.155,1689,57,rejete,False
+hybride_sans_pop,amis=0.6 gouts=0.4,0.18863,0.17556,0.04766,0.0901,0.46875,0.19356,0.07018,0.12403,0.17125,1689,57,rejete,False

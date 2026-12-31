@@ -1,0 +1,4 @@
+{% extends 'base.html' %}{% from '_carte.html' import carte %}{% block titre %}Tes amis écoutent, AmiZik{% endblock %}{% block page %}<h1>Tes amis écoutent</h1>
+{% if semaine %}<p class="sous">Ce qu'ils ont aimé du {{ semaine.du }} au {{ semaine.au }}.</p>{% endif %}
+<ul class="grille">{% for c in choix %}{% call carte(c, 'fil_amis', c.amis[0]) %}<span class="raison">Aimé par {{ c.amis[:3]|join(', ') }}{% if c.amis|length > 3 %} et {{ c.amis|length - 3 }} de plus{% endif %}</span>{% endcall %}{% endfor %}</ul>
+{% if not choix and not erreur %}<p>Tes amis n'ont rien aimé cette semaine-là. <a href="{{ url_for('pour_toi') }}">Voir ta sélection</a></p>{% endif %}{% endblock %}

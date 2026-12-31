@@ -1,0 +1,95 @@
+{
+  "statut": "ok",
+  "mois": "2026-12",
+  "fin": "2026-12-30 15:35:13",
+  "alertes": [
+    "genre shorts : 6.5% -> 13.2% des lectures (+103%)",
+    "taux_partage : 0.0697 -> 0.0891 (+28%)",
+    "partages_par_actif : 1.25 -> 1.58 (+26%)"
+  ],
+  "popularite": 0.16019,
+  "seuil": 0.18019,
+  "champion_methode": "hybride_equilibre",
+  "champion_version": 12,
+  "champion": 0.19276,
+  "champion_recents": 0.22077,
+  "challenger_methode": "hybride_social",
+  "challenger_version": 13,
+  "challenger": 0.19106,
+  "challenger_recents": 0.22308,
+  "verdict": "rejete",
+  "nouveau_champion_methode": "hybride_equilibre",
+  "nouveau_champion_version": 14,
+  "couverture": 0.375,
+  "partage_version": 7,
+  "partage_f1": 0.71811,
+  "partage_f1_tous_ouverts": 0.7172,
+  "mois_donnees": "2026-12",
+  "commit": "01c6171",
+  "donnees_md5": "df13961ad14468f0c574b1aad4fc1cfb.dir",
+  "historique": [
+    {
+      "mois": "2026-06",
+      "popularite": 0.12498,
+      "champion": null,
+      "challenger": 0.20063,
+      "verdict": "promu",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 2
+    },
+    {
+      "mois": "2026-07",
+      "popularite": 0.12905,
+      "champion": 0.19804,
+      "challenger": 0.19039,
+      "verdict": "rejete",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 4
+    },
+    {
+      "mois": "2026-08",
+      "popularite": 0.12034,
+      "champion": 0.18887,
+      "challenger": 0.19056,
+      "verdict": "promu",
+      "nouveau_champion_methode": "hybride_social",
+      "nouveau_champion_version": 6
+    },
+    {
+      "mois": "2026-09",
+      "popularite": 0.11798,
+      "champion": 0.18559,
+      "challenger": 0.1878,
+      "verdict": "promu",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 8
+    },
+    {
+      "mois": "2026-10",
+      "popularite": 0.16022,
+      "champion": 0.20117,
+      "challenger": 0.18372,
+      "verdict": "rejete",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 10
+    },
+    {
+      "mois": "2026-11",
+      "popularite": 0.17079,
+      "champion": 0.20461,
+      "challenger": 0.1955,
+      "verdict": "rejete",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 12
+    },
+    {
+      "mois": "2026-12",
+      "popularite": 0.16019,
+      "champion": 0.19276,
+      "challenger": 0.19106,
+      "verdict": "rejete",
+      "nouveau_champion_methode": "hybride_equilibre",
+      "nouveau_champion_version": 14
+    }
+  ]
+}

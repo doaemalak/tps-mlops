@@ -1,0 +1,82 @@
+{
+  "mois": "2026-10",
+  "alertes": [
+    "genre_categorie : répartition modifiée (PSI 0.12), surtout shorts"
+  ],
+  "repartitions": {
+    "genre_categorie": {
+      "psi": 0.1156,
+      "plus_forts_ecarts": {
+        "shorts": 0.0545,
+        "chaabi": -0.0207,
+        "voyage_vlog": -0.0131
+      }
+    },
+    "type": {
+      "psi": 0.0013,
+      "plus_forts_ecarts": {
+        "musique": -0.0168,
+        "video": 0.0168
+      }
+    },
+    "source": {
+      "psi": 0.0004,
+      "plus_forts_ecarts": {
+        "tendances": -0.0064,
+        "bibliotheque": 0.0036,
+        "fil_amis": 0.0024
+      }
+    },
+    "tranche_horaire": {
+      "psi": 0.0003,
+      "plus_forts_ecarts": {
+        "12h": -0.0042,
+        "8h": -0.0033,
+        "20h": 0.003
+      }
+    }
+  },
+  "nouveautes": {},
+  "indicateurs": {
+    "lectures_par_actif": {
+      "trois_mois_avant": 12.7592,
+      "mois": 12.3692,
+      "variation": -0.0306
+    },
+    "taux_aime": {
+      "trois_mois_avant": 0.3616,
+      "mois": 0.3704,
+      "variation": 0.0243
+    },
+    "taux_completion": {
+      "trois_mois_avant": 0.6319,
+      "mois": 0.6345,
+      "variation": 0.004
+    },
+    "taux_partage": {
+      "trois_mois_avant": 0.0587,
+      "mois": 0.0588,
+      "variation": 0.002
+    },
+    "partages_par_actif": {
+      "trois_mois_avant": 1.1065,
+      "mois": 1.087,
+      "variation": -0.0176
+    },
+    "taux_ouverture": {
+      "trois_mois_avant": 0.5656,
+      "mois": 0.5766,
+      "variation": 0.0195
+    },
+    "nouveaux_utilisateurs": {
+      "trois_mois_avant": 86.6667,
+      "mois": 70.0,
+      "variation": -0.1923
+    },
+    "nouveaux_contenus": {
+      "trois_mois_avant": 103.3333,
+      "mois": 100.0,
+      "variation": -0.0323
+    }
+  }
+}

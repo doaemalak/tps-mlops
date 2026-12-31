@@ -1,0 +1,62 @@
+# Toutes les valeurs réglables du projet AmiZik (aucune constante réglable dans le code).
+mois_courant: "2026-12"        # dernier mois présent dans data/raw ; c'est aussi le mois de test
+graine: 42
+
+cible:
+  seuil_completion: 0.6         # apprécié si taux_completion >= 0.6 ou aime = 1
+
+validation:                     # part maximale de lignes en défaut avant arrêt du pipeline
+  corriger_facteur_duree: 10    # durées saisies 10 fois trop grandes
+  seuils:
+    doublons: 0.01
+    taux_manquant: 0.01
+    duree_impossible: 0.01
+    identifiant_inconnu: 0.001
+    avant_mise_en_ligne: 0.001
+    avant_inscription: 0.001
+    valeur_hors_domaine: 0.001
+
+evaluation:
+  k_recall: 20                  # métrique de décision
+  k_precision: 10
+  marge: 0.02                   # Recall@20 >= popularité + marge
+  jours_recent: 31              # inscrit depuis moins d'un mois
+
+reco:
+  poids_aime: 1.0               # note = taux_completion + aime * poids_aime
+  demi_vie_amis_jours: 30       # une lecture d'ami perd la moitié de son poids en 30 jours
+  lien_partages: 1.0            # force du lien : partages ouverts entre les deux amis
+  lien_anciennete: 0.2          #                 ancienneté de l'amitié (années)
+  lien_amis_communs: 1.0        #                 amis en commun
+  gouts_lissage: 5              # lissage du profil de genres
+  facteurs: 32                  # dimension de la factorisation
+  tendance_rang: 50             # « tendance ce mois-ci » : parmi les 50 plus lus
+
+# Un réglage = une ligne du tableau comparatif = un run MLflow. Les poids multiplient des scores entre 0 et 1.
+reglages:
+  popularite:       {popularite: 1.0}
+  amis:             {amis: 1.0}
+  gouts:            {gouts: 1.0}
+  collaboratif:     {collaboratif: 1.0}
+  hybride_social:   {popularite: 0.2, amis: 0.5, gouts: 0.3}
+  hybride_equilibre: {popularite: 0.2, amis: 0.4, gouts: 0.2, collaboratif: 0.2}
+  hybride_perso:    {amis: 0.4, gouts: 0.3, collaboratif: 0.3}
+  hybride_sans_pop: {amis: 0.6, gouts: 0.4}
+
+partage:
+  premier_mois: "2025-11"       # octobre 2025 n'a aucun historique : pas de variables
+  recherche:
+    budget_s: 60                # budget de temps de FLAML
+    familles: [lgbm, xgboost, rf, extra_tree, lrl1]
+    metrique: roc_auc          # le F1 sature : « tous ouverts » fait déjà 0,70 ; on cherche à bien classer
+  nb_suggestions: 5
+
+surveillance:
+  psi_alerte: 0.1               # indice de stabilité (PSI) d'une répartition
+  variation_alerte: 0.25        # variation relative d'un taux ou d'un volume par lecteur actif
+  chute_recall: 0.03            # baisse du Recall@20 du champion d'un mois à l'autre
+
+mlflow:
+  experience: amizik-reco
+  modele: amizik-reco
+  modele_partage: amizik-partage

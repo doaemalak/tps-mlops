@@ -1,0 +1,25 @@
+# Secrets : jamais dans Git
+.env
+
+# Environnement et caches
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+nodered/.userdir/
+
+# Suivis par DVC (les fichiers .dvc et dvc.lock, eux, sont dans Git)
+/amizik
+/data/raw
+/data/prepared
+/models
+
+# Écrits par le site pendant qu'il tourne
+/data/site/
+
+# MLflow et Prefect locaux
+mlflow.db*
+mlruns/
+mlartifacts/
+logs/
+/rapports/alertes.log

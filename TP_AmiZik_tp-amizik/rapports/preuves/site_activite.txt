@@ -1,0 +1,11 @@
+data/site/interactions.csv
+evenement_id,utilisateur_id,contenu_id,horodatage,duree_ecoute_s,taux_completion,aime,ajout_playlist,partage,source,ami_source_id
+S0000001,U00004,M00699,2026-12-30 15:08:38,150,0.652,1,0,1,accueil,
+S0000002,U01287,M00699,2026-12-30 15:08:38,90,0.391,0,0,0,partage_ami,U00004
+S0000003,U00004,M00863,2026-12-30 15:45:07,150,0.735,1,0,1,accueil,
+S0000004,U01796,M00863,2026-12-30 15:45:08,90,0.441,0,0,0,partage_ami,U00004
+
+data/site/partages.csv
+partage_id,emetteur_id,destinataire_id,contenu_id,horodatage,ouvert,date_ouverture
+SP000001,U00004,U01287,M00699,2026-12-30 15:08:38,1,2026-12-30
+SP000002,U00004,U01796,M00863,2026-12-30 15:45:07,1,2026-12-30

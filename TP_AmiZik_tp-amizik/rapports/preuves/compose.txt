@@ -1,0 +1,10 @@
+$ docker compose up -d
+$ docker compose ps
+SERVICE   IMAGE             STATUS                    PORTS
+api       amizik-api:1.0    Up 49 seconds (healthy)   127.0.0.1:8001->8000/tcp
+mlflow    amizik-api:1.0    Up 49 seconds (healthy)   127.0.0.1:5000->5000/tcp
+site      amizik-site:1.0   Up 19 seconds             127.0.0.1:5050->5050/tcp
+$ curl 127.0.0.1:8001/health
+{"statut":"ok","modele_charge":true,"version_modele":14}
+$ curl -o /dev/null -w "%{http_code}" 127.0.0.1:5050/connexion
+200

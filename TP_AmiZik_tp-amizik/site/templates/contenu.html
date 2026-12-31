@@ -1,0 +1,12 @@
+{% extends 'base.html' %}{% block titre %}{{ c.titre }}, AmiZik{% endblock %}{% block page %}<h1>{{ c.titre }}</h1><p class="sous">{{ c.createur }}, {{ c.genre_categorie|genre }}, {{ c.langue }}, {{ c.minutes }}{% if c.explicite == '1' %}, paroles explicites{% endif %}</p>
+<form class="lecteur" method="post" action="{{ url_for('lecture', contenu_id=c.contenu_id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><input type="hidden" name="source" value="{{ source }}"><input type="hidden" name="ami" value="{{ ami }}"><input type="hidden" name="duree_ecoute_s" id="duree" value="0">
+<button type="button" class="principal" id="lire">Lire</button><progress id="barre" max="{{ c.duree_s }}" value="0" aria-label="Progression"></progress><p class="meta" id="temps">0:00 sur {{ c.minutes }} (lecture simulée, accélérée 20 fois)</p>
+<p><label><input type="checkbox" name="aime"> J'aime</label>{% if c.type == 'musique' %} &nbsp; <label><input type="checkbox" name="playlist"> Ajouter à ma playlist</label>{% endif %}</p><button id="fin" disabled>Terminer et enregistrer</button></form>
+<h2>À partager avec…</h2>{% if amis %}<ul class="liste">{% for a in amis %}<li><span>{{ a.ami_id }} <span class="meta">{{ (a.probabilite * 100)|round|int }} % de chances de l'ouvrir</span></span><form method="post" action="{{ url_for('partager', contenu_id=c.contenu_id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><button name="ami_id" value="{{ a.ami_id }}">Envoyer</button></form></li>{% endfor %}</ul>
+{% elif tous %}<form class="ligne" method="post" action="{{ url_for('partager', contenu_id=c.contenu_id) }}"><input type="hidden" name="jeton" value="{{ session.jeton }}"><label for="a">Un ami</label><select id="a" name="ami_id">{% for a in tous %}<option>{{ a }}</option>{% endfor %}</select><button>Envoyer</button></form>{% else %}<p>Ajoute des amis pour partager ce titre.</p>{% endif %}
+<script>
+const total={{ c.duree_s|int }},b=document.getElementById('barre'),d=document.getElementById('duree'),l=document.getElementById('lire'),t=document.getElementById('temps');let m=null,s=0;
+const f=x=>Math.floor(x/60)+':'+String(Math.floor(x%60)).padStart(2,'0');
+function pause(){clearInterval(m);m=null;l.textContent=s>=total?'Terminé':'Reprendre'}
+l.onclick=()=>{if(m)return pause();if(s>=total)return;l.textContent='Pause';document.getElementById('fin').disabled=false;m=setInterval(()=>{s=Math.min(s+5,total);b.value=s;d.value=Math.floor(s);t.textContent=f(s)+' sur {{ c.minutes }}';if(s>=total)pause()},250)}
+</script>{% endblock %}

@@ -1,0 +1,9 @@
+GET /recommandations/U00004?k=12
+HTTP 200
+{
+ "utilisateur_id": "U00004",
+ "profil": "actif",
+ "version_modele": 14,
+ "recommandations": [ {  "contenu_id": "M00699",  "score": 0.46,  "signal": "amis",  "raison": "17 de vos amis l'ont aimé" }, {  "contenu_id": "M00863",  "score": 0.3266,  "signal": "amis",  "raison": "10 de vos amis l'ont aimé" }, {  "contenu_id": "M00877",  "score": 0.3037,  "signal": "amis",  "raison": "14 de vos amis l'ont aimé" }, {  "contenu_id": "M00757",  "score": 0.227,  "signal": "amis",  "raison": "14 de vos amis l'ont aimé" }, {  "contenu_id": "V00037",  "score": 0.2041,  "signal": "amis",  "raison": "16 de vos amis l'ont aimé" }, {  "contenu_id": "V00890",  "score": 0.19,  "signal": "popularite",  "raison": "tendance ce mois-ci" }, {  "contenu_id": "V00846",  "score": 0.1667,  "signal": "popularite",  "raison": "tendance ce mois-ci" }, {  "contenu_id": "M00729",  "score": 0.1642,  "signal": "amis",  "raison": "7 de vos amis l'ont aimé" }, {  "contenu_id": "M00113",  "score": 0.1619,  "signal": "popularite",  "raison": "tendance ce mois-ci" }, {  "contenu_id": "M01248",  "score": 0.1454,  "signal": "amis",  "raison": "4 de vos amis l'ont aimé" }, {  "contenu_id": "M00712",  "score": 0.1391,  "signal": "gouts",  "raison": "dans un de vos genres favoris : la musique amazighe" }, {  "contenu_id": "V00818",  "score": 0.1386,  "signal": "popularite",  "raison": "tendance ce mois-ci" }
+ ]
+}

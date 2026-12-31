@@ -1,0 +1,6 @@
+Sans clé            -> 401
+Mauvaise clé        -> 401
+k = 0               -> 422
+k = 51              -> 422
+identifiant « abc » -> 422
+après 190 appels acceptés de plus dans la minute -> 429, Retry-After : 60 s

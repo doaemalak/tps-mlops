@@ -17,6 +17,7 @@ Livrables des travaux pratiques du module MLOps et présentation du projet final
 | [TP 11](TP11_tp11-mlops) | Applications web (Flask, Django) et mobile | [PDF](TP11_tp11-mlops/CR_TP11.pdf) |
 | [Synthèse 1](TP_Synthese_1_tp-synthese) | Projet médicaments | [PDF](TP_Synthese_1_tp-synthese/CR_projet_medicaments_Moumen%20Doae%20Malak%20.pdf) |
 | [Synthèse 2](TP_Synthese_2_synthese2-R-2023-000316) | Projet remboursement | [PDF](TP_Synthese_2_synthese2-R-2023-000316/compte-rendu.pdf) |
+| [AmiZik](TP_AmiZik_tp-amizik) | Recommandation de musiques et de vidéos entre amis | [PDF](TP_AmiZik_tp-amizik/compte_rendu/CR_AmiZik.pdf) |
 
 ## Présentation du projet
 

@@ -1,0 +1,3 @@
+{% extends 'base.html' %}{% block page %}<h1>Choisis un compte</h1><p class="sous">Les comptes sont simulés : il n'y a pas de mot de passe.</p>
+<form method="post" class="ligne"><input type="hidden" name="jeton" value="{{ session.jeton }}"><label for="u">Identifiant</label><input id="u" name="utilisateur_id" placeholder="U00004" required><button class="principal">Entrer</button></form>
+<form method="post" class="ligne"><input type="hidden" name="jeton" value="{{ session.jeton }}">{% for e in exemples %}<button name="utilisateur_id" value="{{ e }}">{{ e }}{% if loop.last %} (dernier inscrit){% endif %}</button>{% endfor %}</form>{% endblock %}

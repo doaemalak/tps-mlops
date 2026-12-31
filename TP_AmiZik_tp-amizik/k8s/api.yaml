@@ -1,0 +1,31 @@
+# La clé vient d'un Secret créé en ligne de commande (jamais écrit ici), voir README.
+apiVersion: apps/v1
+kind: Deployment
+metadata: {name: amizik-api, labels: {app: amizik-api}}
+spec:
+  replicas: 2
+  selector: {matchLabels: {app: amizik-api}}
+  template:
+    metadata: {labels: {app: amizik-api}}
+    spec:
+      containers:
+        - name: api
+          image: amizik-api:1.0
+          imagePullPolicy: IfNotPresent
+          ports: [{containerPort: 8000}]
+          env:
+            - {name: MLFLOW_TRACKING_URI, value: "http://host.docker.internal:5000"}
+            - {name: LIMITE_PAR_MINUTE, value: "600"}
+            - name: API_KEY
+              valueFrom: {secretKeyRef: {name: amizik-secrets, key: API_KEY}}
+          readinessProbe: {httpGet: {path: /health, port: 8000}, periodSeconds: 5, failureThreshold: 3}
+          livenessProbe: {tcpSocket: {port: 8000}, initialDelaySeconds: 20, periodSeconds: 15}
+          lifecycle: {preStop: {exec: {command: ["sleep", "5"]}}}
+          resources: {requests: {cpu: 100m, memory: 400Mi}, limits: {memory: 1200Mi}}
+---
+apiVersion: v1
+kind: Service
+metadata: {name: amizik-api}
+spec:
+  selector: {app: amizik-api}
+  ports: [{port: 8000, targetPort: 8000}]

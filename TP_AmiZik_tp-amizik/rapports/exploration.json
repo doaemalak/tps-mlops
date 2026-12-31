@@ -1,0 +1,78 @@
+{
+  "sources": {
+    "accueil": {
+      "lectures": 35161,
+      "part_aime": 0.3366,
+      "taux_completion": 0.6336,
+      "part_lectures": 0.2665
+    },
+    "bibliotheque": {
+      "lectures": 16226,
+      "part_aime": 0.435,
+      "taux_completion": 0.6718,
+      "part_lectures": 0.123
+    },
+    "fil_amis": {
+      "lectures": 34595,
+      "part_aime": 0.4278,
+      "taux_completion": 0.6646,
+      "part_lectures": 0.2623
+    },
+    "partage_ami": {
+      "lectures": 6357,
+      "part_aime": 0.5098,
+      "taux_completion": 0.697,
+      "part_lectures": 0.0482
+    },
+    "recherche": {
+      "lectures": 18958,
+      "part_aime": 0.334,
+      "taux_completion": 0.6338,
+      "part_lectures": 0.1437
+    },
+    "tendances": {
+      "lectures": 20618,
+      "part_aime": 0.1855,
+      "taux_completion": 0.5311,
+      "part_lectures": 0.1563
+    }
+  },
+  "genres": {
+    "chaabi": 0.0984,
+    "amazigh": 0.0928,
+    "rap_marocain": 0.0822,
+    "rnb": 0.0763,
+    "sport": 0.0632,
+    "pop_arabe": 0.0606,
+    "pop_internationale": 0.0589,
+    "gnawa": 0.0578,
+    "cuisine": 0.0526,
+    "voyage_vlog": 0.0516,
+    "electro": 0.0468,
+    "andalou_madih": 0.0398,
+    "clip_musical": 0.037,
+    "tech_tutoriel": 0.0358,
+    "humour": 0.0331,
+    "rai": 0.0322,
+    "gaming": 0.0282,
+    "education": 0.0276,
+    "culture_actualite": 0.0252
+  },
+  "lectures_par_mois": {
+    "2025-10": 12025,
+    "2025-11": 12415,
+    "2025-12": 13414,
+    "2026-01": 13947,
+    "2026-02": 14524,
+    "2026-03": 15167,
+    "2026-04": 15789,
+    "2026-05": 16821,
+    "2026-06": 17813
+  },
+  "amis_par_utilisateur": {
+    "mediane": 14.0,
+    "moyenne": 14.0,
+    "max": 35,
+    "sans_ami": 0
+  }
+}

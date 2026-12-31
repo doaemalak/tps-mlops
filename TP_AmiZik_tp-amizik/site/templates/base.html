@@ -1,0 +1,8 @@
+<!doctype html><html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{% block titre %}AmiZik{% endblock %}</title><link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}"></head><body>
+<header><nav><a class="marque" href="{{ url_for('pour_toi') }}">AmiZik</a>
+{% if g.moi %}{% for nom, url in [('Pour toi', url_for('pour_toi')), ('Tes amis écoutent', url_for('amis_ecoutent')), ('Musiques', url_for('catalogue', type_='musique')), ('Vidéos', url_for('catalogue', type_='video'))] %}
+<a href="{{ url }}"{% if request.path == url %} aria-current="page"{% endif %}>{{ nom }}</a>{% endfor %}
+<a class="moi" href="{{ url_for('profil') }}">{{ g.moi.utilisateur_id }}, {{ g.moi.ville }}</a><a href="{{ url_for('connexion') }}">Changer de compte</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<p class="avis" role="status">{{ m }}</p>{% endfor %}{% if erreur %}<p class="avis" role="alert">{{ erreur }}</p>{% endif %}
+{% block page %}{% endblock %}</main></body></html>

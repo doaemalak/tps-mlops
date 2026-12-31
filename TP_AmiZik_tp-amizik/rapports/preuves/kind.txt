@@ -1,0 +1,23 @@
+$ kubectl get pods,svc
+NAME                              READY   STATUS    RESTARTS   AGE   IP           NODE                   NOMIN
+pod/amizik-api-66b544fbf7-5fbbw   1/1     Running   0          40s   10.244.0.5   amizik-control-plane   <none
+pod/amizik-api-66b544fbf7-wc9sc   1/1     Running   0          40s   10.244.0.6   amizik-control-plane   <none
+
+NAME                 TYPE        CLUSTER-IP     EXTERNAL-IP   PORT(S)    AGE   SELECTOR
+service/amizik-api   ClusterIP   10.96.79.101   <none>        8000/TCP   40s   app=amizik-api
+service/kubernetes   ClusterIP   10.96.0.1      <none>        443/TCP    32m   <none>
+
+Un client interne appelle le Service en continu ; on supprime un pod :
+$ kubectl delete pod/amizik-api-66b544fbf7-5fbbw
+pod "amizik-api-66b544fbf7-5fbbw" deleted from default namespace
+$ kubectl get pods -l app=amizik-api      (2 s après)
+NAME                          READY   STATUS        RESTARTS   AGE
+amizik-api-66b544fbf7-5fbbw   1/1     Terminating   0          49s
+amizik-api-66b544fbf7-sm487   0/1     Running       0          2s
+amizik-api-66b544fbf7-wc9sc   1/1     Running       0          49s
+$ kubectl logs client
+codes reçus pendant 30 s : {200: 272}
+$ kubectl get pods -l app=amizik-api      (30 s après)
+NAME                          READY   STATUS    RESTARTS   AGE
+amizik-api-66b544fbf7-sm487   1/1     Running   0          27s
+amizik-api-66b544fbf7-wc9sc   1/1     Running   0          74s

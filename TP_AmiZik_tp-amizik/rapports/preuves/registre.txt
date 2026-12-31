@@ -1,0 +1,15 @@
+  v role       methode            mois     verdict            commit   donnees_md5 alias
+  1 challenger hybride_equilibre  2026-06  promu              773b956  53a2fcd1   
+  2 champion   hybride_equilibre  2026-06  nouvelle_methode   773b956  53a2fcd1   
+  3 challenger hybride_perso      2026-07  rejete             d6c75a4  97664bcb   
+  4 champion   hybride_equilibre  2026-07  methode_conservee  d6c75a4  97664bcb   
+  5 challenger hybride_social     2026-08  promu              3d0bb4f  32de4e8c   
+  6 champion   hybride_social     2026-08  nouvelle_methode   3d0bb4f  32de4e8c   
+  7 challenger hybride_equilibre  2026-09  promu              86b06db  08044da4   
+  8 champion   hybride_equilibre  2026-09  nouvelle_methode   86b06db  08044da4   
+  9 challenger hybride_sans_pop   2026-10  rejete             8e8d75e  d38b46a0   
+ 10 champion   hybride_equilibre  2026-10  methode_conservee  8e8d75e  d38b46a0   
+ 11 challenger hybride_social     2026-11  rejete             4ff8081  26e786f2   
+ 12 champion   hybride_equilibre  2026-11  methode_conservee  4ff8081  26e786f2   
+ 13 challenger hybride_social     2026-12  rejete             01c6171  df13961a   challenger
+ 14 champion   hybride_equilibre  2026-12  methode_conservee  01c6171  df13961a   champion

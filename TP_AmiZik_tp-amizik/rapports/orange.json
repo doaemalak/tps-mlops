@@ -1,0 +1,14 @@
+{
+  "logistic_regression": {
+    "f1_ouvert": 0.69688,
+    "auc": 0.68343
+  },
+  "tree": {
+    "f1_ouvert": 0.59281,
+    "auc": 0.55207
+  },
+  "random_forest": {
+    "f1_ouvert": 0.65893,
+    "auc": 0.66959
+  }
+}

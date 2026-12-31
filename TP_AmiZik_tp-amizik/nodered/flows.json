@@ -1,0 +1,198 @@
+[
+  {
+    "id": "amz",
+    "type": "tab",
+    "label": "AmiZik",
+    "disabled": false,
+    "info": ""
+  },
+  {
+    "id": "a_in",
+    "type": "http in",
+    "z": "amz",
+    "name": "événement du flux",
+    "url": "/amizik/evenement",
+    "method": "post",
+    "x": 140,
+    "y": 80,
+    "wires": [
+      [
+        "a_rec"
+      ]
+    ]
+  },
+  {
+    "id": "a_rec",
+    "type": "function",
+    "z": "amz",
+    "name": "mémoriser, trier les alertes",
+    "func": "const m = msg.payload;\nif (!m || typeof m !== 'object' || !m.statut) { msg.statusCode = 400; msg.payload = 'statut attendu'; return [msg, null]; }\nif (m.statut === 'ok') flow.set('etat', m);\nflow.set('dernier', { statut: m.statut, mois: m.mois, fin: m.fin });\nconst alertes = (m.alertes || []).map(a => ({ quand: m.fin, mois: m.mois, texte: a }));\nflow.set('alertes', alertes.concat(flow.get('alertes') || []).slice(0, 40));\nmsg.payload = { recu: true, alertes: alertes.length };\nreturn [msg, alertes.length ? { payload: alertes.map(a => `${a.quand} [${a.mois}] ALERTE ${a.texte}`).join('\\n') } : null];",
+    "outputs": 2,
+    "x": 390,
+    "y": 80,
+    "wires": [
+      [
+        "a_rep"
+      ],
+      [
+        "a_log",
+        "a_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "a_rep",
+    "type": "http response",
+    "z": "amz",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 640,
+    "y": 60,
+    "wires": []
+  },
+  {
+    "id": "a_log",
+    "type": "file",
+    "z": "amz",
+    "name": "rapports/alertes.log",
+    "filename": "rapports/alertes.log",
+    "filenameType": "str",
+    "appendNewline": true,
+    "createDir": true,
+    "overwriteFile": "false",
+    "encoding": "utf8",
+    "x": 680,
+    "y": 120,
+    "wires": [
+      []
+    ]
+  },
+  {
+    "id": "a_dbg",
+    "type": "debug",
+    "z": "amz",
+    "name": "Alerte",
+    "active": true,
+    "tosidebar": true,
+    "console": false,
+    "tostatus": true,
+    "complete": "payload",
+    "targetType": "msg",
+    "statusVal": "payload",
+    "statusType": "auto",
+    "x": 650,
+    "y": 180,
+    "wires": []
+  },
+  {
+    "id": "b_inj",
+    "type": "inject",
+    "z": "amz",
+    "name": "toutes les 30 s",
+    "props": [],
+    "repeat": "30",
+    "once": true,
+    "onceDelay": 1,
+    "x": 140,
+    "y": 260,
+    "wires": [
+      [
+        "b_http"
+      ]
+    ]
+  },
+  {
+    "id": "b_http",
+    "type": "http request",
+    "z": "amz",
+    "name": "API /health",
+    "method": "GET",
+    "ret": "obj",
+    "url": "http://127.0.0.1:8001/health",
+    "senderr": false,
+    "x": 340,
+    "y": 260,
+    "wires": [
+      [
+        "b_fn"
+      ]
+    ]
+  },
+  {
+    "id": "b_fn",
+    "type": "function",
+    "z": "amz",
+    "name": "santé de l'API",
+    "func": "const ok = msg.statusCode === 200, avant = flow.get('sante');\nflow.set('sante', { ok, version: ok ? msg.payload.version_modele : null, quand: new Date().toLocaleString('fr-FR') });\nif (ok || (avant && !avant.ok)) return null;          // une seule alerte par panne\nconst a = { quand: new Date().toLocaleString('fr-FR'), mois: '-', texte: \"l'API ne répond pas\" };\nflow.set('alertes', [a].concat(flow.get('alertes') || []).slice(0, 40));\nreturn { payload: `${a.quand} [-] ALERTE ${a.texte}` };",
+    "outputs": 1,
+    "x": 530,
+    "y": 260,
+    "wires": [
+      [
+        "a_log",
+        "a_dbg"
+      ]
+    ]
+  },
+  {
+    "id": "c_in",
+    "type": "http in",
+    "z": "amz",
+    "name": "tableau de bord",
+    "url": "/amizik",
+    "method": "get",
+    "x": 140,
+    "y": 360,
+    "wires": [
+      [
+        "c_fn"
+      ]
+    ]
+  },
+  {
+    "id": "c_fn",
+    "type": "function",
+    "z": "amz",
+    "name": "mettre en forme",
+    "func": "const e = flow.get('etat') || {}, f = x => x == null ? '–' : x.toFixed(3).replace('.', ',');\nconst s = flow.get('sante') || { ok: false }, d = flow.get('dernier') || {};\nmsg.payload = { ok: s.ok, version: s.version || '–', quand: s.quand || '–', mois: e.mois || '–', verdict: e.verdict || '–',\n  methode: e.nouveau_champion_methode || '–', recall: f(e.champion == null ? e.challenger : e.champion), popularite: f(e.popularite),\n  echec: d.statut === 'echec', dernier: d,\n  lignes: (e.historique || []).map(h => ({ mois: h.mois, pop: f(h.popularite), champ: f(h.champion), chal: f(h.challenger),\n    verdict: h.verdict, suite: h.nouveau_champion_methode + ' v' + h.nouveau_champion_version })),\n  alertes: (flow.get('alertes') || []).slice(0, 14) };\nmsg.headers = { 'content-type': 'text/html; charset=utf-8' };\nreturn msg;",
+    "outputs": 1,
+    "x": 340,
+    "y": 360,
+    "wires": [
+      [
+        "c_tpl"
+      ]
+    ]
+  },
+  {
+    "id": "c_tpl",
+    "type": "template",
+    "z": "amz",
+    "name": "page HTML",
+    "field": "payload",
+    "fieldType": "msg",
+    "format": "html",
+    "syntax": "mustache",
+    "template": "<!doctype html><html lang=\"fr\"><meta charset=\"utf-8\"><meta http-equiv=\"refresh\" content=\"30\"><title>AmiZik, suivi</title>\n<style>body{font:16px/1.5 \"Segoe UI\",sans-serif;margin:32px auto;max-width:1080px;padding:0 20px;color:#1d2433;background:#f6f7f9}\nh1{font-size:26px;margin:0 0 20px}h2{font-size:18px;margin:28px 0 8px}dl{display:grid;grid-template-columns:repeat(5,1fr);gap:1px;background:#d9dde5;border:1px solid #d9dde5;margin:0}\ndl div{background:#fff;padding:14px 16px}dt{font-size:13px;color:#5a6479}dd{margin:2px 0 0;font-size:21px;font-weight:600}.ko{color:#b3261e}.ok{color:#176b3a}\ntable{border-collapse:collapse;width:100%;background:#fff}th,td{padding:8px 12px;border-bottom:1px solid #e4e7ed;text-align:left;font-variant-numeric:tabular-nums}th{font-size:13px;color:#5a6479}\nli{margin:4px 0}ul{background:#fff;margin:0;padding:12px 12px 12px 32px}.echec{background:#b3261e;color:#fff;padding:12px 16px;margin-bottom:16px}</style>\n<h1>AmiZik, suivi du modèle</h1>{{#payload.echec}}<p class=\"echec\">Dernier flux en échec ({{payload.dernier.mois}}, {{payload.dernier.fin}})</p>{{/payload.echec}}\n<dl><div><dt>API</dt><dd>{{#payload.ok}}<span class=\"ok\">en service</span>{{/payload.ok}}{{^payload.ok}}<span class=\"ko\">injoignable</span>{{/payload.ok}}</dd></div>\n<div><dt>Modèle servi</dt><dd>version {{payload.version}}</dd></div><div><dt>Dernier mois traité</dt><dd>{{payload.mois}}</dd></div>\n<div><dt>Verdict du challenger</dt><dd>{{payload.verdict}}</dd></div><div><dt>Recall@20 servi</dt><dd>{{payload.recall}}</dd></div></dl>\n<h2>Mois par mois (Recall@20)</h2><table><tr><th>Mois<th>Popularité<th>Champion<th>Challenger<th>Verdict<th>Servi ensuite</tr>\n{{#payload.lignes}}<tr><td>{{mois}}<td>{{pop}}<td>{{champ}}<td>{{chal}}<td>{{verdict}}<td>{{suite}}</tr>{{/payload.lignes}}</table>\n<h2>Alertes</h2><ul>{{#payload.alertes}}<li><strong>{{mois}}</strong> {{texte}}</li>{{/payload.alertes}}{{^payload.alertes}}<li>Aucune alerte</li>{{/payload.alertes}}</ul></html>",
+    "output": "str",
+    "x": 530,
+    "y": 360,
+    "wires": [
+      [
+        "c_out"
+      ]
+    ]
+  },
+  {
+    "id": "c_out",
+    "type": "http response",
+    "z": "amz",
+    "name": "",
+    "statusCode": "",
+    "headers": {},
+    "x": 690,
+    "y": 360,
+    "wires": []
+  }
+]

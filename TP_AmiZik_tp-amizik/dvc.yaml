@@ -1,0 +1,48 @@
+# dvc repro rejoue : validation -> préparation -> recommandeurs -> évaluation, et le modèle de partage
+stages:
+  valider:
+    cmd: python -m src.valider
+    deps: [data/raw, src/valider.py, src/commun.py]
+    params: [validation]
+    outs: [data/prepared/propre]
+    metrics:
+      - rapports/validation.json: {cache: false}
+  preparer:
+    cmd: python -m src.preparer
+    deps: [data/prepared/propre, src/preparer.py, src/mesures.py, src/commun.py]
+    params: [mois_courant, cible]
+    outs: [data/prepared/validation, data/prepared/test]
+    metrics:
+      - rapports/decoupage.json: {cache: false}
+  entrainer:
+    cmd: python -m src.entrainer
+    deps: [data/prepared/validation, data/prepared/test, src/entrainer.py, src/recommandeurs.py]
+    params: [mois_courant, graine, reco, cible]
+    outs: [models/signaux_validation.joblib, models/signaux_test.joblib]
+  evaluer:
+    cmd: python -m src.evaluer
+    deps:
+      - models/signaux_validation.joblib
+      - models/signaux_test.joblib
+      - data/prepared/validation
+      - data/prepared/test
+      - src/evaluer.py
+      - src/mesures.py
+      - src/recommandeurs.py
+    params: [mois_courant, evaluation, reglages]
+    metrics:
+      - rapports/metriques.json: {cache: false}
+    plots:
+      - rapports/comparaison.csv: {cache: false}
+  preparer_partages:
+    cmd: python -m src.preparer_partages
+    deps: [data/prepared/propre, src/preparer_partages.py, src/partages.py]
+    params: [mois_courant, partage.premier_mois]
+    outs: [data/prepared/partages.csv]
+  entrainer_partage:
+    cmd: python -m src.entrainer_partage
+    deps: [data/prepared/partages.csv, rapports/flaml.json, src/entrainer_partage.py, src/partages.py]
+    params: [mois_courant, graine]
+    outs: [models/partage.joblib]
+    metrics:
+      - rapports/partage.json: {cache: false}
